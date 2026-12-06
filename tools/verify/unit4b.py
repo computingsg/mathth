@@ -176,8 +176,8 @@ cands = [(d, n) for d in range(1, 50) for n in range(1, 3000) if n // d == 47 an
 report('t13/g', list(min(cands)) == Q['t13']['g']['answer'], f'computed={list(min(cands))} stored={Q["t13"]["g"]["answer"]}')
 
 # ---- S1: Sports Day relay. Times in seconds; the smaller time wins a leg.
-RED = [('Daniel', 15.2), ('Nurul', 16.4), ('Ravi', 17.6)]          # Red's posted order, legs 1-3
-BLUE = {'Hafiz': 15.6, 'Mei Ling': 16.8, 'Jun Jie': 18.0}
+RED = [('Beam', 15.2), ('Dao', 16.4), ('Bank', 17.6)]          # Red's posted order, legs 1-3
+BLUE = {'Ismail': 15.6, 'Pim': 16.8, 'Ton': 18.0}
 orders = list(permutations(BLUE))
 wins = lambda o: sum(BLUE[b] < r[1] for b, r in zip(o, RED))
 q = Q['S1']
@@ -190,7 +190,7 @@ EX = json.loads(subprocess.check_output(['node', '--input-type=module', '-e',
 import re
 def leg_rows(html):
     return [(m[0], m[1]) for m in re.findall(r'<tr><td[^>]*>\d</td><td[^>]*>[^<]*<br><small>[^<]*</small></td><td[^>]*>([^<]*)<br><small>[^<]*</small></td><td[^>]*>(Blue|Red)</td></tr>', html)]
-for k, order, want in ((0, ('Hafiz', 'Mei Ling', 'Jun Jie'), 0), (2, ('Jun Jie', 'Hafiz', 'Mei Ling'), 2)):
+for k, order, want in ((0, ('Ismail', 'Pim', 'Ton'), 0), (2, ('Ton', 'Ismail', 'Pim'), 2)):
     rows = leg_rows(EX[k]); shown = sum(w == 'Blue' for _, w in rows)
     report(f'S1/explore step {k+1}', tuple(n for n, _ in rows) == order and shown == wins(order) == want,
            f'order={order} shown Blue wins={shown} computed={wins(order)}')
@@ -200,13 +200,13 @@ comp = {o: wins(o) for o in orders}
 report('S1/explore table', shown == comp, f'{len(shown)} rows; ' + '; '.join(f"{'/'.join(o)}={comp[o]}" for o in orders))
 ticks = [(n.replace('&nbsp;', ' '), t) for n, t in re.findall(r'<td[^>]*>([^<]*)<br>([✓✗])</td>', EX[5])]
 report('S1/explore ticks', all((t == '✓') == (BLUE[n] < RED[i % 3][1]) for i, (n, t) in enumerate(ticks)) and len(ticks) == 18, f'{len(ticks)} cells checked')
-# a: runners faster than Nurul
+# a: runners faster than Dao
 allr = dict(RED) | BLUE
 opt = [o.split(',')[0] for o in q['a']['options']]
-want = [i for i, n in enumerate(opt) if allr[n] < allr['Nurul']]
+want = [i for i, n in enumerate(opt) if allr[n] < allr['Dao']]
 report('S1/a', want == q['a']['answer'], f'computed={want} ({[opt[i] for i in want]}) stored={q["a"]["answer"]}')
-report('S1/b', q['b']['answer'] == [wins(('Hafiz', 'Mei Ling', 'Jun Jie')), wins(('Jun Jie', 'Hafiz', 'Mei Ling'))],
-       f"computed={[wins(('Hafiz','Mei Ling','Jun Jie')), wins(('Jun Jie','Hafiz','Mei Ling'))]} stored={q['b']['answer']}")
+report('S1/b', q['b']['answer'] == [wins(('Ismail', 'Pim', 'Ton')), wins(('Ton', 'Ismail', 'Pim'))],
+       f"computed={[wins(('Ismail','Pim','Ton')), wins(('Ton','Ismail','Pim'))]} stored={q['b']['answer']}")
 report('S1/c', q['c']['answer'] == [len(orders)], f'computed={len(orders)} stored={q["c"]["answer"]}')
 n2 = [o for o in orders if wins(o) >= 2]
 report('S1/d', q['d']['answer'] == [len(n2)], f'computed={len(n2)} stored={q["d"]["answer"]} winning orders={n2}')

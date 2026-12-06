@@ -21,10 +21,10 @@ def half(x):
 res = {}
 
 # ---------- explore ----------
-def arjun(m):            # spend half, then $2 -> $4 left
+def boonmee(m):          # spend half, then ฿2 -> ฿4 left
     h = half(m)
     return None if h is None else h - 2
-assert unique([m for m in range(1, 1000) if arjun(m) == 4], 'arjun') == 12
+assert unique([m for m in range(1, 1000) if boonmee(m) == 4], 'boonmee') == 12
 
 def double_swap(w, c):   # W doubles C, then C doubles W
     if c > w: return None
@@ -34,9 +34,9 @@ def double_swap(w, c):   # W doubles C, then C doubles W
     return w, c
 ex = unique([(w, 40 - w) for w in range(0, 41) if double_swap(w, 40 - w) == (20, 20)], 'stickers')
 assert ex == (25, 15), ex
-print('explore: Arjun $12, Wei Ming 25, Chloe 15  OK')
+print('explore: Boonmee ฿12, Tawan 25, Ami 15  OK')
 
-# ---------- a: spend half, then $6, $15 left ----------
+# ---------- a: spend half, then ฿6, ฿15 left ----------
 def qa(m):
     h = half(m)
     return None if h is None else h - 6
@@ -86,7 +86,7 @@ def qf(a, b):
 c = [(a, 30 - a) for a in [Fr(k, 2) for k in range(0, 61)] if qf(a, 30 - a) == (15, 15)]
 res['t20/f'] = list(unique(c, 'f'))
 
-# ---------- g: Mei Ling & Kumar doubling, Kumar 8 more at the end ----------
+# ---------- g: Mai Yer & Tou doubling, Tou 8 more at the end ----------
 def qg(m, k):
     if k > m: return None
     m, k = m - k, 2 * k

@@ -1,0 +1,7 @@
+# Prathom 4 Unit 8 · Make a Supposition: Thai curriculum map
+
+| topic id | English title | Thai indicator(s) and grade (or "Enrichment") | fit | note |
+|---|---|---|---|---|
+| t21 | Chickens and Rabbits | Enrichment; uses ค 1.1 ป.4/8–11 (whole-number operations, two-step problems) and money from ค 2.1 ป.3/1 | Enrichment | Supposition (chickens and rabbits) is olympiad-style enrichment, not a Thai primary indicator. Question g uses money in baht (amounts rescaled ×10 from the source edition; answer unchanged). |
+| t22 | Trying Out Specific Numbers | Enrichment; uses ค 1.1 ป.4/8–11 and fractions of a quantity (ค 1.1 ป.3/3); question a previews ค 1.1 ป.5/3 | Enrichment | Work-rate and meeting problems are not in the Thai primary indicators. Question a adds 1/3 and 1/4: Prathom 4 adds fractions only when one denominator is a multiple of the other (ป.4/13), so unlike denominators are Prathom 5; the supposition makes it whole-number work. The price question (up 1/5, down 1/5) prepares for percentages in ป.5. |
+| S3 | Maths Story: Two Numbers, One Place | Area and perimeter of rectangles: ค 2.1 ป.4/3 (core); grid coordinates: beyond primary (Mathayom 1) | Partly | The ordered-pair / coordinate idea is a Mathayom 1 topic in Thailand, so most of this page is a preview. Questions f and i (area and perimeter) are core Prathom 4. Shortest grid paths (e, h) and counting floors and rooms (g) are higher-order-thinking stretch work. The story uses Thai condo room numbers (Room 512 = floor 5, room 12). |

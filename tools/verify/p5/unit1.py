@@ -23,9 +23,9 @@ chk('d', (W(Fr('2.6') * 3), 3 * W(Fr('2.6'))), (7, 6))
 need = ceil(Fr(230, 45))
 opts = [W(Fr(230, 45)), W(Fr(230, 45)) + 1, round(230 / 45), D(Fr(230, 45)) * 45]
 chk('e', [i for i, v in enumerate(opts) if v == need], [1])
-# f: car park 9:40 -> 11:50, $0.60 per 30 min or part
+# f: car park 9:40 -> 11:50, ฿6 per 30 min or part
 mins = (11 * 60 + 50) - (9 * 60 + 40)
-chk('f', Fr(ceil(Fr(mins, 30))) * Fr('0.60'), Fr(3))
+chk('f', Fr(ceil(Fr(mins, 30))) * 6, Fr(30))  # ฿6 per 30 min (was RM0.60 in the Malaysian edition)
 # g: [x]=2,[y]=5 -> possible [x+y], brute force over hundredths
 vals = {W(Fr(2) + Fr(i, 100) + Fr(5) + Fr(j, 100)) for i in range(100) for j in range(100)}
 chk('g', (min(vals), max(vals)), (7, 8))
@@ -34,6 +34,6 @@ chk('h', sum(W(Fr(4 * k, 7)) for k in range(1, 7)), 9)
 # i: [x] + 2{x} = 7.4, search x = n + f with f in steps of 0.001 (exact fractions)
 sols = [Fr(n) + Fr(f, 1000) for n in range(0, 20) for f in range(1000) if n + 2 * Fr(f, 1000) == Fr('7.4')]
 chk('i', sols, [Fr('6.7'), Fr('7.2')])
-# explore: 50 ondeh-ondeh, boxes of 6
+# explore: 50 khanom tom, boxes of 6
 chk('explore', (W(Fr(50, 6)), 50 - 6 * W(Fr(50, 6)), ceil(Fr(50, 6))), (8, 2, 9))
 print('ALL OK' if ok else 'PROBLEMS FOUND')

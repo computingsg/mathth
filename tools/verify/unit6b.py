@@ -1,5 +1,5 @@
-# Independent verification for Unit 6 part B (t18 matching quantities, t19 patterns, S2 Counting the NDP Contingent).
-# Answers are recomputed by brute-force search (prices in cents, masses in 100 g steps,
+# Independent verification for Unit 6 part B (t18 matching quantities, t19 patterns, S2 Counting the Sports Day Parade).
+# Answers are recomputed by brute-force search (prices in satang on a 25-satang grid, masses in 100 g steps,
 # remainder puzzles by searching 1..N) or by generating the terms of each sequence,
 # then compared with the answer keys stored in js/content/unit6b.js.
 import json, subprocess, os
@@ -13,22 +13,22 @@ def unique(cands, name):
     return cands[0]
 
 res = {}
-C = range(1, 3001)   # prices 1 cent .. $30.00
+C = range(25, 20001, 25)   # prices in satang: 25 satang .. ฿200 (Thai coins go down to 25 satang)
 
 # ---------------- t18 ----------------
 res['t18/a'] = list(unique([(t, c) for t in range(0, 40) for c in range(0, 40) if 3 * t + c == 31 and t + c == 15], 't18a'))
-pf = unique([(p, f) for p in C for f in C if 3 * p + f == 610 and 5 * p + f == 870], 't18b')
+pf = unique([(p, f) for p in C for f in C if 3 * p + f == 6100 and 5 * p + f == 8700], 't18b')
 res['t18/b'] = [pf[0] / 100, pf[1] / 100]
-k = unique([k for k in C if (7 + 4) * k - 7 * k == 340], 't18c')     # Siti pays 4 more pieces' worth
+k = unique([k for k in C if (7 + 4) * k - 7 * k == 3400], 't18c')     # Siti pays 4 more pieces' worth
 res['t18/c'] = [k / 100, 7 * k / 100]
 bc = unique([(b, c) for b in range(1, 100) for c in range(1, 100) if 8 * b + c == 39 and 5 * b + c == 27], 't18d')  # 100 g units
 res['t18/d'] = [bc[0] / 10, bc[1] / 10]
-rl = unique([(r, l) for r in C for l in C if r + 2 * l == 770 and 3 * r + l == 1510], 't18e')
+rl = unique([(r, l) for r in C for l in C if r + 2 * l == 7700 and 3 * r + l == 15100], 't18e')
 res['t18/e'] = [rl[0] / 100, rl[1] / 100]
 res['t18/f'] = list(unique([(c, k, m) for c in range(1, 60) for k in range(1, 60) for m in range(1, 60) if c + k == 15 and k + m == 17 and c + m == 22], 't18f'))
-lt = unique([(l, t) for l in C for t in C if 2 * l + 3 * t == 1510 and 3 * l + 2 * t == 1840], 't18g')
+lt = unique([(l, t) for l in C for t in C if 2 * l + 3 * t == 15100 and 3 * l + 2 * t == 18400], 't18g')
 res['t18/g'] = [lt[0] / 100, lt[1] / 100]
-ga = unique([(g, a) for g in C for a in C if 5 * g + 8 * a == 630 and 4 * g + a == 7 * a + g], 't18h')
+ga = unique([(g, a) for g in C for a in C if 5 * g + 8 * a == 6300 and 4 * g + a == 7 * a + g], 't18h')
 res['t18/h'] = [ga[0] / 100, ga[1] / 100]
 
 # ---------------- t19: generate the terms ----------------
@@ -79,9 +79,9 @@ print(f'{len(stored)} questions, {bad} mismatches, {len(missing)} unverified {so
 
 # ---------------- explore numbers ----------------
 ex = []
-ex.append(('t18 Aisyah/Arjun -> puff, soya (cents)', unique([(p, s) for p in C for s in C if 2 * p + s == 370 and 2 * p + 3 * s == 550], 'x1'), (140, 90)))
-ex.append(('t18 Wei Ming/Chloe -> puff, soya (cents)', unique([(p, s) for p in C for s in C if p + 2 * s == 320 and 3 * p + 4 * s == 780], 'x2'), (140, 90)))
-ex.append(('t18 banner pens: 2p+b=460, 5p+b=820', unique([(p, b) for p in C for b in C if 2 * p + b == 460 and 5 * p + b == 820], 'x3')[0] * 3, 360))
+ex.append(('t18 Fatimah/Boonmee -> puff, soya (satang)', unique([(p, s) for p in C for s in C if 2 * p + s == 3700 and 2 * p + 3 * s == 5500], 'x1'), (1400, 900)))
+ex.append(('t18 Tawan/Ami -> puff, soya (satang)', unique([(p, s) for p in C for s in C if p + 2 * s == 3200 and 3 * p + 4 * s == 7800], 'x2'), (1400, 900)))
+ex.append(('t18 banner pens: 2p+b=4600, 5p+b=8200', unique([(p, b) for p in C for b in C if 2 * p + b == 4600 and 5 * p + b == 8200], 'x3')[0] * 3, 3600))
 h = seq(12, 2, 15)
 ex.append(('t19 hall row 15, total, rows to 50', (h[-1], sum(h), next(n for n in range(1, 99) if seq(12, 2, n)[-1] == 50)), (40, 390, 20)))
 # S2 story: rows of 3 -> 2 left, rows of 5 -> 3 left, rows of 7 -> 4 left, between 150 and 200 cadets

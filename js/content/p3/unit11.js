@@ -1,4 +1,4 @@
-// P3 Unit 11 · Overlapping Groups — original content, Malaysian context.
+// P3 Unit 11 · Overlapping Groups — original content, Thai context.
 import { svg, T, INK } from './draw.js';
 
 // two-circle Venn: a = only A, b = only B, both, out = neither (text or numbers)
@@ -67,7 +67,7 @@ const t26 = {
       template: '{0}', blanks: [{ answer: 8 }],
       hint: '22 + 18 − both + neither = 36.', solution: ['40 − both + neither = 36, so both − neither = 4.', 'Both is twice neither, so neither = 4 and both = <b>8</b>.', 'Check: 14 + 8 + 10 + 4 = 36 ✓'] },
   ],
-  adult: '<b>KSSR link:</b> Enrichment (KBAT): Venn diagrams and set notation are met in <b>Form 1</b> (Sets), but simple overlapping-group problems often appear in primary KBAT questions and competitions. They use Year 3 addition and subtraction; multiples (e, g) link to Year 3 to 5 multiplication facts.<br><b>Where the idea comes from:</b> the circles are named after John Venn, an English logician, who popularised them in 1880.<br><b>Common mistakes:</b> forgetting to subtract the overlap; putting the whole group\'s number in the "only" part.<br><b>Tip:</b> draw two hula hoops on the floor and let family members stand inside.',
+  adult: '<b>Thai curriculum:</b> Enrichment (higher-order thinking): Venn diagrams and sets are met in <b>Mathayom 4</b>, but simple overlapping-group problems often appear in primary higher-order thinking questions and competitions. They use Prathom 3 addition and subtraction (ค 1.1 ป.3/5–9); multiples (e, g) link to multiplication facts and to multiples and LCM in Prathom 6 (ค 1.1 ป.6/4–6).<br><b>Where the idea comes from:</b> the circles are named after John Venn, an English logician, who popularised them in 1880.<br><b>Common mistakes:</b> forgetting to subtract the overlap; putting the whole group\'s number in the "only" part.<br><b>Tip:</b> draw two hula hoops on the floor and let family members stand inside.',
 };
 
 export default { p3t26: t26 };

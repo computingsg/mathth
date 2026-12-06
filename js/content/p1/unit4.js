@@ -1,6 +1,6 @@
-// P1 Unit 4 · Calculation Power — original content, Malaysian context.
+// P1 Unit 4 · Calculation Power — original content, Thai context.
 // Topics: how adding works (tens with tens, ones with ones; column addition); making tens;
-// Maths in Life: why the Canteen Day coupons have no RM3 coupon (the 1-2-5 pattern).
+// Maths in Life: why Thailand has no 3-baht coin (the 1-2-5 pattern).
 import { svg, T, INK } from './draw.js';
 import { blocks } from './unit1.js';
 
@@ -37,15 +37,21 @@ export function tenFrames(counts, { label = '', colors = ['#ff6b5b', '#4aa8ff', 
   });
   return svg(`0 0 ${W} 64`, g, label || 'ten-frames', `style="max-width:${Math.min(W * 1.4, 420)}px"`);
 }
-// Canteen Day coupons (RM1, RM2, RM5, RM10) drawn as tickets in a row; items like 'RM5', 'RM2', 'RM1'
+// Thai coins (฿1, ฿2, ฿5, ฿10) drawn in a row; items like '฿5', '฿2', '฿1'
+// ฿1 and ฿5 are silver, ฿2 is gold-coloured, ฿10 is gold in the middle with a silver ring.
 function money(items, { label = '' } = {}) {
   let g = '', x = 8;
   items.forEach(it => {
-    const col = { RM1: '#7ab8f5', RM2: '#b48ee8', RM5: '#7cc576', RM10: '#ff8a80' }[it] || '#ddd';
-    g += `<rect x="${x}" y="14" width="64" height="40" rx="5" fill="${col}" stroke="${INK}" stroke-width="1.6" stroke-dasharray="5 2"/>` + T(x + 32, 40, it, { size: 15 });
-    x += 72;
+    const r = { '฿1': 20, '฿2': 21, '฿5': 25, '฿10': 26 }[it] || 22;
+    const fill = { '฿1': '#d9dee6', '฿2': '#f2cf63', '฿5': '#d9dee6', '฿10': '#d9dee6' }[it] || '#ddd';
+    const cx = x + r, cy = 34;
+    g += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${INK}" stroke-width="1.6"/>`;
+    if (it === '฿10') g += `<circle cx="${cx}" cy="${cy}" r="${r - 7}" fill="#f2cf63" stroke="${INK}" stroke-width="1"/>`;
+    else g += `<circle cx="${cx}" cy="${cy}" r="${r - 4}" fill="none" stroke="#8a94a6" stroke-width="1"/>`;
+    g += T(cx, cy + 5, it, { size: 14 });
+    x += 2 * r + 10;
   });
-  return svg(`0 0 ${x + 4} 66`, g, label || `coupons: ${items.join(', ')}`, `style="max-width:${Math.min((x + 4) * 1.1, 440)}px"`);
+  return svg(`0 0 ${x + 4} 68`, g, label || `Thai coins: ${items.join(', ')}`, `style="max-width:${Math.min((x + 4) * 1.2, 440)}px"`);
 }
 
 // ---------- t09 · How adding works ----------
@@ -56,8 +62,8 @@ const t09 = {
   skills: ['Split into tens and ones', 'Line up the places', 'Start from the ones'],
   img: { src: 'img/p1/t09-banner.webp', alt: 'In the school garden, pupils put plastic bottles into blue recycling bins beside the vegetable beds.' },
   explore: {
-    setup: 'Aisyah\'s class collects <b>35</b> plastic bottles for recycling on Monday and <b>22</b> on Tuesday. How many bottles is that altogether?',
-    img: { src: 'img/p1/t09-explore.webp', alt: 'Aisyah and Arjun carry bags of plastic bottles along a path towards a blue recycling bin.' },
+    setup: 'Fatimah\'s class collects <b>35</b> plastic bottles for recycling on Monday and <b>22</b> on Tuesday. How many bottles is that altogether?',
+    img: { src: 'img/p1/t09-explore.webp', alt: 'Fatimah and Boonmee carry bags of plastic bottles along a path towards a blue recycling bin.' },
     art: () => blocks(0, 3, 5, { label: '35 as 3 tens and 5 ones' }) + blocks(0, 2, 2, { label: '22 as 2 tens and 2 ones' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: '35 + 22… that is a big sum for me.' },
@@ -86,16 +92,16 @@ const t09 = {
       hint: '5 is a ones number. Where are the ones in 34?', solution: ['The 4 in 34 is in the ones place.', 'So the 5 goes <b>under the 4</b>: 34 + 5 = 39.'] },
     { id: 'e', level: 2, type: 'blanks', prompt: 'The ones make more than 10. Work it out.', art: colAdd([38, 25], { label: 'Column addition: 38 plus 25' }),
       template: '38 + 25 = {0}', blanks: [{ answer: 63 }], hint: 'Ones: 8 + 5 = 13. That is 1 ten and 3 ones.', solution: ['Ones: 8 + 5 = 13. Write 3, carry 1 ten.', 'Tens: 3 + 2 + 1 = 6. Answer: <b>63</b>.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Wei Ming reads <b>46</b> pages on Saturday and <b>27</b> pages on Sunday. How many pages does he read?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Tawan reads <b>46</b> pages on Saturday and <b>27</b> pages on Sunday. How many pages does he read?',
       template: '{0} pages', blanks: [{ answer: 73 }], hint: 'Tens: 40 + 20. Ones: 6 + 7.', solution: ['Tens: 40 + 20 = 60. Ones: 6 + 7 = 13.', '60 + 13 = <b>73</b> pages.'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'A peek at bigger numbers. Add hundreds to hundreds, tens to tens, ones to ones.', art: colAdd([125, 243], { label: 'Column addition: 125 plus 243' }),
       template: '125 + 243 = {0}', blanks: [{ answer: 368 }], hint: '100 + 200, 20 + 40, 5 + 3.', solution: ['Hundreds: 3. Tens: 6. Ones: 8.', '125 + 243 = <b>368</b>.'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'Work it out. Watch the ones!', template: '168 + 215 = {0}', blanks: [{ answer: 383 }],
       hint: 'Ones: 8 + 5 = 13. Carry 1 ten.', solution: ['Ones: 13, write 3 carry 1. Tens: 6 + 1 + 1 = 8. Hundreds: 1 + 2 = 3.', 'Answer: <b>383</b>.'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'Dayang thinks of a number. She adds <b>25</b> and gets <b>61</b>. What is her number?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Ami thinks of a number. She adds <b>25</b> and gets <b>61</b>. What is her number?',
       template: '{0}', blanks: [{ answer: 36 }], hint: 'What adds to 25 to make 61? Tens first, then ones.', solution: ['25 + 30 = 55, and 55 + 6 = 61.', 'So she added 36: her number is <b>36</b>. Check: 36 + 25 = 61 ✓.'] },
   ],
-  adult: '<b>KSSR link:</b> Within KSSR Mathematics Year 1 (Basic Operations: addition within 100, with and without regrouping). Three-digit sums (g, h) preview Year 2.<br><b>Common mistakes:</b> lining numbers up on the left instead of the right; forgetting to add the carried ten.<br><b>Tip:</b> use base-ten blocks or bundles of sticks and trade 10 ones for a ten whenever you can.',
+  adult: '<b>Thai curriculum:</b> Prathom 1, Number and Algebra (ค 1.1 ป.1/4–5, addition within 100 and word problems, with and without carrying). Three-digit sums (g, h) preview Prathom 2 (ค 1.1 ป.2/4, within 1,000).<br><b>Common mistakes:</b> lining numbers up on the left instead of the right; forgetting to add the carried ten.<br><b>Tip:</b> use base-ten blocks or bundles of sticks and trade 10 ones for a ten whenever you can.',
 };
 
 // ---------- t10 · Making tens ----------
@@ -106,8 +112,8 @@ const t10 = {
   skills: ['Number bonds to 10', 'Pair numbers that make 10', 'Borrow to make a ten'],
   img: { src: 'img/p1/t10-banner.webp', alt: 'A busy school canteen: pupils queue at a food stall and eat at long tables.' },
   explore: {
-    setup: 'At recess, Arjun buys snacks. He pays <b>7</b> coins, <b>8</b> coins, <b>3</b> coins and <b>2</b> coins at four stalls. Each time, he says, "Thank you, Auntie!" Dayang says she can add up his coins in her head in one go. How?',
-    img: { src: 'img/p1/t10-explore.webp', alt: 'Arjun holds out his coins to a smiling canteen auntie at a fruit and snack stall, with Dayang beside him.' },
+    setup: 'At recess, Boonmee buys snacks. He pays <b>7</b> coins, <b>8</b> coins, <b>3</b> coins and <b>2</b> coins at four stalls. Each time, he smiles and says, "Thank you, Pa (Auntie)!" Ami says she can add up his coins in her head in one go. How?',
+    img: { src: 'img/p1/t10-explore.webp', alt: 'Boonmee holds out his coins to a smiling canteen auntie at a fruit and snack stall, with Ami beside him.' },
     art: () => tenFrames([[7, 3], [8, 2]], { label: 'Two full ten-frames: 7 red and 3 blue make 10; 8 red and 2 blue make 10' }),
     steps: [
       { who: 'arjun', mood: 'think', text: '7 + 8 = 15, then 15 + 3 = 18, then 18 + 2 = 20. Phew!' },
@@ -140,55 +146,55 @@ const t10 = {
       hint: '28 + 10 = 38. Then take away 1.', solution: ['28 + 10 = 38.', '38 − 1 = <b>37</b>.'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'Pair up the numbers cleverly.', template: '2 + 4 + 6 + 8 + 12 + 14 + 16 + 18 = {0}', blanks: [{ answer: 80 }],
       hint: '2 + 18, 4 + 16, …', solution: ['2 + 18 = 20, 4 + 16 = 20, 6 + 14 = 20, 8 + 12 = 20.', '20 + 20 + 20 + 20 = <b>80</b>.'] },
-    { id: 'i', level: 3, type: 'blanks', prompt: 'Aisyah has <b>17</b> marbles. Wei Ming gives her <b>9</b>, and Dayang gives her <b>3</b>. How many does she have now?',
+    { id: 'i', level: 3, type: 'blanks', prompt: 'Fatimah has <b>17</b> marbles. Tawan gives her <b>9</b>, and Ami gives her <b>3</b>. How many does she have now?',
       template: '{0} marbles', blanks: [{ answer: 29 }], hint: '17 + 3 = 20 first.', solution: ['17 + 3 = 20.', '20 + 9 = <b>29</b> marbles.'] },
   ],
-  adult: '<b>KSSR link:</b> Within KSSR Mathematics Year 1 (Basic Operations: number bonds and addition within 100, "make ten" strategy). Pairing long lists (e, h) is KBAT.<br><b>Common mistakes:</b> always adding left to right instead of looking for tens; borrowing 1 but forgetting to take it away from the other number.<br><b>Tip:</b> play "friends of ten" snap with playing cards (remove the picture cards).',
+  adult: '<b>Thai curriculum:</b> Prathom 1, Number and Algebra (ค 1.1 ป.1/4–5, addition within 100; the "make ten" strategy). Pairing long lists (e, h) is higher-order thinking.<br><b>Common mistakes:</b> always adding left to right instead of looking for tens; borrowing 1 but forgetting to take it away from the other number.<br><b>Tip:</b> play "friends of ten" snap with playing cards (remove the picture cards).',
 };
 
-// ---------- L1 · Maths in Life: Why is there no RM3 coupon? ----------
+// ---------- L1 · Maths in Life: Why is there no 3-baht coin? ----------
 const L1 = {
   id: 'p1L1',
-  title: 'Maths in Life: Why Is There No RM3 Coupon?',
-  intro: 'On Canteen Day at school, every stall takes coupons worth <b>RM1</b>, <b>RM2</b> and <b>RM5</b>, but there is no RM3 or RM4 coupon. Why not? Because with <b>RM1, RM2 and RM5</b> you can already make <b>every</b> amount from RM1 to RM10 using just a few pieces. An RM3 coupon would not be needed! Our 10, 20 and 50 sen coins follow the same 1-2-5 idea.',
-  skills: ['Make amounts with RM1, RM2 and RM5', 'Use as few pieces as possible', 'Count the ways'],
-  img: { src: 'img/p1/l1-banner.webp', alt: 'A school bookshop with shelves of exercise books, pencil cases and paints, and a smiling shopkeeper at the till.' },
+  title: 'Maths in Life: Why Is There No 3-Baht Coin?',
+  intro: 'Thai coins come as <b>฿1</b>, <b>฿2</b>, <b>฿5</b> and ฿10, but there is no ฿3 or ฿4 coin. Why not? Because with <b>฿1, ฿2 and ฿5</b> you can already make <b>every</b> amount from ฿1 to ฿10 using just a few coins. A ฿3 coin would not be needed! The ฿10 coin and the ฿20 and ฿50 notes follow the same 1-2-5 idea.',
+  skills: ['Make amounts with ฿1, ฿2 and ฿5', 'Use as few coins as possible', 'Count the ways'],
+  img: { src: 'img/p1/l1-banner.webp', alt: 'The school co-op shop with shelves of exercise books, pencil cases and paints, and a smiling shopkeeper at the till.' },
   explore: {
-    setup: 'On Canteen Day, Dayang wants to buy a pencil case for <b>RM3</b> at the school bookshop stall. Every stall takes coupons worth RM1, RM2 and RM5. "Why isn\'t there an RM3 coupon?" she asks. Can she pay exactly RM3 with the coupons in her purse?',
-    art: () => money(['RM1', 'RM2', 'RM5']),
+    setup: 'At the school co-op shop, Ami wants to buy a pencil for <b>฿3</b>. In her purse she has ฿1, ฿2 and ฿5 coins. "Why isn\'t there a ฿3 coin?" she asks. Can she pay exactly ฿3 with the coins in her purse?',
+    art: () => money(['฿1', '฿2', '฿5']),
     steps: [
-      { who: 'chloe', mood: 'think', text: 'I have RM1, RM2 and RM5 coupons. No RM3.' },
-      { who: 'leo', mood: 'teach', text: 'What makes RM3? <b>RM2 + RM1</b> = RM3. Just two pieces!' },
-      { who: 'weiming', text: 'And RM4 is <b>RM2 + RM2</b>. RM6 is RM5 + RM1. RM7 is RM5 + RM2. RM8 is RM5 + RM2 + RM1.' },
-      { who: 'leo', mood: 'teach', text: 'With RM1, RM2 and RM5, every amount up to RM10 needs <b>3 pieces or fewer</b>. So an RM3 coupon would just be extra.' },
-      { who: 'chloe', mood: 'happy', text: 'So I pay with an RM2 coupon and an RM1 coupon. Mystery solved!' },
+      { who: 'chloe', mood: 'think', text: 'I have ฿1, ฿2 and ฿5 coins. No ฿3.' },
+      { who: 'leo', mood: 'teach', text: 'What makes ฿3? <b>฿2 + ฿1</b> = ฿3. Just two coins!' },
+      { who: 'weiming', text: 'And ฿4 is <b>฿2 + ฿2</b>. ฿6 is ฿5 + ฿1. ฿7 is ฿5 + ฿2. ฿8 is ฿5 + ฿2 + ฿1.' },
+      { who: 'leo', mood: 'teach', text: 'With ฿1, ฿2 and ฿5, every amount up to ฿10 needs <b>3 coins or fewer</b>. So a ฿3 coin would just be extra.' },
+      { who: 'chloe', mood: 'happy', text: 'So I pay with a ฿2 coin and a ฿1 coin. Mystery solved!' },
     ],
   },
   keys: [
-    { title: 'The 1-2-5 pattern', text: 'Coupons come in RM1, RM2 and RM5. Our 10, 20 and 50 sen coins use the same pattern.' },
-    { title: 'Make RM3', text: 'RM3 = RM2 + RM1. RM4 = RM2 + RM2.' },
-    { title: 'Fewest pieces', text: 'Start with the biggest coupon that fits, then fill up.' },
+    { title: 'The 1-2-5 pattern', text: 'Coins come as ฿1, ฿2 and ฿5. The ฿10 coin and the ฿20 and ฿50 notes use the same pattern.' },
+    { title: 'Make ฿3', text: '฿3 = ฿2 + ฿1. ฿4 = ฿2 + ฿2.' },
+    { title: 'Fewest coins', text: 'Start with the biggest coin that fits, then fill up.' },
     { title: 'Many ways', text: 'An amount can often be made in more than one way.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'How much are these coupons worth?', art: money(['RM5', 'RM2', 'RM1']),
-      template: 'RM{0}', blanks: [{ answer: 8 }], hint: '5 + 2 + 1.', solution: ['RM5 + RM2 + RM1 = <b>RM8</b>.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'What is the <b>fewest</b> number of coupons (using RM1, RM2 and RM5) to make <b>RM7</b>?',
-      template: '{0} coupons', blanks: [{ answer: 2 }], hint: 'Start with an RM5 coupon.', solution: ['RM7 = RM5 + RM2.', 'That is <b>2</b> coupons.'] },
-    { id: 'c', level: 1, type: 'blanks', prompt: 'Wei Ming pays for an <b>RM4</b> book with an <b>RM5</b> note. He checks his change before he leaves the counter. How much change should he get?',
-      template: 'RM{0}', blanks: [{ answer: 1 }], hint: '5 − 4.', solution: ['RM5 − RM4 = <b>RM1</b>.'] },
-    { id: 'd', level: 2, type: 'blanks', prompt: 'What is the <b>fewest</b> number of coupons (using RM1, RM2 and RM5) to make <b>RM9</b>?',
-      template: '{0} coupons', blanks: [{ answer: 3 }], hint: 'RM5 first, then RM4 more.', solution: ['RM9 = RM5 + RM2 + RM2.', 'That is <b>3</b> coupons.'] },
-    { id: 'e', level: 2, type: 'blanks', prompt: 'How many different ways can you make <b>RM5</b> using only <b>RM1</b> coupons and <b>RM2</b> coupons?',
-      template: '{0} ways', blanks: [{ answer: 3 }], hint: 'Try 0, 1 or 2 coupons of RM2.', solution: ['No RM2: five RM1 coupons. One RM2: RM2 + three RM1. Two RM2: RM2 + RM2 + RM1.', 'That is <b>3</b> ways.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Aisyah has two <b>RM5</b> coupons and three <b>RM2</b> coupons. How much are her coupons worth?',
-      template: 'RM{0}', blanks: [{ answer: 16 }], hint: '5 + 5 = 10, then 2 + 2 + 2.', solution: ['RM5 + RM5 = RM10. RM2 + RM2 + RM2 = RM6.', 'RM10 + RM6 = <b>RM16</b>.'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'Arjun has <b>one</b> RM1 coupon, <b>one</b> RM2 coupon and <b>one</b> RM5 coupon. Using one or more of them, how many <b>different amounts</b> can he pay exactly?',
-      template: '{0} amounts', blanks: [{ answer: 7 }], hint: 'List them: RM1, RM2, RM5, RM1 + RM2, …', solution: ['RM1, RM2, RM5, RM3 (RM1 + RM2), RM6 (RM1 + RM5), RM7 (RM2 + RM5), RM8 (all three).', 'That is <b>7</b> different amounts.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'Using RM1, RM2 and RM5 coupons, what is the <b>fewest</b> number of coupons needed to make <b>RM18</b>?',
-      template: '{0} coupons', blanks: [{ answer: 5 }], hint: 'Use as many RM5 coupons as you can.', solution: ['RM5 + RM5 + RM5 = RM15, then RM3 more = RM2 + RM1.', 'That is 3 + 2 = <b>5</b> coupons.'] },
+    { id: 'a', level: 1, type: 'blanks', prompt: 'How much are these coins worth?', art: money(['฿5', '฿2', '฿1']),
+      template: '฿{0}', blanks: [{ answer: 8 }], hint: '5 + 2 + 1.', solution: ['฿5 + ฿2 + ฿1 = <b>฿8</b>.'] },
+    { id: 'b', level: 1, type: 'blanks', prompt: 'What is the <b>fewest</b> number of coins (using ฿1, ฿2 and ฿5) to make <b>฿7</b>?',
+      template: '{0} coins', blanks: [{ answer: 2 }], hint: 'Start with a ฿5 coin.', solution: ['฿7 = ฿5 + ฿2.', 'That is <b>2</b> coins.'] },
+    { id: 'c', level: 1, type: 'blanks', prompt: 'Tawan pays for a <b>฿4</b> eraser with a <b>฿5</b> coin. He checks his change before he leaves the counter. How much change should he get?',
+      template: '฿{0}', blanks: [{ answer: 1 }], hint: '5 − 4.', solution: ['฿5 − ฿4 = <b>฿1</b>.'] },
+    { id: 'd', level: 2, type: 'blanks', prompt: 'What is the <b>fewest</b> number of coins (using ฿1, ฿2 and ฿5) to make <b>฿9</b>?',
+      template: '{0} coins', blanks: [{ answer: 3 }], hint: '฿5 first, then ฿4 more.', solution: ['฿9 = ฿5 + ฿2 + ฿2.', 'That is <b>3</b> coins.'] },
+    { id: 'e', level: 2, type: 'blanks', prompt: 'How many different ways can you make <b>฿5</b> using only <b>฿1</b> coins and <b>฿2</b> coins?',
+      template: '{0} ways', blanks: [{ answer: 3 }], hint: 'Try 0, 1 or 2 coins of ฿2.', solution: ['No ฿2: five ฿1 coins. One ฿2: ฿2 + three ฿1. Two ฿2: ฿2 + ฿2 + ฿1.', 'That is <b>3</b> ways.'] },
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Fatimah has two <b>฿5</b> coins and three <b>฿2</b> coins in her piggy bank. How much are her coins worth?',
+      template: '฿{0}', blanks: [{ answer: 16 }], hint: '5 + 5 = 10, then 2 + 2 + 2.', solution: ['฿5 + ฿5 = ฿10. ฿2 + ฿2 + ฿2 = ฿6.', '฿10 + ฿6 = <b>฿16</b>.'] },
+    { id: 'g', level: 3, type: 'blanks', prompt: 'Boonmee has <b>one</b> ฿1 coin, <b>one</b> ฿2 coin and <b>one</b> ฿5 coin. Using one or more of them, how many <b>different amounts</b> can he pay exactly?',
+      template: '{0} amounts', blanks: [{ answer: 7 }], hint: 'List them: ฿1, ฿2, ฿5, ฿1 + ฿2, …', solution: ['฿1, ฿2, ฿5, ฿3 (฿1 + ฿2), ฿6 (฿1 + ฿5), ฿7 (฿2 + ฿5), ฿8 (all three).', 'That is <b>7</b> different amounts.'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'Using only ฿1, ฿2 and ฿5 coins, what is the <b>fewest</b> number of coins needed to make <b>฿18</b>?',
+      template: '{0} coins', blanks: [{ answer: 5 }], hint: 'Use as many ฿5 coins as you can.', solution: ['฿5 + ฿5 + ฿5 = ฿15, then ฿3 more = ฿2 + ฿1.', 'That is 3 + 2 = <b>5</b> coins.'] },
   ],
-  adult: '<b>About this page:</b> the Canteen Day coupons (RM1, RM2, RM5) follow the 1-2-5 pattern used for money in many countries: any amount needs only a few pieces, so an RM3 or RM4 coupon would add little. Malaysian money uses the same idea in its 10, 20 and 50 sen coins and its RM10, RM20 and RM50 notes (alongside RM1, RM5 and RM100 notes and the 5 sen coin).<br><b>KSSR link:</b> Within KSSR Mathematics Year 1 (Money: recognising Malaysian notes and coins, making amounts in ringgit). Finding the fewest pieces and counting the ways (g, h) are KBAT.<br><b>Tip:</b> play "kedai runcit" with real or toy money and challenge your child to pay using the fewest pieces.',
+  adult: '<b>About this page:</b> Thai coins (฿1, ฿2, ฿5, ฿10) follow the 1-2-5 pattern used for money in many countries: any amount needs only a few pieces, so a ฿3 or ฿4 coin would add little. Thai money uses the same idea in its ฿10 coin and ฿20 and ฿50 notes (alongside the ฿100, ฿500 and ฿1,000 notes and the 25 and 50 satang coins). Question h deliberately leaves out the ฿10 coin (with it, ฿18 needs only 4 coins).<br><b>Thai curriculum:</b> money is a Prathom 3 indicator in Thailand (ค 2.1 ป.3/1), so these questions are early for Prathom 1; the sums themselves are Prathom 1 addition and subtraction within 100 (ค 1.1 ป.1/5). Finding the fewest coins and counting the ways (g, h) are higher-order thinking.<br><b>Tip:</b> play "mom-and-pop shop" (ร้านโชห่วย) with real or toy coins and challenge your child to pay using the fewest coins. Save the coins in a piggy bank afterwards!',
 };
 
 export default { p1t09: t09, p1t10: t10, p1L1: L1 };
