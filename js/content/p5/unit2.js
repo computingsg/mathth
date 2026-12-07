@@ -478,7 +478,7 @@ const t07 = {
   skills: ['Friendly pairs', 'Distributive law', 'Rounding and adjusting'],
   img: { src: 'img/p5/t07-banner.webp', alt: 'A boy racing a calculator in mental sums at a school maths fair while classmates cheer' },
   explore: {
-    img: { src: 'img/p5/t07-explore.webp', alt: 'Two pupils buying khao man kai (chicken rice) at a busy food court' },
+    img: { src: 'img/p5/t07-explore.webp', alt: 'Fatimah and Ami waiting with trays at Lung Ismail\'s halal khao man kai stall in a busy food court in Hat Yai' },
     setup: 'At a food court in Hat Yai, Lung Ismail\'s halal khao man kai stall gets <b>8</b> trays of chicken in the morning, each weighing <b>4.25 kg</b>, and <b>2</b> more trays of the same weight in the afternoon. Ami and Fatimah, waiting for their lunch, try to find the total weight in their heads.',
     steps: [
       { who: 'chloe', mood: 'think', text: '8 × 4.25 = … and then 2 × 4.25 = … and then add them. That\'s a lot of steps!' },

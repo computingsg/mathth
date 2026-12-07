@@ -156,14 +156,18 @@ export const TH = {
     'ป.5 มาแล้ว! ช้างน้อยกลับมาพร้อมปริศนาใหม่เรื่องตัวประกอบ พื้นที่ การเดินทาง การนับอย่างฉลาด และอีกมากมาย ทั้งหมดเกิดขึ้นในประเทศไทย',
   'Prathom 6 is here! Chang Noi the baby elephant brings numbers below zero, clever circle shortcuts, arrangements, clock hands, teamwork problems and more, all set around Thailand.':
     'ป.6 มาแล้ว! ช้างน้อยพาไปพบกับจำนวนที่น้อยกว่าศูนย์ ทางลัดเรื่องวงกลม การจัดเรียง เข็มนาฬิกา โจทย์การทำงานร่วมกัน และอีกมากมาย ทั้งหมดเกิดขึ้นในประเทศไทย',
-  'Four pupils in school uniform playing hopscotch on a grid of coloured shapes in a park beside blocks of flats':
-    'นักเรียนสี่คนในชุดนักเรียนกำลังเล่นตั้งเตบนตารางรูปทรงหลากสีในสวนสาธารณะข้างอาคารที่พักอาศัย',
-  'Tawan, Fatimah, Boonmee and Ami solving maths puzzles together at a picnic table under a tree near blocks of flats':
-    'ตะวัน ฟาตีมะห์ บุญมี และอามี่ ช่วยกันไขปริศนาคณิตศาสตร์ที่โต๊ะปิกนิกใต้ต้นไม้ใกล้อาคารที่พักอาศัย',
-  'Four pupils in school uniform solving number puzzles at a round stone table on the ground floor of a block of flats':
-    'นักเรียนสี่คนในชุดนักเรียนกำลังไขปริศนาตัวเลขที่โต๊ะหินกลมชั้นล่างของอาคารที่พักอาศัย',
-  'Four pupils in school uniform solving shape puzzles at a round table in a sunny rooftop garden among blocks of flats':
-    'นักเรียนสี่คนในชุดนักเรียนกำลังไขปริศนารูปทรงที่โต๊ะกลมในสวนบนดาดฟ้าท่ามกลางแสงแดด รายล้อมด้วยอาคารที่พักอาศัย',
+  'Tawan, Fatimah, Boonmee and Ami in school uniform make triangles and squares from coloured sticks on a picnic mat in Lumphini Park, Bangkok, with the lake and city towers behind':
+    'ตะวัน ฟาตีมะห์ บุญมี และอามี่ในชุดนักเรียน ช่วยกันต่อรูปสามเหลี่ยมและรูปสี่เหลี่ยมจากไม้สีบนเสื่อปิกนิกในสวนลุมพินี กรุงเทพฯ ข้างหลังเป็นทะเลสาบและตึกสูงของเมือง',
+  'Tawan, Fatimah, Boonmee and Ami in school uniform solve a shape puzzle on a slate on the pier of a floating market, with fruit boats on the canal behind':
+    'ตะวัน ฟาตีมะห์ บุญมี และอามี่ในชุดนักเรียน ช่วยกันแก้ปริศนารูปทรงบนกระดานชนวนที่ท่าน้ำของตลาดน้ำ ข้างหลังมีเรือขายผลไม้ในคลอง',
+  'Tawan, Fatimah, Boonmee and Ami in school uniform measure the old brick city wall of Chiang Mai with a long tape measure beside the moat':
+    'ตะวัน ฟาตีมะห์ บุญมี และอามี่ในชุดนักเรียน ใช้สายวัดยาววัดกำแพงเมืองอิฐเก่าของเชียงใหม่ริมคูเมือง',
+  'Tawan, Fatimah, Boonmee and Ami in school uniform solve a puzzle with shape cards at a table in a Bangkok street market, under the BTS Skytrain line':
+    'ตะวัน ฟาตีมะห์ บุญมี และอามี่ในชุดนักเรียน ช่วยกันแก้ปริศนาด้วยบัตรรูปทรงที่โต๊ะในตลาดริมถนนกรุงเทพฯ ใต้รางรถไฟฟ้าบีทีเอส',
+  'Tawan, Fatimah, Boonmee and Ami in school uniform mark out a rectangle with pegs and rope beside the rice fields near Khon Kaen':
+    'ตะวัน ฟาตีมะห์ บุญมี และอามี่ในชุดนักเรียน ใช้หมุดกับเชือกกำหนดรูปสี่เหลี่ยมผืนผ้าข้างทุ่งนาใกล้ขอนแก่น',
+  'Tawan, Fatimah, Boonmee and Ami in school uniform draw a circle and a triangle in the sand with a stick and string on a beach in Krabi, with limestone cliffs and long-tail boats behind':
+    'ตะวัน ฟาตีมะห์ บุญมี และอามี่ในชุดนักเรียน ใช้ไม้กับเชือกวาดวงกลมและรูปสามเหลี่ยมบนผืนทรายที่ชายหาดกระบี่ ข้างหลังเป็นหน้าผาหินปูนและเรือหางยาว',
   // topic page
   "That page isn't ready yet": 'หน้านั้นยังไม่พร้อม',
   'Back to all grades': 'กลับไปหน้ารวมทุกชั้น',

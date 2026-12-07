@@ -145,16 +145,18 @@ function renderIndex() {
 
 // Level home heroes. img: an AI scene (P1 and P2 scenes showed the old lion mascot, so they use the SVG scene instead).
 const HEROES = {
-  p1: { h: ["Hello, I'm ", 'Chang Noi!'], p: 'Prathom 1 is here! Chang Noi the baby elephant brings tens and ones, balances and races, shapes and patterns, counting puzzles and more, all set around Thailand.' },
-  p2: { h: ["Let's think with ", 'Chang Noi!'], p: 'Prathom 2 is here! Chang Noi the baby elephant brings odd and even numbers, magic squares, cube puzzles, tree-planting problems, bar models and more, all set around Thailand.' },
+  p1: { h: ["Hello, I'm ", 'Chang Noi!'], p: 'Prathom 1 is here! Chang Noi the baby elephant brings tens and ones, balances and races, shapes and patterns, counting puzzles and more, all set around Thailand.',
+    img: { src: 'img/p1/hero.webp', h: 675, alt: 'Tawan, Fatimah, Boonmee and Ami in school uniform make triangles and squares from coloured sticks on a picnic mat in Lumphini Park, Bangkok, with the lake and city towers behind' } },
+  p2: { h: ["Let's think with ", 'Chang Noi!'], p: 'Prathom 2 is here! Chang Noi the baby elephant brings odd and even numbers, magic squares, cube puzzles, tree-planting problems, bar models and more, all set around Thailand.',
+    img: { src: 'img/p2/hero.webp', h: 675, alt: 'Tawan, Fatimah, Boonmee and Ami in school uniform solve a shape puzzle on a slate on the pier of a floating market, with fruit boats on the canal behind' } },
   p3: { h: ['Puzzle time with ', 'Chang Noi!'], p: 'Prathom 3 is here! Chang Noi the baby elephant brings clever ways to add and multiply, magic number shapes, catch-up races, counting tricks and more, all set around Thailand.',
-    img: { src: 'img/p3/hero.webp', h: 676, alt: 'Four pupils in school uniform playing hopscotch on a grid of coloured shapes in a park beside blocks of flats' } },
+    img: { src: 'img/p3/hero.webp', h: 675, alt: 'Tawan, Fatimah, Boonmee and Ami in school uniform measure the old brick city wall of Chiang Mai with a long tape measure beside the moat' } },
   p4: { h: ['Think like a ', 'maths detective!'], p: 'Join Chang Noi the baby elephant and friends for Prathom 4 puzzles set around Thailand: the night market, the BTS Skytrain, the temple fair and more.',
-    img: { src: 'img/p4/hero.webp', h: 675, alt: 'Tawan, Fatimah, Boonmee and Ami solving maths puzzles together at a picnic table under a tree near blocks of flats' } },
+    img: { src: 'img/p4/hero.webp', h: 675, alt: 'Tawan, Fatimah, Boonmee and Ami in school uniform solve a puzzle with shape cards at a table in a Bangkok street market, under the BTS Skytrain line' } },
   p5: { h: ['Level up your ', 'maths thinking!'], p: 'Prathom 5 is here! Chang Noi the baby elephant is back with new puzzles about factors, areas, journeys, clever counting and more, all set around Thailand.',
-    img: { src: 'img/p5/hero.webp', h: 676, alt: 'Four pupils in school uniform solving number puzzles at a round stone table on the ground floor of a block of flats' } },
+    img: { src: 'img/p5/hero.webp', h: 675, alt: 'Tawan, Fatimah, Boonmee and Ami in school uniform mark out a rectangle with pegs and rope beside the rice fields near Khon Kaen' } },
   p6: { h: ['Ready for the ', 'big leagues?'], p: 'Prathom 6 is here! Chang Noi the baby elephant brings numbers below zero, clever circle shortcuts, arrangements, clock hands, teamwork problems and more, all set around Thailand.',
-    img: { src: 'img/p6/hero.webp', h: 676, alt: 'Four pupils in school uniform solving shape puzzles at a round table in a sunny rooftop garden among blocks of flats' } },
+    img: { src: 'img/p6/hero.webp', h: 675, alt: 'Tawan, Fatimah, Boonmee and Ami in school uniform draw a circle and a triangle in the sand with a stick and string on a beach in Krabi, with limestone cliffs and long-tail boats behind' } },
 };
 function renderHome() {
   const L = current, H = HEROES[L.key];
