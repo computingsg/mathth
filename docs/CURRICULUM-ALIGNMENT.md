@@ -1,6 +1,6 @@
 # TH Maths Thinkers: alignment with the Thai primary mathematics curriculum
 
-This maps every page of the site (Prathom 1 to 6, 206 topic pages) to the mathematics learning area of the **Basic
+This maps every page of the site (Prathom 1 to 6, 210 topic pages) to the mathematics learning area of the **Basic
 Education Core Curriculum B.E. 2551 (revised B.E. 2560)** and its grade-level indicators (ตัวชี้วัด), developed by OBEC
 with IPST (สสวท.). The indicators are summarised in [curriculum/TH-INDICATORS.md](curriculum/TH-INDICATORS.md); the
 topic-by-topic tables are in `docs/curriculum/<grade>-<unit>.md` (listed below). Each topic's "Notes for parents &
@@ -12,18 +12,18 @@ textbooks or by a Thai teacher. Secondary placements (ม.1 to ม.6) are approx
 
 ## The short answer
 The site is a **higher-order-thinking enrichment** course, not a replacement for the IPST textbook sequence. About
-one page in six sits squarely on a Thai indicator for that grade and three in ten partly do; half use the grade's
+one page in five sits squarely on a Thai indicator for that grade and three in ten partly do; half use the grade's
 skills in non-routine problems with no matching indicator; 12 pages (mostly ป.6) go beyond primary on purpose.
 
 | Grade | Pages | Core | Partly | Enrichment | Beyond primary |
 |---|---|---|---|---|---|
 | ป.1 | 34 | 12 | 11 | 11 | 0 |
 | ป.2 | 35 | 9 | 12 | 14 | 0 |
-| ป.3 | 36 | 4 | 13 | 19 | 0 |
-| ป.4 | 34 | 3 | 10 | 20 | 1 |
+| ป.3 | 38 | 6 | 13 | 19 | 0 |
+| ป.4 | 36 | 5 | 10 | 20 | 1 |
 | ป.5 | 36 | 3 | 9 | 24 | 0 |
 | ป.6 | 31 | 6 | 6 | 8 | 11 |
-| **Total** | **206** | **37** | **61** | **96** | **12** |
+| **Total** | **210** | **41** | **61** | **96** | **12** |
 
 Core = the page practises a Thai indicator of that grade. Partly = some questions do, others reach above it.
 Enrichment = uses the grade's skills in non-routine problems with no matching indicator. Beyond primary = needs
@@ -41,20 +41,19 @@ Mathayom content.
 - Thai ป.1 measures mass in kg and **ขีด** (1 ขีด = 100 g); the ป.2 page "Weighing in Khit at the Market" uses it.
 
 ## Gaps: Thai indicators no page practises yet
-94 of the 116 indicators are cited by at least one page. These 22 are not (some are touched in passing):
+99 of the 116 indicators are cited by at least one page. These 17 are not (some are touched in passing):
 
 | Strand | Indicators with no page | What is missing |
 |---|---|---|
 | Number (ค 1.1) | ป.2/2–3 | Comparing and ordering numbers to 1,000 from situations (covered in ป.1 and ป.3 pages instead). |
-| Fractions | ป.3/10–11, ป.4/4, ป.4/13–14, ป.6/1 | Routine adding and subtracting of fractions with the same or related denominators, and ordering fractions and mixed numbers. The pages use fractions inside puzzles but rarely practise the procedures. |
+| Fractions | ป.6/1 | Comparing and ordering fractions and mixed numbers with unrelated denominators. |
 | Decimals and percent | ป.5/9, ป.6/9–10 | Two-step percentage problems; dividing by a decimal. |
 | Measurement (ค 2.1) | ป.2/6, ป.3/7–10, ป.5/2, ป.6/1 | Litres in ป.2; weighing in kg, ขีด, g and metric tons in ป.3; mass conversion with decimals in ป.5; the volume of solids built from cuboids in ป.6. |
 | Geometry (ค 2.2) | ป.4/2, ป.5/2–3, ป.6/2 | Constructions with ruler and protractor (rectangles, quadrilaterals, triangles) and classifying quadrilaterals. These need drawing tools the site does not have. |
 
 Every ค 3.1 (statistics) indicator now has a page: see the "Data and Charts" unit in each grade.
 
-Suggested next pages, in order of value: a fractions-procedures topic in ป.3 and ป.4;
-a ขีด and metric-ton weighing page in ป.3; a two-step percentage page in ป.5 (discounts at a sale, VAT 7%).
+Suggested next pages, in order of value: a ขีด and metric-ton weighing page in ป.3; a two-step percentage page in ป.5 (discounts at a sale, VAT 7%).
 
 ## Beyond primary, kept on purpose for curious pupils
 Mainly ป.6 and the Challenge Zones: negative numbers and powers (ม.1), recurring decimals, equations and inequalities
@@ -63,7 +62,7 @@ combinations (ม.4–ม.6), the pigeonhole principle, supposition ("chickens a
 Each is labelled in its adult note.
 
 ## Per-unit tables
-Thai life pages, all grades: [life](curriculum/life.md) · Data and Charts pages, all grades: [stats](curriculum/stats.md)
+Thai life pages, all grades: [life](curriculum/life.md) · Data and Charts pages, all grades: [stats](curriculum/stats.md) · Fractions pages, ป.3 and ป.4: [fractions](curriculum/fractions.md)
 
 ป.1: [unit1](curriculum/p1-unit1.md) · [2](curriculum/p1-unit2.md) · [3](curriculum/p1-unit3.md) · [4](curriculum/p1-unit4.md) · [5](curriculum/p1-unit5.md) · [6](curriculum/p1-unit6.md) · [7](curriculum/p1-unit7.md) · [8](curriculum/p1-unit8.md) · [9](curriculum/p1-unit9.md) · [10](curriculum/p1-unit10.md)
 ป.2: [unit1](curriculum/p2-unit1.md) · [2](curriculum/p2-unit2.md) · [3](curriculum/p2-unit3.md) · [4](curriculum/p2-unit4.md) · [5](curriculum/p2-unit5.md) · [6](curriculum/p2-unit6.md) · [7](curriculum/p2-unit7.md) · [8](curriculum/p2-unit8.md) · [9](curriculum/p2-unit9.md) · [10](curriculum/p2-unit10.md)

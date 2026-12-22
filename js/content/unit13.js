@@ -1,4 +1,4 @@
-// Challenge Zone (shown as Unit 14) — original content, Thai context.
+// Challenge Zone (last unit in the catalog) — original content, Thai context.
 // A capstone set: every question draws on a method from an earlier unit.
 import * as A from '../art.js';
 const { svg, kid, leo } = A;

@@ -73,6 +73,11 @@ export const UNITS = [
     topics: [{ id: 'p3t26', n: 26, title: 'Two Overlapping Groups' }] },
   { id: 12, part: 'B', title: 'Data and Charts', icon: 'bar', color: '#4aa8ff',
     topics: [{ id: 'p3L6', n: 1, title: 'From Tally Marks to Tables' }] },
-  { id: 13, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#3dbb6b',
+  { id: 13, part: 'B', title: 'Adding and Subtracting Fractions', icon: 'calc', color: '#ff6b5b',
+    topics: [
+      { id: 'p3L7', n: 1, title: 'Same-Size Pieces: Add and Subtract' },
+      { id: 'p3L8', n: 2, title: 'Fraction Stories: How Much Is Left?' },
+    ] },
+  { id: 14, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#3dbb6b',
     topics: [{ id: 'p3CZ', n: '★', title: 'Mixed Challenge Problems', feature: true }] },
 ];

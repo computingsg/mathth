@@ -65,6 +65,11 @@ export const UNITS = [
     topics: [{ id: 't26', n: 26, title: 'The Pigeonhole Principle' }] },
   { id: 13, part: 'B', title: 'Data and Charts', icon: 'bar', color: '#4aa8ff',
     topics: [{ id: 'L4', n: 1, title: 'Bar Charts and Two-Way Tables' }] },
-  { id: 14, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#7b61ff',
+  { id: 14, part: 'B', title: 'Adding and Subtracting Fractions', icon: 'calc', color: '#ff6b5b',
+    topics: [
+      { id: 'L5', n: 1, title: 'Different Denominators: Cut to Match' },
+      { id: 'L6', n: 2, title: 'Mixed Numbers on the Trail' },
+    ] },
+  { id: 15, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#7b61ff',
     topics: [{ id: 'CZ', n: '★', title: 'Mixed Challenge Problems', feature: true }] },
 ];

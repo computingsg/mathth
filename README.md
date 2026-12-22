@@ -35,8 +35,8 @@ Routes keep the original level keys (`#/p1` … `#/p6`), and progress is stored 
 |---|---|---|---|---|
 | Prathom 1 (ป.1) | `#/p1` | 34 | 278 | place value to 100, comparing length, mass and speed, missing signs, < and >, making tens, solids and flat shapes, patterns, counting shapes, queues, sum and difference, undoing number sentences |
 | Prathom 2 (ป.2) | `#/p2` | 35 | 313 | odd and even, length and mass, the meaning of × and ÷, brackets, perimeter and area on grids, cube puzzles, missing digits, patterns, trees and intervals, sum and times, difference and times, working backwards |
-| Prathom 3 (ป.3) | `#/p3` | 36 | 322 | decimals and fractions, units of area and volume, grouping to calculate, perimeters and areas, magic shapes, table reasoning, calendars, meeting and catching up, bar models, age problems, counting, overlapping groups |
-| Prathom 4 (ป.4) | `#/p4` | 34 | 299 | number sense, calculation power, seeing shapes, logical thinking, maths modelling, draw a model, work backwards, make a supposition, addition and multiplication principles, overlapping groups, the worst case |
+| Prathom 3 (ป.3) | `#/p3` | 38 | 338 | decimals and fractions, units of area and volume, grouping to calculate, perimeters and areas, magic shapes, table reasoning, calendars, meeting and catching up, bar models, age problems, counting, overlapping groups |
+| Prathom 4 (ป.4) | `#/p4` | 36 | 315 | number sense, calculation power, seeing shapes, logical thinking, maths modelling, draw a model, work backwards, make a supposition, addition and multiplication principles, overlapping groups, the worst case |
 | Prathom 5 (ป.5) | `#/p5` | 36 | 315 | factors and primes, area and surface area, logical thinking, journey graphs, diagrams, supposition, equations, counting routes, colouring maps, overlapping, the worst case and the pigeonhole principle |
 | Prathom 6 (ป.6) | `#/p6` | 31 | 277 | clever calculation, recurring decimals, defined operations, inequalities, powers, negative numbers, circles, cylinders and cones, arrangements, clock hands, work problems, equations, biggest and smallest |
 
@@ -58,10 +58,13 @@ Each grade also has a **Data and Charts** unit (`js/content/pN/stats.js`, and `j
 (ป.1 to ป.3), tables (ป.3, ป.4), bar charts (ป.4, ป.5) and pie charts (ป.6). The charts are drawn by `js/content/charts.js`
 from each page's `DATA`, and `tools/verify/stats.py` checks the answers against the same numbers.
 
+ป.3 and ป.4 also have an **Adding and Subtracting Fractions** unit (`js/content/p3/fractions.js` and
+`js/content/fractions.js`). The bars are drawn by `js/content/fracs.js`, and `tools/verify/fracs.py` checks the answers.
+
 **Curriculum fit.** Each topic's "Notes for parents & teachers" says where it fits in the Thai indicators. Many pages are
 enrichment, and some deliberately go beyond primary (negative numbers, powers, recurring decimals, cylinders and cones,
 arrangements, the pigeonhole principle, clock-hand problems). The topic-by-topic map, with the indicators no page covers
-yet (mainly fraction procedures and mass), is in [docs/CURRICULUM-ALIGNMENT.md](docs/CURRICULUM-ALIGNMENT.md).
+yet (mainly mass, percentages and constructions), is in [docs/CURRICULUM-ALIGNMENT.md](docs/CURRICULUM-ALIGNMENT.md).
 
 Every unit has an independent verification script in `tools/verify/` that recomputes each answer, by brute force where
 possible, and checks that each puzzle has exactly one solution. A few money questions were rescaled ×10 to give
