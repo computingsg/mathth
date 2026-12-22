@@ -38,7 +38,7 @@ const L5 = {
   title: 'Maths in Life: The Morning After Loy Krathong',
   intro: 'On the full-moon night of Loy Krathong, people float krathongs on the water. The next morning, crews collect them and count what they are made of. A <b>pie chart</b> shows how a whole is shared out: the full circle is <b>100%</b>, and a bigger slice means a bigger share.',
   skills: ['Read a pie chart', 'Find a percentage of an amount', 'Compare shares with amounts'],
-  img: { src: 'img/p6/l5-banner.webp', alt: 'Fatimah watches as Tawan, Boonmee and Ami float banana-leaf krathongs with candles on a river under a full moon' },
+  img: { src: 'img/p6/l5-krathongs.webp', alt: 'Fatimah watches as Tawan, Boonmee and Ami float banana-leaf krathongs with candles on a river under a full moon' },
   art: () => pie([83, 13, 4]),
   explore: {
     title: 'What Were the Krathongs Made Of?',
