@@ -11,6 +11,7 @@ export const UNITS = [
       { id: 'p1t01', n: 1, title: 'Tens and Ones: Place Value' },
       { id: 'p1t02', n: 2, title: 'Writing Numbers' },
       { id: 'p1t03', n: 3, title: 'Reading Numbers' },
+      { id: 'p1L5', n: 'Life', title: 'Maths in Life: Thai Numerals Around Us', feature: true },
     ] },
   { id: 2, part: 'A', title: 'Sense of Size', icon: 'bar', color: '#4aa8ff',
     topics: [

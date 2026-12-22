@@ -110,7 +110,7 @@ const t10 = {
   title: 'Making Tens',
   intro: 'Ten is a friendly number. Look for pairs that <b>make 10</b>: 1 + 9, 2 + 8, 3 + 7, 4 + 6, 5 + 5. Add those first. To work out 9 + 6, borrow <b>1</b> from the 6 to turn 9 into 10: 10 + 5 = 15.',
   skills: ['Number bonds to 10', 'Pair numbers that make 10', 'Borrow to make a ten'],
-  img: { src: 'img/p1/t10-banner.webp', alt: 'A busy school canteen: pupils queue at a food stall and eat at long tables.' },
+  img: { src: 'img/p1/t10-banner.webp', alt: 'A busy open-air school canteen: pupils queue at a food stall and eat at long wooden tables.' },
   explore: {
     setup: 'At recess, Boonmee buys snacks. He pays <b>7</b> coins, <b>8</b> coins, <b>3</b> coins and <b>2</b> coins at four stalls. Each time, he smiles and says, "Thank you, Pa (Auntie)!" Ami says she can add up his coins in her head in one go. How?',
     img: { src: 'img/p1/t10-explore.webp', alt: 'Boonmee holds out his coins to a smiling canteen auntie at a fruit and snack stall, with Ami beside him.' },

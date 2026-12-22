@@ -1,6 +1,15 @@
 // Progress kept on this device (localStorage, falls back to memory).
-const KEY = 'sgctmath:v1';
+// Each country site has its own key: they all sit on one origin (computing.sg), so a shared key mixes their stars.
+const KEY = 'thctmath:v1';
+const OLD_KEY = 'sgctmath:v1'; // shared with the Singapore and other sites until December 2026
 let mem = {};
+// One-time carry-over, so nobody loses stars. The old record is only read: the other sites still use it.
+try {
+  if (localStorage.getItem(KEY) === null) {
+    const old = localStorage.getItem(OLD_KEY);
+    if (old) localStorage.setItem(KEY, old);
+  }
+} catch { /* private mode etc. */ }
 function load() {
   try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : {}; } catch { return mem; }
 }

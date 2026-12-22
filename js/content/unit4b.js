@@ -327,8 +327,8 @@ const t13 = {
 /* ===================== Maths Story: The Sports Day Relay Plan ===================== */
 const BLU = '#2f6fd6', RED = '#e0282e', TRACK = '#e07a5f';
 // The runners. Times are each runner's best 100 m leg time in seconds (smaller = faster).
-const S1RED = [['Beam', 15.2], ['Dao', 16.4], ['Bank', 17.6]];          // Red House's posted order, legs 1 to 3
-const S1BLUE = [['Ismail', 15.6], ['Pim', 16.8], ['Ton', 18.0]];    // Blue House runners, fastest first
+const S1RED = [['Beam', 15.2], ['Dao', 16.4], ['Bank', 17.6]];          // Red Team's posted order, legs 1 to 3
+const S1BLUE = [['Ismail', 15.6], ['Pim', 16.8], ['Ton', 18.0]];    // Blue Team runners, fastest first
 const S1COL = { Ismail: '#0f9d94', 'Pim': '#7b61ff', 'Ton': '#f2a516' };
 const sec = t => `${t.toFixed(1)} s`;
 const RUNNER = {
@@ -415,9 +415,9 @@ function orderTree() {
 const S1 = {
   id: 'S1',
   title: 'The Sports Day Relay Plan',
-  intro: 'Can a house with <i>slightly slower</i> runners still win the relay trophy? On Sports Day, Tawan finds a way, just by changing the running order!',
+  intro: 'Can a team with <i>slightly slower</i> runners still win the relay trophy? On Sports Day, Tawan finds a way, just by changing the running order!',
   skills: ['Strategy', 'Listing all cases', 'Comparing decimals'],
-  img: { src: 'img/p4/s1-banner.webp', alt: 'Pupils in red and blue house T-shirts running a relay race on Sports Day' },
+  img: { src: 'img/p4/s1-banner.webp', alt: 'Pupils in red and blue team T-shirts running a relay race on Sports Day' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#e6f5ff"/>
     ${A.cloud(150, 50, .7)}${A.cloud(250, 62, .55)}
     ${A.hdb(14, 58, 60, 70, '#ffe3b3', 5)}${A.hdb(286, 48, 60, 80, '#d9e8ff', 6)}
@@ -430,11 +430,11 @@ const S1 = {
     <rect x="296" y="96" width="6" height="52" fill="#9aa4b5" stroke="${A.ink}" stroke-width="2"/><path d="M299 100 l28 -6 v14 l-28 6z" fill="#fff" stroke="${A.ink}" stroke-width="2"/><text x="313" y="109" text-anchor="middle" ${NUM} font-size="9" fill="${A.ink}">FINISH</text>
     ${speedLines(98, 116, .9)}<g transform="rotate(8 128 125)">${kid(RUNNER.hafiz, { x: 128, y: 92, s: .52, pose: 'wave' })}${baton(150, 95)}</g>
     ${speedLines(198, 140, .9)}<g transform="rotate(8 228 149)">${kid(RUNNER.daniel, { x: 228, y: 116, s: .52, pose: 'wave', mood: 'think' })}${baton(250, 119)}</g>
-    ${leo({ x: 40, y: 152, s: .4, pose: 'wave' })}`, 'Sports Day: a Blue House runner and a Red House runner race with batons on a school track, with blocks of flats, bunting and Chang Noi cheering'),
+    ${leo({ x: 40, y: 152, s: .4, pose: 'wave' })}`, 'Sports Day: a Blue Team runner and a Red Team runner race with batons on a school track, with blocks of flats, bunting and Chang Noi cheering'),
   explore: {
     title: 'The Story',
-    setup: 'It is colour sports day at Ban Rim Klong School! The last event is the <b>Prathom 4 House Relay</b>. Each house sends <b>3 runners</b>, one for each 100 m leg. The stopwatch team times every leg, and on each leg the house with the <b>faster</b> runner wins that leg. Win <b>2 of the 3 legs</b> and your house takes the trophy. Tawan is the <b>Blue House</b> captain. The <b>Red House</b> captain, Fah, has already pinned her running order on the board.',
-    img: { src: 'img/p4/s1-explore.webp', alt: 'Tawan and Fah, the two house captains, studying the relay notice board beside the track' },
+    setup: 'It is colour sports day at Ban Rim Klong School! The last event is the <b>Prathom 4 Colour Relay</b>. Each colour team sends <b>3 runners</b>, one for each 100 m leg. The stopwatch team times every leg, and on each leg the team with the <b>faster</b> runner wins that leg. Win <b>2 of the 3 legs</b> and your team takes the trophy. Tawan is the <b>Blue Team</b> captain. The <b>Red Team</b> captain, Fah, has already pinned her running order on the board.',
+    img: { src: 'img/p4/s1-explore.webp', alt: 'Tawan and Fah, the two team captains, studying the relay notice board beside the track' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#e6f5ff"/>
       <rect x="0" y="196" width="340" height="104" fill="#9edcaa"/>
       <path d="M0 262 H340 V280 Q340 300 320 300 H20 Q0 300 0 280z" fill="${TRACK}"/><path d="M0 280 H340" stroke="#fff" stroke-width="3"/>
@@ -449,7 +449,7 @@ const S1 = {
       ${kid('weiming', { x: 52, y: 178, s: .66, mood: 'think', pose: 'think' })}
       <g transform="rotate(-8 84 236)"><rect x="70" y="214" width="30" height="38" rx="4" fill="#c98b55" stroke="${A.ink}" stroke-width="2.5"/><rect x="75" y="222" width="20" height="26" fill="#fff"/><path d="M78 230 h14 M78 236 h14 M78 242 h10" stroke="#9aa4b5" stroke-width="2"/></g>
       ${kid('aisyah', { x: 126, y: 188, s: .56, pose: 'wave' })}
-      ${flipX(290, leo({ x: 290, y: 184, s: .56, pose: 'point' }))}`, 'The Prathom 4 House Relay board shows Red House\'s order (Beam, Dao, Bank) and three blanks for Blue House. Tawan thinks with a clipboard; Fatimah and Chang Noi stand by the trophy and the house tents'),
+      ${flipX(290, leo({ x: 290, y: 184, s: .56, pose: 'point' }))}`, 'The Prathom 4 Colour Relay board shows Red Team\'s order (Beam, Dao, Bank) and three blanks for Blue Team. Tawan thinks with a clipboard; Fatimah and Chang Noi stand by the trophy and the team tents'),
     steps: [
       { who: 'weiming', mood: 'think', text: 'Our Blue runners are Ismail, Pim and Ton. Theirs are Beam, Dao and Bank. Each of ours is <b>a little slower</b> than their runner of the same rank. If fastest races fastest, second races second and third races third, we lose every leg!',
         art: () => legTable(['Ismail', 'Pim', 'Ton'], 'Blue loses 0 – 3.') },
@@ -475,7 +475,7 @@ const S1 = {
       options: ['Ismail, 15.6 s', 'Pim, 16.8 s', 'Beam, 15.2 s', 'Bank, 17.6 s', 'Ton, 18.0 s'], answer: [0, 2],
       hint: 'A faster runner takes <b>less</b> time. Which times are smaller than 16.4?',
       solution: ['Faster means a <b>smaller</b> time, so look for times less than 16.4 s.', '15.6 &lt; 16.4 ✓ and 15.2 &lt; 16.4 ✓', '16.8, 17.6 and 18.0 are all more than 16.4 ✗', 'So <b>Ismail and Beam</b> are faster than Dao.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'How many legs does Blue House win if Ismail, Pim and Ton run against Beam, Dao and Bank in that order? How many legs does Blue win with Chang Noi\'s plan (Ton, Ismail, Pim)?',
+    { id: 'b', level: 1, type: 'blanks', prompt: 'How many legs does Blue Team win if Ismail, Pim and Ton run against Beam, Dao and Bank in that order? How many legs does Blue win with Chang Noi\'s plan (Ton, Ismail, Pim)?',
       template: 'Fastest vs fastest: {0} legs &nbsp;&nbsp; Chang Noi\'s plan: {1} legs', blanks: [{ answer: 0, size: 'sm' }, { answer: 2, size: 'sm' }],
       hint: 'Compare the two times on each leg. The smaller time wins.',
       solution: ['Fastest vs fastest: 15.6 &gt; 15.2, 16.8 &gt; 16.4, 18.0 &gt; 17.6. Red is faster on every leg, so Blue wins <b>0</b>.', 'Chang Noi\'s plan: 18.0 &gt; 15.2 (lose), 15.6 &lt; 16.4 (win), 16.8 &lt; 17.6 (win). Blue wins <b>2</b>.'] },
@@ -489,7 +489,7 @@ const S1 = {
       solution: ['List every order against Red\'s Beam · Dao · Bank:', ordersTable(), 'Only <b>1</b> order (Ton, Ismail, Pim) wins 2 legs. Every other order wins at most 1 leg.'] },
     { id: 'e', level: 2, type: 'mcq', prompt: 'Next year, Fah hands in Red\'s order <b>last</b>, after she has seen Blue\'s order on the board. The runners and their times are the same. What is the greatest number of legs Blue can be <b>sure</b> to win?',
       options: ['0', '1', '2', '3'], answer: 0,
-      hint: 'If you could see the other house\'s order first, how would you match your runners?',
+      hint: 'If you could see the other team\'s order first, how would you match your runners?',
       solution: ['Whatever order Blue chooses, Fah can put Beam against Ismail, Dao against Pim and Bank against Ton.', 'Each Red runner is faster than the Blue runner they meet, so Blue can be sure of only <b>0</b> legs.', 'The trick works only for the side that sees the other side\'s order first!'] },
     { id: 'f', level: 2, type: 'mcq', prompt: 'At Songkran, Boonmee visits Ami\'s family in Chiang Rai and they play "higher card wins". Boonmee lays down his cards in this order: <b>7</b>, then <b>4</b>, then <b>11</b>. Ami holds <b>12</b>, <b>8</b> and <b>5</b>, and plays one card against each of his. In which order should Ami play to win <b>all three</b> rounds?',
       art: svg('0 0 300 200', `<text x="0" y="44" ${NUM} font-size="16" fill="${A.ink}">Boonmee</text>${[7, 4, 11].map((n, i) => card(84 + i * 74, 4, n, BLU)).join('')}
@@ -514,7 +514,7 @@ const S1 = {
       hint: 'A smaller time is faster. Can any Yellow runner beat 11.8 s? If not, who should run against that Green runner?',
       solution: ['No Yellow runner is faster than 11.8 s, so race 1 is lost whatever happens. Use Yellow\'s slowest runner (14.8 s) there, just like Ton in Tawan\'s plan.', 'Race 2 (12.6 s): 12.2 s wins. Race 3 (13.4 s): 13.0 s wins. Race 4 (14.5 s): 13.9 s wins.', 'Yellow wins <b>3</b> races. Winning all 4 is impossible, because nobody can beat 11.8 s.'] },
   ],
-  adult: 'This "Maths Story" is an original Thai story built on a classic strategy puzzle: when you know your opponent\'s order, put your weakest player against their strongest, so that each of your other players meets someone just a little weaker. The maths is <b>Enrichment (higher-order thinking)</b>: listing all arrangements systematically (3 × 2 × 1 = 6, often shown as a tree diagram or table) and comparing outcomes. Counting arrangements is not in the Thai primary indicators (permutations are Mathayom 4 to 6), but the page practises Prathom 4 skills: <b>comparing and ordering decimals</b> (ค 1.1 ป.4/6) (a smaller time is a faster runner), and organised listing. Common mistakes: assuming a bigger time is faster, listing some orders twice or missing some (fix the first runner, then list the rest), and forgetting that the plan depends on seeing the other side\'s order first (question 5). Ask your child: "When is it wise to give up one small thing to win something bigger?" and "Why do real sports days usually collect both houses\' orders at the same time?"',
+  adult: 'This "Maths Story" is an original Thai story built on a classic strategy puzzle: when you know your opponent\'s order, put your weakest player against their strongest, so that each of your other players meets someone just a little weaker. The maths is <b>Enrichment (higher-order thinking)</b>: listing all arrangements systematically (3 × 2 × 1 = 6, often shown as a tree diagram or table) and comparing outcomes. Counting arrangements is not in the Thai primary indicators (permutations are Mathayom 4 to 6), but the page practises Prathom 4 skills: <b>comparing and ordering decimals</b> (ค 1.1 ป.4/6) (a smaller time is a faster runner), and organised listing. Common mistakes: assuming a bigger time is faster, listing some orders twice or missing some (fix the first runner, then list the rest), and forgetting that the plan depends on seeing the other side\'s order first (question 5). Ask your child: "When is it wise to give up one small thing to win something bigger?" and "Why do real sports days usually collect both teams\' orders at the same time?"',
 };
 
 // Puzzle specs used by tools/verify/unit4b.py (the explore puzzles; practice puzzles carry their own `puz`).

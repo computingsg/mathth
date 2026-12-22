@@ -36,6 +36,7 @@ export const UNITS = [
       { id: 'p3t11', n: 11, title: 'Reasoning with a Table' },
       { id: 'p3t12', n: 12, title: 'Number Patterns' },
       { id: 'p3t13', n: 13, title: 'Number Tables and Calendars' },
+      { id: 'p3L5', n: 'Life', title: 'Maths in Life: Two Names for One Year', feature: true },
       { id: 'p3L2', n: 'Life', title: 'Maths in Life: The Question You Can\'t Say No To', feature: true },
     ] },
   { id: 6, part: 'A', title: 'Maths Modelling', icon: 'model', color: '#3dbb6b',

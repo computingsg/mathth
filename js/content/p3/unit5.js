@@ -189,7 +189,7 @@ const t11 = {
       options: ['Durian', 'Mango', 'Rambutan'], answer: [1],
       hint: '"Lives in the same block as the durian lover" means Fatimah is not the durian lover.',
       solution: ['Ami: not mango, not durian → rambutan.', 'Boonmee is not the rambutan lover (he is taller than them), and Fatimah is not the durian lover.', 'So Boonmee likes durian and Fatimah likes <b>mango</b>.'] },
-    { id: 'd', level: 2, type: 'mcq', prompt: 'Tawan, Fatimah, Boonmee and Ami are each in a different club: Chess, Choir, Robotics or Muay Thai.<br>• Fatimah is not in Choir or Chess.<br>• Tawan is not in Chess or Robotics.<br>• Ami is not in Robotics or Wushu.<br>• Boonmee is not in Choir.<br>• Tawan takes the same bus as the Choir member.<br>Who is in <b>Muay Thai</b>?',
+    { id: 'd', level: 2, type: 'mcq', prompt: 'Tawan, Fatimah, Boonmee and Ami are each in a different club: Chess, Choir, Robotics or Muay Thai.<br>• Fatimah is not in Choir or Chess.<br>• Tawan is not in Chess or Robotics.<br>• Ami is not in Robotics or Muay Thai.<br>• Boonmee is not in Choir.<br>• Tawan takes the same bus as the Choir member.<br>Who is in <b>Muay Thai</b>?',
       options: ['Tawan', 'Fatimah', 'Boonmee', 'Ami'], answer: [0],
       hint: 'The last clue means Tawan is not in Choir. What is left for him?',
       solution: ['Tawan: not Chess, Robotics or Choir → <b>Muay Thai</b>.', 'Choir: not Fatimah, Boonmee or Tawan → Ami.', 'Fatimah: not Choir or Chess → Robotics. Boonmee: Chess.'] },
@@ -222,7 +222,7 @@ const t12 = {
   title: 'Number Patterns',
   intro: 'A <b>number pattern</b> follows a rule. Look at the jump from each number to the next. If the jumps are messy, try looking at <b>every other number</b>, or check whether each number comes from the <b>two before it</b>.',
   skills: ['Find the jump', 'Every other number', 'Add the two before'],
-  img: { src: 'img/p3/t12-banner.webp', alt: 'Three pupils hopping along a winding path of colourful round stepping stones of different sizes in a school garden, with a rain tree and a block of flats behind' },
+  img: { src: 'img/p3/t12-banner.webp', alt: 'Three pupils hopping along a winding path of colourful round stepping stones in a school garden, with frangipani, a lotus jar and a wooden school building' },
   explore: {
     setup: 'Chang Noi writes a number train on the whiteboard: <b>3, 8, 4, 10, 5, 12, ?, ?</b>. The numbers go up and down. What comes next?',
     art: () => seq([3, 8, 4, 10, 5, 12, '?', '?'], { label: 'The number train 3, 8, 4, 10, 5, 12 followed by two blank boxes' }),

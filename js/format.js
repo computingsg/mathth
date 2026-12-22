@@ -25,7 +25,11 @@ export function fmt(str) {
 // Parse what a child types: "0.625", ".5", "7/4", "1 3/4", "1,200", "฿12", "12 cm", "12 บาท", "๑๒"
 export function parseNum(raw) {
   if (raw == null) return NaN;
-  let s = String(raw).trim().toLowerCase()
+  let s = String(raw).trim().toLowerCase();
+  // A comma may only group thousands ("1,200", "12,345.6"). "2,5" is not 25, so it is not a number here.
+  const digits = s.replace(/[๐-๙]/g, d => String(d.charCodeAt(0) - 0x0E50));
+  if (digits.includes(',') && !/^[^\d,]*\d{1,3}(,\d{3})+(?![\d,])[^,]*$/.test(digits)) return NaN;
+  s = s
     .replace(/[๐-๙]/g, d => String(d.charCodeAt(0) - 0x0E50)) // Thai digits typed on a Thai keyboard
     .replace(/^(฿|thb|baht)\s*/, '').replace(/[$,฿]/g, '').replace(/(\d) (?=\d{3}\b)/g, '$1')
     .replace(/\s*(km\/h|m\/s|cm²|m²|cm2|m2|hours?|hrs?|seconds?|secs?|pages?|baht|satang|cents?|¢|cm|mm|m|km|kg|g|l|ml|years?|min|mins|minutes|s|h|°|degrees?)$/, '')

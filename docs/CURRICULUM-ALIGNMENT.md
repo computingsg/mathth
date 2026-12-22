@@ -1,6 +1,6 @@
 # TH Maths Thinkers: alignment with the Thai primary mathematics curriculum
 
-This maps every page of the site (Prathom 1 to 6, 194 topic pages) to the mathematics learning area of the **Basic
+This maps every page of the site (Prathom 1 to 6, 200 topic pages) to the mathematics learning area of the **Basic
 Education Core Curriculum B.E. 2551 (revised B.E. 2560)** and its grade-level indicators (ตัวชี้วัด), developed by OBEC
 with IPST (สสวท.). The indicators are summarised in [curriculum/TH-INDICATORS.md](curriculum/TH-INDICATORS.md); the
 topic-by-topic tables are in `docs/curriculum/<grade>-<unit>.md` (listed below). Each topic's "Notes for parents &
@@ -17,13 +17,13 @@ skills in non-routine problems with no matching indicator; 12 pages (mostly ป.
 
 | Grade | Pages | Core | Partly | Enrichment | Beyond primary |
 |---|---|---|---|---|---|
-| ป.1 | 32 | 10 | 11 | 11 | 0 |
-| ป.2 | 33 | 7 | 12 | 14 | 0 |
-| ป.3 | 34 | 3 | 12 | 19 | 0 |
-| ป.4 | 32 | 2 | 9 | 20 | 1 |
-| ป.5 | 34 | 1 | 9 | 24 | 0 |
-| ป.6 | 29 | 4 | 6 | 8 | 11 |
-| **Total** | **194** | **27** | **59** | **96** | **12** |
+| ป.1 | 33 | 11 | 11 | 11 | 0 |
+| ป.2 | 34 | 8 | 12 | 14 | 0 |
+| ป.3 | 35 | 3 | 13 | 19 | 0 |
+| ป.4 | 33 | 2 | 10 | 20 | 1 |
+| ป.5 | 35 | 2 | 9 | 24 | 0 |
+| ป.6 | 30 | 5 | 6 | 8 | 11 |
+| **Total** | **200** | **31** | **61** | **96** | **12** |
 
 Core = the page practises a Thai indicator of that grade. Partly = some questions do, others reach above it.
 Enrichment = uses the grade's skills in non-routine problems with no matching indicator. Beyond primary = needs
@@ -38,14 +38,14 @@ Mathayom content.
   from "beyond primary" to Core or Partly.
 - **The mean (average), speed, Venn diagrams, negative numbers, powers, equations with letters, prime factorisation,
   coordinates, surface area, and the volume of cylinders and cones** are not Thai primary indicators.
-- Thai ป.1 measures mass in kg and **ขีด** (1 ขีด = 100 g); no page uses ขีด yet.
+- Thai ป.1 measures mass in kg and **ขีด** (1 ขีด = 100 g); the ป.2 page "Weighing in Khit at the Market" uses it.
 
 ## Gaps: Thai indicators no page practises yet
-88 of the 116 indicators are cited by at least one page. These 28 are not (some are touched in passing):
+89 of the 116 indicators are cited by at least one page. These 27 are not (some are touched in passing):
 
 | Strand | Indicators with no page | What is missing |
 |---|---|---|
-| Statistics (ค 3.1) | ป.1/1, ป.2/1, ป.3/1–2, ป.5/2, ป.6/1 | Drawing and reading pictographs (1 picture = 1, 2, 5 or 10), one-way tables, drawing bar charts, **pie charts**. Only bar charts (ป.4) and line/journey graphs (ป.5) appear. This is the biggest gap. |
+| Statistics (ค 3.1) | ป.1/1, ป.2/1, ป.3/1–2, ป.5/2 | Drawing and reading pictographs (1 picture = 1, 2, 5 or 10), one-way tables, drawing bar charts. Bar charts (ป.4), line and journey graphs (ป.5) and one pie-chart page (ป.6) appear. This is the biggest gap. |
 | Number (ค 1.1) | ป.2/2–3 | Comparing and ordering numbers to 1,000 from situations (covered in ป.1 and ป.3 pages instead). |
 | Fractions | ป.3/10–11, ป.4/4, ป.4/13–14, ป.6/1 | Routine adding and subtracting of fractions with the same or related denominators, and ordering fractions and mixed numbers. The pages use fractions inside puzzles but rarely practise the procedures. |
 | Decimals and percent | ป.5/9, ป.6/9–10 | Two-step percentage problems; dividing by a decimal. |
@@ -63,6 +63,8 @@ combinations (ม.4–ม.6), the pigeonhole principle, supposition ("chickens a
 Each is labelled in its adult note.
 
 ## Per-unit tables
+Thai life pages, all grades: [life](curriculum/life.md)
+
 ป.1: [unit1](curriculum/p1-unit1.md) · [2](curriculum/p1-unit2.md) · [3](curriculum/p1-unit3.md) · [4](curriculum/p1-unit4.md) · [5](curriculum/p1-unit5.md) · [6](curriculum/p1-unit6.md) · [7](curriculum/p1-unit7.md) · [8](curriculum/p1-unit8.md) · [9](curriculum/p1-unit9.md) · [10](curriculum/p1-unit10.md)
 ป.2: [unit1](curriculum/p2-unit1.md) · [2](curriculum/p2-unit2.md) · [3](curriculum/p2-unit3.md) · [4](curriculum/p2-unit4.md) · [5](curriculum/p2-unit5.md) · [6](curriculum/p2-unit6.md) · [7](curriculum/p2-unit7.md) · [8](curriculum/p2-unit8.md) · [9](curriculum/p2-unit9.md) · [10](curriculum/p2-unit10.md)
 ป.3: [unit1](curriculum/p3-unit1.md) · [2](curriculum/p3-unit2.md) · [3](curriculum/p3-unit3.md) · [4](curriculum/p3-unit4.md) · [5](curriculum/p3-unit5.md) · [6](curriculum/p3-unit6.md) · [7](curriculum/p3-unit7.md) · [8](curriculum/p3-unit8.md) · [9](curriculum/p3-unit9.md) · [10](curriculum/p3-unit10.md) · [11](curriculum/p3-unit11.md) · [12](curriculum/p3-unit12.md)

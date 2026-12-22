@@ -142,7 +142,7 @@ const t07 = {
     { id: 'e', level: 2, type: 'blanks', prompt: 'Find the missing number.',
       template: '16 × 2 = 10 × 2 + {0} × 2', blanks: [{ answer: 6 }],
       hint: '16 = 10 + ?', solution: ['16 = 10 + 6, so the missing number is <b>6</b>.'] },
-    { id: 'f', level: 2, type: 'blanks', prompt: 'Each pack of grilled bananas costs <b>฿15</b>. Ami buys <b>4</b> boxes. How much does she pay?',
+    { id: 'f', level: 2, type: 'blanks', prompt: 'Each pack of grilled bananas costs <b>฿15</b>. Ami buys <b>4</b> packs. How much does she pay?',
       template: '฿{0}', blanks: [{ answer: 60 }],
       hint: '10 × 4 and 5 × 4.', solution: ['฿40 + ฿20 = <b>฿60</b>.'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'Split into hundreds, tens and ones.',

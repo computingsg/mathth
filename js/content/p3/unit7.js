@@ -295,7 +295,7 @@ const t21 = {
   title: 'Gaps and Intervals',
   intro: 'Trees along a path, posts in a fence, floors in a block: count the <b>gaps</b>, not just the things. In a line with things at <b>both ends</b>, there is <b>one more thing than gaps</b>. In a <b>ring</b>, things and gaps are equal.',
   skills: ['Things = gaps + 1 (both ends)', 'Things = gaps (a ring)', 'Floors and clock chimes'],
-  img: { src: 'img/p3/t21-banner.webp', alt: 'Park workers in green uniforms plant and water young staked trees beside a path while pupils with school bags watch and point' },
+  img: { src: 'img/p3/t21-banner.webp', alt: 'Park workers in green shirts plant young trees beside a lotus lake while pupils with school bags watch and point' },
   explore: {
     setup: 'The Khon Kaen city council plants trees along one side of a <b>60 m</b> path in a park. There is a tree at <b>both ends</b>, and the trees are <b>10 m</b> apart. How many trees are planted?',
     art: () => trees(7, { gap: '10 m', label: '7 trees along a path with a 10 m gap between each pair' }),

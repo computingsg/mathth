@@ -257,7 +257,7 @@ const t04 = {
   title: 'Using Letters to Stand for Numbers',
   intro: 'What if you don\'t know a number yet? Give it a letter! Letters let us write rules that work for <i>any</i> number.',
   skills: ['Patterns', 'Expressions', 'Substitution'],
-  img: { src: 'img/p4/t04-banner.webp', alt: 'An old-style coffee shop owner serving breakfast sets of toast, soft-boiled eggs and coffee' },
+  img: { src: 'img/p4/t04-banner.webp', alt: 'An old-style Thai coffee shop owner carrying a tray of iced tea, soft-boiled eggs and toast with green sangkhaya' },
   art: toastArt,
   explore: {
     setup: 'At an old-style coffee shop in Hat Yai, one breakfast set (toast with sangkhaya, soft-boiled eggs and a drink) costs <b>฿40</b>.',
@@ -342,7 +342,7 @@ const L1 = {
   art: L1art,
   explore: {
     setup: 'After a Thai sweets (khanom) class at the community hall, Tawan, Fatimah and Boonmee have made <b>12 khanom tom</b> (coconut balls), <b>12 pieces of khanom chan</b> (layer cake) and <b>12 pineapple tarts</b>. They will share them equally among their <b>3 families</b>. It has just rained (it is the rainy season), and the path home is slippery!',
-    img: { src: 'img/p4/l1-explore.webp', alt: 'Tawan, Fatimah and Boonmee carrying boxes of khanom along a wet path between apartment blocks after rain' },
+    img: { src: 'img/p4/l1-explore.webp', alt: 'Tawan, Fatimah and Boonmee carrying trays of khanom along a wet lane after rain, under a rainbow' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#e2f3ff"/>
       ${A.cloud(30, 20, .9)}${A.cloud(220, 34, .7)}
       <path d="M0 200 q170 -30 340 0 v100 h-340z" fill="#9edcaa"/><path d="M60 300 q60 -80 140 -100 q60 -10 140 -4 v104z" fill="#e9d8b8"/>

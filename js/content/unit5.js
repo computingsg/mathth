@@ -364,7 +364,7 @@ const t15 = {
   title: 'Trains Crossing Bridges',
   intro: 'A train is long! So when it crosses a bridge, it has to travel further than the bridge itself. Learn to follow the front of the train and you\'ll never be fooled.',
   skills: ['Speed', 'Length and distance', 'Diagrams'],
-  img: { src: 'img/p4/t15-banner.webp', alt: 'A train crossing a long bridge over a river near a park and apartment blocks' },
+  img: { src: 'img/p4/t15-banner.webp', alt: 'A train crossing a long bridge over a brown river, with limestone hills, raft houses and a long-tail boat' },
   art: () => svg('0 0 360 220', panel(360, 220, `
     <circle cx="300" cy="36" r="18" fill="#ffd45c"/>${A.cloud(30, 16, .7)}${A.cloud(170, 30, .5)}
     <path d="M0 132 V96 q30 -14 70 -4 V132z" fill="#8edb9f" ${S} stroke-width="2.4"/>

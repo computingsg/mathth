@@ -8,7 +8,8 @@ full **Thai (ภาษาไทย)** toggle on every page.
 - 🔍 **Let's Explore** (มาสำรวจกัน): worked examples revealed one step at a time
 - 💡 **Remember** (จำไว้นะ): the key ideas in a few sentences
 - ✏️ **Practise** (ฝึกทำ): questions rated ★ to ★★★ with instant checking, a hint after a wrong first try, and a worked solution after a second wrong try
-- ⭐ **Stars** per topic, saved only in the child's browser (localStorage)
+- ⭐ **Stars** per topic, saved only in the child's browser (localStorage key `thctmath:v1`; stars from the key this
+  site used to share with its sister editions are copied over once)
 
 ## Why
 Thailand scored 407 in mathematics in PISA 2025, up 13 points on 2022, but only about 41% of 15-year-olds reached the
@@ -24,22 +25,34 @@ Adapted from [SG Maths Thinkers](https://github.com/computingsg/mathsg) by Compu
 Secondary 1), by way of its Malaysian edition [MY Maths Thinkers](https://github.com/computingsg/mathmy): the Primary 1
 to 6 pages were localised for Thailand and translated into Thai. Questions and stories are **original**. Each grade's
 topic sequence is modelled on the contents list of a maths-thinking workbook; no text or images from those books are
-reproduced. Scene illustrations are **AI-generated** (made for the Singapore edition; pictures that only fit Singapore or
-Malaysia were removed); Chang Noi and all maths diagrams are hand-coded SVG drawn to match each question.
+reproduced. Scene illustrations are **AI-generated** (most were made for the Singapore edition; pictures that only fit
+Singapore or Malaysia are being replaced with Thai scenes); Chang Noi and all maths diagrams are hand-coded SVG drawn to match each question.
 
 ## Contents
 Routes keep the original level keys (`#/p1` … `#/p6`), and progress is stored by topic id.
 
 | Grade | Route | Pages | Questions | Topics include |
 |---|---|---|---|---|
-| Prathom 1 (ป.1) | `#/p1` | 32 | 262 | place value to 100, comparing length, mass and speed, missing signs, < and >, making tens, solids and flat shapes, patterns, counting shapes, queues, sum and difference, undoing number sentences |
-| Prathom 2 (ป.2) | `#/p2` | 33 | 297 | odd and even, length and mass, the meaning of × and ÷, brackets, perimeter and area on grids, cube puzzles, missing digits, patterns, trees and intervals, sum and times, difference and times, working backwards |
-| Prathom 3 (ป.3) | `#/p3` | 34 | 306 | decimals and fractions, units of area and volume, grouping to calculate, perimeters and areas, magic shapes, table reasoning, calendars, meeting and catching up, bar models, age problems, counting, overlapping groups |
-| Prathom 4 (ป.4) | `#/p4` | 32 | 283 | number sense, calculation power, seeing shapes, logical thinking, maths modelling, draw a model, work backwards, make a supposition, addition and multiplication principles, overlapping groups, the worst case |
-| Prathom 5 (ป.5) | `#/p5` | 34 | 299 | factors and primes, area and surface area, logical thinking, journey graphs, diagrams, supposition, equations, counting routes, colouring maps, overlapping, the worst case and the pigeonhole principle |
-| Prathom 6 (ป.6) | `#/p6` | 29 | 261 | clever calculation, recurring decimals, defined operations, inequalities, powers, negative numbers, circles, cylinders and cones, arrangements, clock hands, work problems, equations, biggest and smallest |
+| Prathom 1 (ป.1) | `#/p1` | 33 | 270 | place value to 100, comparing length, mass and speed, missing signs, < and >, making tens, solids and flat shapes, patterns, counting shapes, queues, sum and difference, undoing number sentences |
+| Prathom 2 (ป.2) | `#/p2` | 34 | 305 | odd and even, length and mass, the meaning of × and ÷, brackets, perimeter and area on grids, cube puzzles, missing digits, patterns, trees and intervals, sum and times, difference and times, working backwards |
+| Prathom 3 (ป.3) | `#/p3` | 35 | 314 | decimals and fractions, units of area and volume, grouping to calculate, perimeters and areas, magic shapes, table reasoning, calendars, meeting and catching up, bar models, age problems, counting, overlapping groups |
+| Prathom 4 (ป.4) | `#/p4` | 33 | 291 | number sense, calculation power, seeing shapes, logical thinking, maths modelling, draw a model, work backwards, make a supposition, addition and multiplication principles, overlapping groups, the worst case |
+| Prathom 5 (ป.5) | `#/p5` | 35 | 307 | factors and primes, area and surface area, logical thinking, journey graphs, diagrams, supposition, equations, counting routes, colouring maps, overlapping, the worst case and the pigeonhole principle |
+| Prathom 6 (ป.6) | `#/p6` | 30 | 269 | clever calculation, recurring decimals, defined operations, inequalities, powers, negative numbers, circles, cylinders and cones, arrangements, clock hands, work problems, equations, biggest and smallest |
 
 Each grade ends with a Challenge Zone, and has Maths Stories and Maths in Life pages along the way.
+
+One page in each grade starts from something only Thai life provides (`js/content/pN/life.js`, and `js/content/life.js`
+for ป.4). Answers are checked by `tools/verify/life.py`.
+
+| Grade | Page | Thai idea |
+|---|---|---|
+| ป.1 | `#/t/p1L5` Thai Numerals Around Us | the digits ๐ to ๙ |
+| ป.2 | `#/t/p2L6` Weighing in Khit at the Market | 1 kg = 10 khit (ขีด) |
+| ป.3 | `#/t/p3L5` Two Names for One Year | Buddhist Era and Common Era years |
+| ป.4 | `#/t/L3` How Big Is a Rai? | rai, ngan and square wah |
+| ป.5 | `#/t/p5L4` When Does It Rain in Bangkok? | a line graph of real rainfall averages |
+| ป.6 | `#/t/p6L5` The Morning After Loy Krathong | a pie chart of the krathongs collected in Bangkok |
 
 **Curriculum fit.** Each topic's "Notes for parents & teachers" says where it fits in the Thai indicators. Many pages are
 enrichment, and some deliberately go beyond primary (negative numbers, powers, recurring decimals, cylinders and cones,

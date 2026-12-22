@@ -239,7 +239,7 @@ const S1 = {
     { id: 'f', level: 2, type: 'mcq', prompt: 'Tawan tries again, but this time the raft sinks <b>lower</b> with the sacks than with the elephant. What does that tell him?',
       options: ['The sacks are heavier than the elephant', 'The sacks are lighter than the elephant', 'They weigh the same'], answer: 0,
       hint: 'Heavier things push the raft down further.', solution: ['Sinking lower means more weight.', 'The <b>sacks are heavier</b>, so he should take some sacks off.'] },
-    { id: 'g', level: 3, type: 'blanks', prompt: 'Next, the baby elephant\'s mother steps onto a bigger raft. It takes <b>40</b> sacks of <b>10 kg</b> to sink it to her line. How heavy is she?',
+    { id: 'g', level: 3, type: 'blanks', prompt: 'Next, a bigger calf, the baby elephant\'s sister, steps onto a stronger raft. It takes <b>40</b> sacks of <b>10 kg</b> to sink it to her line. How heavy is she?',
       template: '{0} kg', blanks: [{ answer: 400 }], hint: '10 sacks = 100 kg.', solution: ['10 sacks = 100 kg, so 40 sacks = 100 + 100 + 100 + 100.', 'She weighs <b>400 kg</b>.'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'With the baby elephant <b>and</b> a keeper on the raft, it takes <b>21</b> sacks of <b>10 kg</b>. The baby elephant alone took <b>15</b> sacks. How heavy is the keeper?',
       template: '{0} kg', blanks: [{ answer: 60 }], hint: 'How many extra sacks did the keeper need?', solution: ['21 − 15 = 6 extra sacks.', '6 sacks × 10 kg = <b>60 kg</b>.'] },
@@ -253,7 +253,7 @@ const S2 = {
   title: 'Maths Story: Breakfast in Record Time',
   intro: 'When you have many jobs to do, look for jobs that can happen <b>at the same time</b>. While the kettle is boiling, your hands are free for other jobs. Planning the order can save lots of time!',
   skills: ['Do jobs at the same time', 'Find the longest job', 'Draw a time line'],
-  img: { src: 'img/p1/s2-banner.webp', alt: 'A kitchen counter with toast and green pandan sangkaya, two cups of coffee, a kettle on the stove and some oranges.' },
+  img: { src: 'img/p1/s2-banner.webp', alt: 'A wooden kitchen in the misty hills: a kettle steams on the stove beside a green tin and two cups, with sticky rice, fried dough and bananas.' },
   explore: {
     title: 'Making Milo for Grandpa',
     setup: 'On Saturday morning in Chiang Rai, Ami wants to make Milo for Ta (Grandpa). The jobs are: fill the kettle (<b>1</b> min), boil the water (<b>8</b> min), wash the cup (<b>2</b> min), find the Milo tin (<b>1</b> min), stir the Milo with hot water (<b>1</b> min). Doing them one by one takes 13 minutes. Can she be faster?',

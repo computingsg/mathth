@@ -12,6 +12,7 @@ export const UNITS = [
     topics: [
       { id: 'p2t02', n: 2, title: 'Units of Length' },
       { id: 'p2t03', n: 3, title: 'Units of Mass' },
+      { id: 'p2L6', n: 'Life', title: 'Maths in Life: Weighing in Khit at the Market', feature: true },
     ] },
   { id: 3, part: 'A', title: 'Symbol Sense', icon: 'logic', color: '#7b61ff',
     topics: [

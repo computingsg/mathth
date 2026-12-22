@@ -97,9 +97,9 @@ const t20 = {
   title: 'Counting Line Segments',
   intro: 'A <b>line segment</b> is a straight piece of line between two points. With points A, B, C on a line, the segments are AB, AC and BC. Count in order: all the segments that start at A, then all that start at B, and so on.',
   skills: ['Start at each point', 'Count in order', 'Spot the pattern 1 + 2 + 3 …'],
-  img: { src: 'img/p1/t20-banner.webp', alt: 'A yellow minibus full of waving children drives along a road past bus shelters and blocks of flats.' },
+  img: { src: 'img/p1/t20-banner.webp', alt: 'A yellow songthaew full of waving children drives past a food cart and old shophouses under a big tamarind tree.' },
   explore: {
-    setup: 'A minibus runs along a straight road in Khon Kaen with <b>4</b> stops: A, B, C and D. The driver needs one fare card for every trip <b>between two stops</b> (A to B is the same as B to A). How many different trips are there?',
+    setup: 'A songthaew (a pickup truck with two long benches) runs along a straight road in Khon Kaen with <b>4</b> stops: A, B, C and D. The driver needs one fare card for every trip <b>between two stops</b> (A to B is the same as B to A). How many different trips are there?',
     img: { src: 'img/p1/t20-explore.webp', alt: 'Boonmee and Ami wait at a bus shelter beside a long, straight road lined with trees.' },
     art: () => pointsLine(4, { label: '4 bus stops A, B, C, D on a straight road' }),
     steps: [
