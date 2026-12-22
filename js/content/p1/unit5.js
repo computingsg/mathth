@@ -229,7 +229,7 @@ const t14 = {
   title: 'Flat Shapes',
   intro: 'Flat shapes have <b>sides</b> and <b>corners</b>. A <b>triangle</b> has 3 sides and 3 corners. A <b>square</b> has 4 equal sides. A <b>rectangle</b> has 4 sides, with opposite sides equal. A <b>circle</b> has no straight sides and no corners. Each face of a solid is a flat shape: trace around a box and you get a rectangle!',
   skills: ['Sides and corners', 'Square or rectangle?', 'Faces of solids'],
-  img: { src: 'img/p1/t14-banner.webp', alt: 'Children in the art room print rings, squares and stars on a long sheet of paper with paint, tins and blocks.' },
+  img: { src: 'img/p1/t14-banner.webp', alt: 'Children in the art room print rings, squares and triangles on a long sheet of paper with paint, tins and blocks.' },
   explore: {
     setup: 'In art class, Fatimah dips the ends of different blocks into paint and stamps them on paper. The cube makes one shape, the Milo tin another, and the cuboid another. What shapes appear?',
     img: { src: 'img/p1/t14-explore.webp', alt: 'Fatimah presses a tin into paint to print rings on paper, with wooden stamping blocks and paint trays beside her.' },
@@ -279,7 +279,7 @@ const t15 = {
   img: { src: 'img/p1/t15-banner.webp', alt: 'Three children make paper crafts at a round table: a frog, a boat and a star are folded from coloured squares.' },
   explore: {
     setup: 'Ami has a square piece of origami paper. She cuts it in half from corner to corner. What shapes does she get? What new shapes can she make by joining them again?',
-    img: { src: 'img/p1/t15-explore.webp', alt: 'Ami cuts an orange square of paper from corner to corner while Boonmee holds up a blue triangle and a yellow triangle.' },
+    img: { src: 'img/p1/t15-explore.webp', alt: 'Ami cuts an orange square of paper from corner to corner while Boonmee holds up a blue triangle and a violet triangle.' },
     art: () => gridShape([], 6, 2, { s: 44, half: [tri(0, 0, 'tl'), tri(0, 0, 'br'), tri(2, 0, 'tr'), tri(3, 0, 'tl'), tri(5, 0, 'bl'), tri(5, 1, 'tl')], label: 'A square cut into two triangles, then the same two triangles joined in two other ways to make a bigger triangle' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'Corner to corner… I get 2 <b>triangles</b>, the same size!' },

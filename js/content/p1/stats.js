@@ -18,7 +18,7 @@ const L6 = {
   explore: {
     title: 'Which Fruit Wins?',
     setup: 'Every child in Fatimah\'s class picks <b>one</b> favourite fruit. How can the class see quickly which fruit wins?',
-    img: { src: 'img/p1/l6-explore.webp', alt: 'Fatimah and Tawan kneel on the classroom floor beside a big blank sheet of paper and paper fruit.' },
+    img: { src: 'img/p1/l6-explore.webp', alt: 'Fatimah and Tawan kneel on the classroom floor beside a big blank sheet of paper and a heap of paper mangoes.' },
     steps: [
       { who: 'aisyah', mood: 'think', text: 'Everyone is calling out at once. I keep losing count!' },
       { who: 'leo', mood: 'teach', text: 'Let each child stick <b>1 picture</b> in the row of the fruit they like. Start every row at the same line.', art: () => fruit(1) },

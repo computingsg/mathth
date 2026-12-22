@@ -156,7 +156,7 @@ const t06 = {
   title: 'Faster or Slower?',
   intro: 'Two ways to tell who is faster. If two people go the <b>same distance</b>, the one who takes <b>less time</b> is faster. If two people move for the <b>same time</b>, the one who goes <b>further</b> is faster.',
   skills: ['Same distance: less time wins', 'Same time: further wins', 'Making a fair comparison'],
-  img: { src: 'img/p1/t06-banner.webp', alt: 'On colour sports day, four children race along a red track towards the finish ribbon while classmates cheer with pom-poms and flags.' },
+  img: { src: 'img/p1/t06-banner.webp', alt: 'On colour sports day, four children race along a red track towards the finish ribbon while classmates cheer with pom-poms.' },
   explore: {
     setup: 'On colour sports day, Boonmee and Tawan both run <b>50 m</b>. Boonmee takes <b>10 seconds</b>. Tawan takes <b>12 seconds</b>. Who is faster? Then Ami and Fatimah each cycle for <b>5 minutes</b>: Ami goes <b>3</b> laps and Fatimah goes <b>4</b> laps. Who is faster?',
     img: { src: 'img/p1/t06-explore.webp', alt: 'Boonmee and Tawan race to the white finishing tape, neck and neck, with Boonmee just ahead. A teacher holds the tape and a stopwatch.' },
