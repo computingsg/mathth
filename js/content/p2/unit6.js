@@ -377,7 +377,7 @@ const L4 = {
   img: { src: 'img/p2/l4-banner.webp', alt: 'A lush bird park with hornbills, macaws, parrots and cockatoos in the trees and three flamingos wading in a pool below a waterfall.' },
   explore: {
     setup: 'In the big walk-in aviary at Khao Kheow Open Zoo, Tawan\'s class walks quietly so as not to frighten the birds. Their guide reads out a riddle: "<i>One bird, then one more, / three fours on the shore, / five sixes in the trees, / seven eights on the breeze.</i>" "There are exactly a hundred birds in this rhyme," she says. Can you find them?',
-    img: { src: 'img/p2/l4-explore.webp', alt: 'In the walk-in aviary at Khao Kheow Open Zoo a guide points up at macaws, toucans and hummingbirds in the trees as Tawan and his classmates look up excitedly from the boardwalk.' },
+    img: { src: 'img/p2/l4-explore.webp', alt: 'In the walk-in aviary at Khao Kheow Open Zoo a guide points up at macaws and toucans in the trees as Tawan and his classmates look up excitedly from the boardwalk.' },
     steps: [
       { who: 'weiming', mood: 'think', text: 'I only see small numbers: 1, 3, 4, 5, 6, 7, 8. How can that be a hundred?' },
       { who: 'leo', mood: 'teach', text: '"One bird, then one more" is <b>1 + 1 = 2</b>. "Three fours" means <b>3 × 4 = 12</b>.' },

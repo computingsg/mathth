@@ -110,7 +110,7 @@ const t07 = {
   img: { src: 'img/p2/t07-banner.webp', alt: 'A teacher waves as pupils with backpacks queue and climb aboard brightly painted tour buses at school.' },
   explore: {
     setup: 'Fatimah\'s class is going to Khao Kheow Open Zoo. <b>3</b> buses each carry <b>14</b> pupils. How many pupils are going? She only knows her tables up to 10 × 3.',
-    img: { src: 'img/p2/t07-explore.webp', alt: 'Fatimah, holding a clipboard, points along a line of eight pupils waiting beside the school buses.' },
+    img: { src: 'img/p2/t07-explore.webp', alt: 'Fatimah, holding a clipboard, points along a line of pupils waiting beside the school buses.' },
     art: () => areaSplit(10, 4, 3, { label: 'A rectangle 14 wide and 3 tall split into a 10 by 3 part making 30 and a 4 by 3 part making 12' }),
     steps: [
       { who: 'aisyah', mood: 'think', text: '14 × 3 isn\'t in my tables. Do I have to add 14 + 14 + 14?' },
