@@ -63,6 +63,8 @@ export const UNITS = [
     topics: [{ id: 't25', n: 25, title: 'Two and Three Overlapping Groups' }] },
   { id: 12, part: 'B', title: 'Think About the Worst Case', icon: 'pigeon', color: '#0f9d94',
     topics: [{ id: 't26', n: 26, title: 'The Pigeonhole Principle' }] },
-  { id: 13, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#7b61ff',
+  { id: 13, part: 'B', title: 'Data and Charts', icon: 'bar', color: '#4aa8ff',
+    topics: [{ id: 'L4', n: 1, title: 'Bar Charts and Two-Way Tables' }] },
+  { id: 14, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#7b61ff',
     topics: [{ id: 'CZ', n: '★', title: 'Mixed Challenge Problems', feature: true }] },
 ];

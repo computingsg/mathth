@@ -9,4 +9,5 @@ import unit7 from './unit7.js';
 import unit8 from './unit8.js';
 import unit9 from './unit9.js';
 import life from './life.js';
-export const TOPICS = { ...unit1, ...unit2, ...unit3, ...unit4, ...unit5, ...unit6, ...unit7, ...unit8, ...unit9, ...life };
+import stats from './stats.js';
+export const TOPICS = { ...unit1, ...unit2, ...unit3, ...unit4, ...unit5, ...unit6, ...unit7, ...unit8, ...unit9, ...life, ...stats };

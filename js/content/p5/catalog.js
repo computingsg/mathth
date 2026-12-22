@@ -74,6 +74,8 @@ export const UNITS = [
       { id: 'p5t26', n: 26, title: 'Planning for the Worst Case' },
       { id: 'p5S4', n: 'Story', title: 'Maths Story: The Pigeonhole Principle at Recess', feature: true },
     ] },
-  { id: 13, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#7b61ff',
+  { id: 13, part: 'B', title: 'Data and Charts', icon: 'bar', color: '#4aa8ff',
+    topics: [{ id: 'p5L5', n: 1, title: 'Drawing Bar Charts' }] },
+  { id: 14, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#7b61ff',
     topics: [{ id: 'p5CZ', n: '★', title: 'Mixed Challenge Problems', feature: true }] },
 ];

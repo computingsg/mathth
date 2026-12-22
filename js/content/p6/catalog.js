@@ -57,6 +57,8 @@ export const UNITS = [
     ] },
   { id: 8, part: 'B', title: 'Think About the Extremes', icon: 'pigeon', color: '#3dbb6b',
     topics: [{ id: 'p6t21', n: 21, title: 'Biggest and Smallest' }] },
-  { id: 9, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#7b61ff',
+  { id: 9, part: 'B', title: 'Data and Charts', icon: 'bar', color: '#4aa8ff',
+    topics: [{ id: 'p6L6', n: 1, title: 'Pie Charts: Parts of a Whole' }] },
+  { id: 10, part: 'B', title: 'Challenge Zone', icon: 'star', color: '#7b61ff',
     topics: [{ id: 'p6CZ', n: '★', title: 'Mixed Challenge Problems', feature: true }] },
 ];
