@@ -38,7 +38,7 @@ const fill = (s, a) => (a.length ? s.replace(/\{(\d+)\}/g, (m, i) => (a[i] !== u
 export function t(s, ...a) { return fill(isTh && TH[s] !== undefined ? TH[s] : s, a); }
 
 // SVG drawings from art.js carry English labels; swap the ones the shell shows.
-const ART = ['Chang Noi the baby elephant', 'Pupils and Chang Noi the baby elephant in a Thai neighbourhood'];
+const ART = ['Chang Noi the baby elephant'];
 export function artLabel(html) {
   if (!isTh) return html;
   for (const s of ART) html = html.split(`aria-label="${s}"`).join(`aria-label="${TH[s]}"`).split(`<title>${s}</title>`).join(`<title>${TH[s]}</title>`);
@@ -118,8 +118,12 @@ export const TH = {
   'Challenge': 'ท้าทาย',
   // all-levels index
   'TH Maths Thinkers · Prathom 1 to Prathom 6': 'TH Maths Thinkers · ป.1 ถึง ป.6',
-  'Choose where to ': 'เลือกจุด',
-  'start.': 'เริ่มต้น',
+  'Maths in Thai life': 'คณิตศาสตร์ในชีวิตไทย',
+  'Find the maths in Thai life': 'ค้นหาคณิตศาสตร์ในชีวิตไทย',
+  'Choose your grade': 'เลือกชั้นของหนู',
+  'Every grade has its own mudmee silk, the tie-dyed cloth woven in Isan.': 'แต่ละชั้นมีผ้าไหมมัดหมี่ลายของตัวเอง ผ้ามัดหมี่ทอกันมากในภาคอีสาน',
+  'Pages where the maths comes from something Thai families use, see or do.': 'บทเรียนที่คณิตศาสตร์มาจากสิ่งที่ครอบครัวไทยใช้ เห็น หรือทำ',
+  'Fatimah, Tawan, Boonmee and Ami ride a long wooden boat down a river, with baskets of mangoes, coconuts and lotus buds, past stilt houses and sugar palms': 'ฟาตีมะห์ ตะวัน บุญมี และอามี่นั่งเรือไม้ลำยาวล่องแม่น้ำ มีตะกร้ามะม่วง มะพร้าว และดอกบัวตูม ผ่านบ้านใต้ถุนสูงและต้นตาล',
   'Maths-thinking practice from <b>Prathom 1</b> to <b>Prathom 6</b>, set around Thailand and built on the Thai core curriculum. Pick any grade, then jump straight to any topic: you do not have to begin at Topic 1.':
     'แบบฝึกการคิดทางคณิตศาสตร์ตั้งแต่ <b>ป.1</b> ถึง <b>ป.6</b> เรื่องราวในประเทศไทย ตามหลักสูตรแกนกลางฯ เลือกชั้นใดก็ได้ แล้วไปที่เรื่องไหนก็ได้ทันที ไม่จำเป็นต้องเริ่มจากเรื่องที่ 1',
   'Grade': 'ชั้น',
@@ -133,7 +137,6 @@ export const TH = {
   'Check your answers straight away, get hints, and see worked solutions.':
     'ตรวจคำตอบได้ทันที มีคำใบ้ และดูวิธีทำทีละขั้นได้',
   'Chang Noi the baby elephant': 'ช้างน้อย ลูกช้างไทย',
-  'Pupils and Chang Noi the baby elephant in a Thai neighbourhood': 'นักเรียนกับช้างน้อยในชุมชนแห่งหนึ่งในประเทศไทย',
   "Hello, I'm ": 'สวัสดี ฉันชื่อ',
   'Chang Noi!': 'ช้างน้อย!',
   "Let's think with ": 'มาคิดไปด้วยกันกับ',

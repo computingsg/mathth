@@ -134,31 +134,6 @@ export function mrt(x, y, s = 1) {
 }
 
 /* ---------------- Hero (home) ---------------- */
-export function heroScene() {
-  const g = id('sky');
-  return svg('0 0 520 400', `
-  <defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcff"/><stop offset="1" stop-color="#e9f9ff"/></linearGradient></defs>
-  <rect width="520" height="400" rx="28" fill="url(#${g})"/>
-  <circle cx="440" cy="70" r="34" fill="#ffd45c"/><circle cx="440" cy="70" r="46" fill="#ffd45c" opacity=".25"/>
-  ${cloud(40, 50, 1.1)}${cloud(250, 30, .8)}${cloud(330, 100, .7)}
-  ${hdb(30, 120, 90, 170, '#ffe3b3', 8)}${hdb(132, 90, 80, 200, '#cdeee0', 9)}${hdb(380, 130, 100, 160, '#ffd2cc', 7)}
-  <rect x="0" y="246" width="520" height="16" fill="#c9cfdc" ${S}/>
-  <rect x="80" y="262" width="16" height="40" fill="#c9cfdc" ${S}/><rect x="300" y="262" width="16" height="40" fill="#c9cfdc" ${S}/>
-  ${mrt(150, 212, .72)}
-  <path d="M0 300 q130 -20 260 0 t260 0 v100 h-520z" fill="#8edb9f"/>
-  <path d="M0 330 q130 -14 260 0 t260 0 v70 h-520z" fill="#6fcf87"/>
-  ${tree(470, 330, .8)}${tree(46, 335, .7)}
-  ${kid('aisyah', { x: 72, y: 250, s: .95, pose: 'wave' })}
-  ${kid('weiming', { x: 166, y: 258, s: .9, pose: 'cheer' })}
-  ${kid('arjun', { x: 362, y: 254, s: .92, pose: 'think', mood: 'think' })}
-  ${kid('chloe', { x: 452, y: 260, s: .88, pose: 'wave', flip: true })}
-  <g class="float">${leo({ x: 264, y: 246, s: .98, pose: 'wave' })}</g>
-  <g font-family="Baloo 2, sans-serif" font-weight="800">
-    <text x="230" y="150" font-size="34" fill="#ff6b5b">+</text><text x="330" y="150" font-size="30" fill="#7b61ff">×</text>
-    <text x="20" y="110" font-size="30" fill="#0f9d94">½</text><text x="292" y="120" font-size="34" fill="#ffb000">?</text>
-    <text x="455" y="150" font-size="26" fill="#4aa8ff">0.5</text>
-  </g>`, 'Pupils and Chang Noi the baby elephant in a Thai neighbourhood');
-}
 
 /* ---------------- Unit icons ---------------- */
 export const UNIT_ICONS = {

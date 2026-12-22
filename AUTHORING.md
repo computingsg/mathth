@@ -175,3 +175,12 @@ Gi asked that Sec 1–3 build in MOE's 21st Century Competencies framework (http
 - **Age 13–15.** Contexts teenagers live: NAPFA, CCAs (Robotics, Infocomm, Art, Enterprise Club), phone data plans, screen time, games, class funds, learning journeys, partner schools, family trips across the Causeway. No adult-only settings.
 - **Teachers' notes.** End `adult` with `<b>21st Century Competencies.</b>` and one sentence naming the strands the page's tasks build.
 - **Sec 1** retrofits them from `js/content/s1/think.js` (merged in `s1/index.js`; checks in `tools/verify/s1/think21.py`). **Sec 2 and Sec 3** write them inline in each topic's `practice` and `adult`, together with the §14 features (opening puzzle, try-first, explorers), which already practise the same competencies.
+
+## The look of the site
+
+- **Colours:** flat marigold, violet and river blue, on white. The values are at the top of `css/style.css`. White text goes on the darker unit colours only; marigold always carries dark text.
+- **Silk:** the only decoration is mudmee (weft-ikat silk). Each grade has its own pattern in `img/silk/`, drawn by `tools/mudmee.py`. Change the script, not the SVG files.
+- **Lettering:** Prompt for headings and IBM Plex Sans Thai Looped for everything else. Both cover Thai and English. Check that a new heading font has a plain zero: some Thai fonts draw it with a slash.
+- **Diagrams** keep their own colours, because questions name them ("the green bar"). Do not recolour them to match the pages.
+- **New pictures:** flat shapes in the same palette, with no outlines, gradients or shading. Older lesson pictures are painted and are being replaced over time.
+- When you change `css/style.css` or `js/app.js`, raise the `?v=` number in `index.html`, or visitors may see the old file for up to four hours.
