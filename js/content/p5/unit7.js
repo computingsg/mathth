@@ -31,7 +31,7 @@ const t18 = {
   skills: ['Fractions of a job', 'Working together', 'Rates per day'],
   img: { src: 'img/p5/t18-banner.webp', alt: 'Pupils filling a garden pond with two hoses of different sizes' },
   explore: {
-    img: { src: 'img/p5/t18-explore.webp', alt: 'Two council workers painting the wall on the ground floor of a block of flats from opposite ends while two children watch' },
+    img: { src: 'img/p5/t18-explore.webp', alt: 'Two workers painting a long wall green from opposite ends while Fatimah and Tawan bring cold drinks' },
     setup: 'The municipality (thetsaban) is repainting the wall on the ground floor of Fatimah\'s block of flats. Lung Chai alone would take <b>6 days</b>. Pa Noi alone would take <b>3 days</b>. Fatimah and Tawan bring them cold drinks. If they work together, how many days will it take?',
     steps: [
       { who: 'weiming', mood: 'think', text: 'We don\'t know how long the wall is. How can we work anything out?' },

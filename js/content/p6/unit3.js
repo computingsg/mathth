@@ -424,7 +424,7 @@ const t10 = {
   title: 'Clever Circle Areas II',
   intro: 'Some shaded areas look impossible until you move a piece, or notice that two shaded parts are equal. Then the answer falls out with almost no work.',
   skills: ['Equal shaded parts', 'Cut and move', 'Scaling circles'],
-  img: { src: 'img/p6/t10-banner.webp', alt: 'A curved lawn with two trees beside a rectangular flower bed in a moo baan (housing estate) garden, with residents walking on the path' },
+  img: { src: 'img/p6/t10-banner.webp', alt: 'A lawn with frangipani trees beside a rectangular bed of marigolds and a wooden sala in a housing estate garden, with residents walking on the path' },
   explore: {
     setup: 'Boonmee is planning the community garden. A quarter-circle lawn of radius <b>20 m</b> and a rectangular flower bed <b>20 m</b> long share one corner. The part of the lawn outside the bed has the <b>same area</b> as the part of the bed outside the lawn. How wide is the bed? (π = 3.14)',
     img: { src: 'img/p6/t10-explore.webp', alt: 'Boonmee kneels with a clipboard plan beside a curved lawn and a roped-off bed of marigolds while a neighbour waters plants' },
@@ -627,7 +627,7 @@ const L1 = {
   img: { src: 'img/p6/l1-banner.webp', alt: 'A farmer stands between vegetable beds with spinning sprinklers on a Bangkok rooftop, with the elevated train and city towers behind' },
   explore: {
     setup: 'A rooftop farm on top of a multi-storey car park is a <b>20 m</b> by <b>10 m</b> rectangle. Lung Kiat has two sprinklers that each water a circle of radius <b>5 m</b>. (π = 3.14)',
-    img: { src: 'img/p6/l1-explore.webp', alt: 'Lung Kiat in a straw hat adjusts a sprinkler between vegetable beds on a rooftop farm while Tawan and Fatimah watch' },
+    img: { src: 'img/p6/l1-explore.webp', alt: 'Lung Kiat in a straw hat adjusts a sprinkler between beds of basil and chillies on a Bangkok rooftop while Tawan and Fatimah watch and an elevated train passes' },
     art: () => farm(20, 10, [[5, 5, 5], [15, 5, 5]], { label: 'A 20 m by 10 m rooftop farm with two sprinklers, each watering a circle of radius 5 m that fits inside one half of the farm' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'Where should the sprinklers go so that the circles stay on the farm and don\'t waste water?' },

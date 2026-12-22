@@ -181,7 +181,7 @@ const t22 = {
   title: 'Trying Out Specific Numbers',
   intro: 'Some problems never tell you the total: "a tank", "a batch", "her money". The trick? <b>Suppose</b> a friendly number for it, and the problem becomes easy!',
   skills: ['Supposition', 'Common multiples', 'Rates'],
-  img: { src: 'img/p4/t22-banner.webp', alt: 'Neighbours folding paper stars on the ground floor of their block of flats, decorated for Children\'s Day' },
+  img: { src: 'img/p4/t22-banner.webp', alt: 'Neighbours of all ages sitting on a mat on the ground floor of their building, folding and stringing paper stars' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#e9f7ff"/>
     <rect x="14" y="34" width="132" height="12" rx="5" fill="#b9c3d6" ${S} stroke-width="2.4"/><rect x="128" y="34" width="14" height="30" rx="4" fill="#b9c3d6" ${S} stroke-width="2.4"/>
     <rect x="216" y="34" width="54" height="12" rx="5" fill="#b9c3d6" ${S} stroke-width="2.4"/><rect x="216" y="34" width="14" height="30" rx="4" fill="#b9c3d6" ${S} stroke-width="2.4"/>
@@ -196,7 +196,7 @@ const t22 = {
       <text x="312" y="120" text-anchor="middle" ${HF} font-size="16" fill="#7b61ff">Suppose</text><text x="312" y="140" text-anchor="middle" ${HF} font-size="16" fill="#7b61ff">it holds</text><text x="312" y="162" text-anchor="middle" ${HF} font-size="20" fill="#d6453a">12 L!</text></g>`, 'Two taps filling a tank of unknown size, with a note saying suppose it holds 12 litres'),
   explore: {
     setup: 'For Children\'s Day, the residents\' committee needs a batch of paper stars to decorate the ground floor of their block of flats. <b>Fatimah</b> can fold the whole batch by herself in <b>3 hours</b>. <b>Boonmee</b> needs <b>6 hours</b>. Nobody has said how many stars are in the batch!',
-    img: { src: 'img/p4/t22-explore.webp', alt: 'Fatimah and Boonmee folding red and white paper stars on the ground floor of their block of flats' },
+    img: { src: 'img/p4/t22-explore.webp', alt: 'Fatimah and Boonmee sitting on a mat folding paper stars, with heaps of finished stars in front of them' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eef4fb"/>
       <rect x="0" y="0" width="340" height="40" rx="20" fill="#d9e3f2"/>
       <rect x="18" y="40" width="26" height="250" fill="#f3e3c8" ${S} stroke-width="2.4"/><rect x="296" y="40" width="26" height="250" fill="#f3e3c8" ${S} stroke-width="2.4"/>
@@ -392,7 +392,7 @@ const S3 = {
   title: 'Two Numbers, One Place',
   intro: 'Boonmee lives in Building B of a condo, in <b>Room 512</b>. His friend went to <b>Room 1205</b> instead and knocked on a stranger\'s door! Find out why one place needs <b>two numbers</b>, and why their <b>order</b> matters so much.',
   skills: ['Order matters', 'Grids and coordinates', 'Area on a grid'],
-  img: { src: 'img/p4/s3-banner.webp', alt: 'A tall condo building with many floors of corridors and a playground' },
+  img: { src: 'img/p4/s3-banner.webp', alt: 'A tall condo building with a garden and playground at sunset, with a yellow songthaew and food carts on the road in front' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#dff1ff"/>
     ${A.cloud(250, 70, .55)}${A.cloud(150, 2, .45)}
     <path d="M0 196 h360 v4 q0 20 -20 20 h-320 q-20 0 -20 -20z" fill="#9edcaa"/>
@@ -407,7 +407,7 @@ const S3 = {
   explore: {
     title: 'The Story: The Wrong Door',
     setup: 'Boonmee\'s classmate <b>Priya</b> comes to his birthday party for the first time. Boonmee lives in a condo in Khon Kaen, and he texts her his address: Building B, <b>Room 512</b>. A few minutes later, she calls him… from <b>Floor 12</b>!',
-    img: { src: 'img/p4/s3-explore.webp', alt: 'Priya in a festive party dress, holding a gift and her phone, looking puzzled by the lift lobby' },
+    img: { src: 'img/p4/s3-explore.webp', alt: 'Priya in a pink party dress beside a lift, holding a gift and her phone and looking puzzled' },
     art: corridorScene,
     steps: [
       { who: 'arjun', mood: 'think', text: 'Priya remembered the numbers 5 and 12, but she went to <b>Room 1205</b> and rang a stranger\'s doorbell! The auntie there was very kind and sent her down to Floor 5.' },

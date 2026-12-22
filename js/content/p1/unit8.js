@@ -107,10 +107,10 @@ const t24 = {
   title: 'Sum and Difference',
   intro: 'If you know how many two people have <b>altogether</b> (the sum) and how many <b>more</b> one has (the difference), draw two bars. Take away the extra part: what is left is <b>two equal parts</b>. Halve it to find the smaller amount, then add the extra for the bigger amount.',
   skills: ['Draw two bars', 'Take away the extra', 'Halve, then add back'],
-  img: { src: 'img/p1/t24-banner.webp', alt: 'Children play marbles in a chalk circle under a tree near blocks of flats.' },
+  img: { src: 'img/p1/t24-banner.webp', alt: 'Four children play marbles on a mat under a mango tree, with a wooden stilt house behind them.' },
   explore: {
     setup: 'Ami and Boonmee have <b>10</b> marbles altogether. Ami has <b>2 more</b> than Boonmee. How many marbles does each of them have?',
-    img: { src: 'img/p1/t24-explore.webp', alt: 'Ami and Boonmee kneel on the floor, each with a heap of marbles.' },
+    img: { src: 'img/p1/t24-explore.webp', alt: 'Ami and Boonmee kneel on a shady wooden veranda, each with a heap of marbles.' },
     art: () => bars([{ name: 'Boonmee', segs: [U(4, '#4aa8ff', '?')] }, { name: 'Ami', segs: [U(4, '#4aa8ff', '?'), U(2, '#ff6b5b', '2')] }], { u: 26, braces: [{ row: 1, from: 4, to: 6, text: '2 more', top: true }], label: 'Bar model: Boonmee one part; Ami one part and 2 more; 10 altogether' }),
     steps: [
       { who: 'chloe', mood: 'think', text: '10 altogether… 5 and 5? But then I wouldn\'t have 2 more.' },

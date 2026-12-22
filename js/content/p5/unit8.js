@@ -33,8 +33,8 @@ const t20 = {
   skills: ['Distance = speed × time', 'Writing an equation', 'Two-part journeys'],
   img: { src: 'img/p5/t20-banner.webp', alt: 'An excursion bus of waving pupils driving along a winding road towards a farm' },
   explore: {
-    img: { src: 'img/p5/t20-explore.webp', alt: 'A boy cycling past his grandmother\'s block as she waves from the balcony, then walking his bicycle home' },
-    setup: 'Tawan cycles to Ah Ma\'s flat at <b>12 km/h</b> to bring her some groceries. When he is ready to leave, his tyre is flat, but he does not fuss: he walks his bicycle home along the same route at <b>4 km/h</b>. The whole trip takes <b>2 hours</b>. How far is Ah Ma\'s flat?',
+    img: { src: 'img/p5/t20-explore.webp', alt: 'Tawan standing with his bicycle on a canal path and waving to Ah Ma on the balcony of her wooden house' },
+    setup: 'Tawan cycles to Ah Ma\'s house at <b>12 km/h</b> to bring her some groceries. When he is ready to leave, his tyre is flat, but he does not fuss: he walks his bicycle home along the same route at <b>4 km/h</b>. The whole trip takes <b>2 hours</b>. How far is Ah Ma\'s house?',
     steps: [
       { who: 'chloe', mood: 'think', text: 'We know the speeds and the total time, but not the distance or each part\'s time.' },
       { who: 'leo', text: 'Call the distance <b>d km</b>. Time = distance ÷ speed. Going takes <b>d ÷ 12</b> hours and coming back takes <b>d ÷ 4</b> hours.' },
@@ -97,7 +97,7 @@ const t21 = {
   title: 'Heads and Legs with Equations',
   intro: 'Chickens and rabbits, cars and motorcycles, right and wrong answers: two kinds of things mixed together. Name one unknown, write the total, and the equation does the rest.',
   skills: ['Supposition', 'One unknown', 'Checking both totals'],
-  img: { src: 'img/p5/t21-banner.webp', alt: 'A carpark beside blocks of flats with cars and a row of motorcycles' },
+  img: { src: 'img/p5/t21-banner.webp', alt: 'Cars, pickup trucks and a long row of motorcycles parked beside a fruit market' },
   explore: {
     img: { src: 'img/p5/t21-explore.webp', alt: 'Three pupils leaning on a fence to count the chickens and rabbits in a farm pen' },
     setup: 'At a farm in Mae Hong Son, a pen holds chickens and rabbits. Fatimah counts <b>20 heads</b>. Boonmee counts <b>56 legs</b>. How many of each animal are there?',

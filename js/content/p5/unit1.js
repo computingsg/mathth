@@ -43,7 +43,7 @@ const t01 = {
   title: 'Whole Parts and Decimal Parts',
   intro: 'How many <b>full</b> boxes? How many <b>whole</b> metres? Some questions only care about the whole-number part of an answer. Meet two special brackets that split any number into its whole part and its decimal part.',
   skills: ['Decimals', 'Whole part [x]', 'Decimal part {x}'],
-  img: { src: 'img/p5/t01-banner.webp', alt: 'Pupils queuing to board yellow school buses for an excursion while a teacher counts them' },
+  img: { src: 'img/p5/t01-banner.webp', alt: 'Pupils queuing under coconut palms to board brightly painted buses while a teacher counts them' },
   explore: {
     setup: 'Hari Raya is coming in Pattani! Fatimah\'s grandmother, Grandma Rosnani, has made <b>50 khanom tom</b> (green coconut balls). Each gift box holds exactly <b>6</b>. Fatimah and Tawan are packing them.',
     img: { src: 'img/p5/t01-explore.webp', alt: 'A grandmother and two children packing green khanom tom into boxes of six at a kitchen table, with Hari Raya decorations' },

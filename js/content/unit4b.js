@@ -246,7 +246,7 @@ const t13 = {
     <rect x="252" y="196" width="88" height="8" rx="4" fill="#9edcaa"/>`, 'A chalkboard with a long division puzzle and Boonmee waving'),
   explore: {
     setup: 'Fatimah\'s long division worksheet got caught in the rain at the bus stop. Some digits were washed away! Each lettered box hides one digit.',
-    img: { src: 'img/p4/t13-explore.webp', alt: 'Fatimah at a sheltered bus stop in the rain, holding a damp worksheet' },
+    img: { src: 'img/p4/t13-explore.webp', alt: 'Fatimah sheltering at a wooden bus stop in heavy rain, holding a damp worksheet, as a motorcycle splashes along the flooded street' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#e2efff"/>
       ${A.cloud(20, 18, .9)}${A.cloud(230, 28, .8)}${rain(20, 60, 300, 150, 22)}
       <rect x="150" y="84" width="176" height="16" rx="6" fill="#4aa8ff" stroke="${A.ink}" stroke-width="3"/>
@@ -417,7 +417,7 @@ const S1 = {
   title: 'The Sports Day Relay Plan',
   intro: 'Can a team with <i>slightly slower</i> runners still win the relay trophy? On Sports Day, Tawan finds a way, just by changing the running order!',
   skills: ['Strategy', 'Listing all cases', 'Comparing decimals'],
-  img: { src: 'img/p4/s1-banner.webp', alt: 'Pupils in red and blue team T-shirts running a relay race on Sports Day' },
+  img: { src: 'img/p4/s1-banner.webp', alt: 'A boy in red and a girl in blue racing side by side in a Sports Day relay while teammates cheer with pompoms and a drum' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#e6f5ff"/>
     ${A.cloud(150, 50, .7)}${A.cloud(250, 62, .55)}
     ${A.hdb(14, 58, 60, 70, '#ffe3b3', 5)}${A.hdb(286, 48, 60, 80, '#d9e8ff', 6)}

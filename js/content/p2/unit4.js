@@ -107,7 +107,7 @@ const t07 = {
   title: 'How Multiplication Works',
   intro: 'To multiply a bigger number, <b>split</b> it into tens and ones, multiply each part, then <b>add</b>. For example, 14 × 3 = 10 × 3 + 4 × 3 = 30 + 12 = 42. This is how the written method works too.',
   skills: ['Split into tens and ones', 'Multiply each part', 'Add the parts'],
-  img: { src: 'img/p2/t07-banner.webp', alt: 'A teacher with a clipboard waves as pupils with backpacks queue and climb aboard yellow school buses at the school gate.' },
+  img: { src: 'img/p2/t07-banner.webp', alt: 'A teacher waves as pupils with backpacks queue and climb aboard brightly painted tour buses at school.' },
   explore: {
     setup: 'Fatimah\'s class is going to Khao Kheow Open Zoo. <b>3</b> buses each carry <b>14</b> pupils. How many pupils are going? She only knows her tables up to 10 × 3.',
     img: { src: 'img/p2/t07-explore.webp', alt: 'Fatimah, holding a clipboard, points along a line of eight pupils waiting beside the school buses.' },
@@ -221,10 +221,10 @@ const S1 = {
   title: 'The Magic Square Lantern',
   intro: 'A <b>magic square</b> is a grid of numbers where every <b>row</b>, every <b>column</b> and both <b>diagonals</b> add up to the <b>same total</b>. People have loved them for more than 2000 years. In a 3 × 3 square using 1 to 9, the magic total is <b>15</b> and the middle number is <b>5</b>.',
   skills: ['Find the magic total', 'Fill in missing numbers', 'Check every line'],
-  img: { src: 'img/p2/s1-banner.webp', alt: 'A Mid-Autumn night street of shophouses hung with lanterns and a big glowing fish lantern; families stroll past a mooncake stall carrying rabbit and dragon lanterns.' },
+  img: { src: 'img/p2/s1-banner.webp', alt: 'A Mooncake Festival night in Yaowarat: lanterns hang over old shophouses, a boy and his grandpa hold a glowing fish lantern by a mooncake stall, and a tuk-tuk waits.' },
   explore: {
     setup: 'At the Mid-Autumn (Mooncake) Festival in Yaowarat, Tawan\'s grandpa hangs a lantern with a number puzzle on it. "Put 1 to 9 in the grid so that every row, column and diagonal adds up to the same number." Some numbers are already there. What are A, B and C?',
-    img: { src: 'img/p2/s1-explore.webp', alt: 'On the open corridor of a condo building at night, Tawan\'s grandpa points up at a round paper lantern marked with a 3 by 3 grid of squares, with mooncakes and tea on a small table and a full moon above.' },
+    img: { src: 'img/p2/s1-explore.webp', alt: 'On a wooden balcony at night, Tawan\'s grandpa points up at a round paper lantern marked with a 3 by 3 grid of squares, with mooncakes and tea on a small table and a full moon above old rooftops.' },
     art: () => magic([8, 'A', 6, 3, 5, 'B', 4, 'C', 2], { label: 'A 3 by 3 magic square: top row 8, A, 6; middle row 3, 5, B; bottom row 4, C, 2' }),
     steps: [
       { who: 'chloe', mood: 'think', text: 'First I need to know the magic total.' },
@@ -286,10 +286,10 @@ const L1 = {
   title: 'Did Uncle Really Earn 15 Baht?',
   intro: 'When someone buys and sells the same thing several times, it is easy to get muddled. The trick is to add up <b>all the money that came in</b> and take away <b>all the money that went out</b>. Then the answer is clear.',
   skills: ['Money in, money out', 'Count each trade', 'Check with a table'],
-  img: { src: 'img/p2/l1-banner.webp', alt: 'A busy weekend flea market under striped awnings: an old uncle shows a boy a wooden toy beside toy robots, and families browse old books, bowls and bicycles.' },
+  img: { src: 'img/p2/l1-banner.webp', alt: 'A busy weekend market under colourful awnings: an old uncle shows a boy a toy robot, and families stroll past shirts, plants and old cups.' },
   explore: {
     setup: 'At the weekend Chatuchak market in Bangkok, Uncle Raj <b>buys</b> an old toy robot for <b>฿30</b> and <b>sells</b> it for <b>฿35</b>. Then he wants it back, so he <b>buys</b> it again for <b>฿40</b> and finally <b>sells</b> it for <b>฿45</b>. Uncle says he earned ฿15. Aunty says he only earned ฿5. Who is right?',
-    img: { src: 'img/p2/l1-explore.webp', alt: 'At a flea-market stall Uncle Raj proudly holds up an old toy robot while Aunty frowns over the notes in her hand and a boy looks up, puzzled.' },
+    img: { src: 'img/p2/l1-explore.webp', alt: 'At a market stall Uncle Raj proudly holds up an old toy robot while Aunty frowns over the notes in her hand and a boy looks up, puzzled.' },
     art: () => trades([['buy', 30], ['sell', 35], ['buy', 40], ['sell', 45]], { label: 'Uncle buys for ฿30, sells for ฿35, buys for ฿40, sells for ฿45' }),
     steps: [
       { who: 'arjun', mood: 'think', text: 'Uncle thinks: ฿45 − ฿30 = ฿15. Aunty thinks the first ฿5 was lost when he paid ฿40.' },

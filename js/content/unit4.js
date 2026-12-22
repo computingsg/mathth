@@ -274,7 +274,7 @@ const t10 = {
     <text x="180" y="206" text-anchor="middle" ${HF} font-size="18" fill="${INK}">Where is the best spot?</text>`, 'Three blocks of flats along a road and a bus stop with a question mark'),
   explore: {
     setup: 'Boonmee, Ami and Tawan live along the same straight road, Soi Dok Mai. They want to meet at one spot and then walk to the community library together. Where should they meet so that their <b>total</b> walking distance is the least?',
-    img: { src: 'img/p4/t10-explore.webp', alt: 'Boonmee, Ami and Tawan walking along a straight road towards the library' },
+    img: { src: 'img/p4/t10-explore.webp', alt: 'Boonmee, Ami and Tawan walking down a sunny soi towards a small community library, past a noodle cart and a sleeping dog' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff6e4"/>
       <path d="M0 214 q170 -24 340 0 v66 q0 20 -20 20 h-300 q-20 0 -20 -20z" fill="#9edcaa"/>
       <rect x="10" y="226" width="320" height="24" rx="12" fill="#e9d8b8" ${S}/>

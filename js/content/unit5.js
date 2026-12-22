@@ -380,7 +380,7 @@ const t15 = {
     ${tx(180, 200, 'the Mekong', { size: 16, fill: '#fff', b: true })}`, '#e3f4ff'), 'A train crossing the Friendship Bridge over the Mekong between Nong Khai and Laos'),
   explore: {
     setup: 'Boonmee and Ami are at a park beside a river. An SRT express train <b>140 m</b> long is about to cross a bridge <b>160 m</b> long. It travels at <b>20 m/s</b>, which means 20 metres every second. Boonmee has his stopwatch ready!',
-    img: { src: 'img/p4/t15-explore.webp', alt: 'Boonmee with a stopwatch and Ami watching a train cross a bridge' },
+    img: { src: 'img/p4/t15-explore.webp', alt: 'Boonmee with a stopwatch and Ami watching a train cross a long bridge over a river with limestone hills behind' },
     svgArt: () => svg('0 0 340 300', panel(340, 300, `
       ${A.cloud(16, 14, .6)}${A.cloud(200, 8, .5)}
       ${A.hdb(14, 40, 54, 80, '#ffd2cc', 5)}${A.hdb(270, 30, 56, 90, '#cdeee0', 6)}

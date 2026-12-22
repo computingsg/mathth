@@ -100,7 +100,7 @@ const t20 = {
   img: { src: 'img/p1/t20-banner.webp', alt: 'A yellow songthaew full of waving children drives past a food cart and old shophouses under a big tamarind tree.' },
   explore: {
     setup: 'A songthaew (a pickup truck with two long benches) runs along a straight road in Khon Kaen with <b>4</b> stops: A, B, C and D. The driver needs one fare card for every trip <b>between two stops</b> (A to B is the same as B to A). How many different trips are there?',
-    img: { src: 'img/p1/t20-explore.webp', alt: 'Boonmee and Ami wait at a bus shelter beside a long, straight road lined with trees.' },
+    img: { src: 'img/p1/t20-explore.webp', alt: 'Boonmee and Ami wait at a wooden roadside shelter as a yellow songthaew comes along a straight road between rice fields and sugar palms.' },
     art: () => pointsLine(4, { label: '4 bus stops A, B, C, D on a straight road' }),
     steps: [
       { who: 'arjun', mood: 'think', text: 'A to B, B to C, C to D… only 3 trips?' },
@@ -189,7 +189,7 @@ const L4 = {
   title: 'Maths in Life: How Many Games?',
   intro: 'In a <b>round robin</b>, every player plays every other player <b>once</b>. To count the games, draw each player as a dot and join every pair with a line. Each line is one game. It is the same as counting line segments: 1 + 2 + 3 + …',
   skills: ['Draw dots and lines', 'Each pair plays once', 'Spot the pattern'],
-  img: { src: 'img/p1/l4-banner.webp', alt: 'At the community hall, children cheer as two of them play carrom on a wooden board.' },
+  img: { src: 'img/p1/l4-banner.webp', alt: 'In an open wooden hall, children cheer as two of them play carrom on a low table.' },
   explore: {
     setup: 'At the community hall in their moo baan (housing estate) in Hat Yai, <b>6</b> children enter a carrom competition. Every pair of children plays each other <b>once</b>. How many games will be played?',
     img: { src: 'img/p1/l4-explore.webp', alt: 'Children gather round a carrom board at a low table, watching a game.' },

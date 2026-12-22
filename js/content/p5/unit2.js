@@ -635,7 +635,7 @@ const S1 = {
   skills: ['Patterns', 'Counting ways', 'Fibonacci numbers'],
   img: { src: 'img/p5/s1-banner.webp', alt: 'Pupils and their teacher admiring the spiral pattern of a giant sunflower and pine cones in a glass-house garden' },
   explore: {
-    img: { src: 'img/p5/s1-explore.webp', alt: 'A boy climbing the stairs of an apartment block one or two steps at a time while a friend counts from the landing' },
+    img: { src: 'img/p5/s1-explore.webp', alt: 'Tawan climbing the outdoor stairs of his building beside a canal while Fatimah counts from the landing' },
     setup: 'The lift at Block 128 is under repair, so Tawan walks up. Each time, he climbs either <b>1 step</b> or <b>2 steps</b>. Fatimah wonders: "How many different ways can you climb a flight of <b>10 steps</b>?"',
     steps: [
       { who: 'weiming', mood: 'think', text: 'Ten steps is too many to list. Let me start small. 1 step: only (1). 2 steps: (1,1) or (2), which is 2 ways. 3 steps: (1,1,1), (1,2), (2,1): 3 ways.' },

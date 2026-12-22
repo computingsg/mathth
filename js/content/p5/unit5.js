@@ -42,7 +42,7 @@ const t15 = {
   skills: ['Line graphs', 'Speed from a graph', 'Two journeys'],
   img: { src: 'img/p5/t15-banner.webp', alt: 'A blue-and-white coach leaving a provincial bus terminal while pupils wave from the pavement' },
   explore: {
-    img: { src: 'img/p5/t15-explore.webp', alt: 'A boy cycling along a riverside park path with his father jogging behind' },
+    img: { src: 'img/p5/t15-explore.webp', alt: 'A boy cycling along a brick path beside a wide river at sunrise with his father jogging behind' },
     setup: 'Ton cycles along the riverside park path from home to the town library to return a book, then cycles home. The graph shows his <b>distance from home</b> during the trip.',
     steps: [
       { who: 'arjun', mood: 'think', text: 'The line goes up, then flat, then down. What does each part mean?', art: hGraph },
@@ -111,9 +111,9 @@ const t16 = {
   title: 'Catching Up',
   intro: 'Someone has a head start, but you are faster. When will you catch up? On a running track, how often will a fast runner lap a slower one? One simple idea solves them all.',
   skills: ['Head start', 'Difference in speed', 'Laps on a track'],
-  img: { src: 'img/p5/t16-banner.webp', alt: 'A boy on a bicycle catching up with his sister as she walks to school along a covered walkway' },
+  img: { src: 'img/p5/t16-banner.webp', alt: 'A boy on a bicycle passing a girl walking to school on a country lane, beside rice fields and a resting buffalo' },
   explore: {
-    img: { src: 'img/p5/t16-explore.webp', alt: 'A father running ahead of his son on a stadium track' },
+    img: { src: 'img/p5/t16-explore.webp', alt: 'A father running ahead of his son on a red running track, with rain trees, sugar palms and a drinks cart beside it' },
     setup: 'Boonmee and his dad run on the <b>400 m</b> track at the neighbourhood stadium. They start together at the same spot, running the same way. Dad runs at <b>250 m/min</b> and Boonmee at <b>200 m/min</b>. When does Dad first lap Boonmee (catch him from behind)?',
     steps: [
       { who: 'arjun', mood: 'think', text: 'We start together… so how can he "catch" me?' },

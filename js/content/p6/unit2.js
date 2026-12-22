@@ -86,10 +86,10 @@ const t03 = {
   title: 'Recurring Decimals to Fractions',
   intro: 'Some decimals never end: 0.272727… goes on forever. Yet every recurring decimal is secretly a fraction. Learn the multiply-and-subtract trick that makes the endless tail vanish.',
   skills: ['Recurring decimals', 'Multiply and subtract', 'Simplest form'],
-  img: { src: 'img/p6/t03-banner.webp', alt: 'Fatimah at a stone table in the open ground-floor lobby of her condo building, delighted as a never-ending rainbow ribbon streams out of her calculator' },
+  img: { src: 'img/p6/t03-banner.webp', alt: 'Fatimah at a wooden table in the bright lobby of her condo building, delighted as a never-ending rainbow ribbon streams out of her calculator' },
   explore: {
     setup: 'Fatimah is doing homework at the study corner in the ground-floor lobby of her condo building in Hat Yai. She works out 3 ÷ 11 on her calculator and the screen shows <b>0.27272727…</b> The 27 repeats forever. We write it as ' + R('0.(27)') + ', with dots over the first and last digit of the repeating block.',
-    img: { src: 'img/p6/t03-explore.webp', alt: 'Fatimah and Boonmee doing homework together at a stone table in a sunny ground-floor lobby, with worksheets and a calculator' },
+    img: { src: 'img/p6/t03-explore.webp', alt: 'Fatimah and Boonmee doing homework together at a wooden table in a sunny lobby, with worksheets, a calculator and iced drinks' },
     steps: [
       { who: 'aisyah', mood: 'think', text: 'If someone just showed me 0.272727…, could I find the fraction it came from?' },
       { who: 'leo', mood: 'teach', text: 'Yes! Call the number N. The repeating block "27" has <b>2 digits</b>, so multiply by 100 to shift the decimal point one whole block: N = 0.2727…, and 100 × N = 27.2727…' },
@@ -391,7 +391,7 @@ const S2 = {
   title: 'The Knotted Rope at the Community Garden',
   intro: 'How do you mark a perfect square corner with no set square? Lung Chai\'s community garden needs one, and a simple knotted rope holds the secret of one of the most famous facts in maths.',
   skills: ['Right angles', 'Squares on the sides', 'a² + b² = c²'],
-  img: { src: 'img/p6/s2-banner.webp', alt: 'Residents of all ages tend chilli, vegetables and climbing gourds in raised planter beds at the foot of a block of flats' },
+  img: { src: 'img/p6/s2-banner.webp', alt: 'Neighbours of all ages tend chillies, lemongrass and climbing gourds in raised beds, with a big water jar, banana plants and a sleeping cat' },
   explore: {
     setup: 'Lung Chai is building a new rectangular planter bed at the community garden of their housing estate (moo baan) in Bangkok. Its corners must be perfect right angles, but no set square is big enough. Chang Noi hands Fatimah and Tawan a rope with knots tied at <b>12 equal gaps</b>.',
     img: { src: 'img/p6/s2-explore.webp', alt: 'Lung Chai, Fatimah and Tawan stretch a knotted rope into a triangle on the grass beside an unfinished planter frame' },

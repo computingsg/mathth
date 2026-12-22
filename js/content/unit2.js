@@ -188,11 +188,11 @@ const t06 = {
   title: 'Place Value Puzzles',
   intro: 'A 7 can be worth 7, 70, 700 or even 7000. It all depends on where it sits! Use place value to crack number tricks and digit puzzles.',
   skills: ['Place value', 'Digit puzzles', 'Reasoning'],
-  img: { src: 'img/p4/t06-banner.webp', alt: 'Families at a community centre Children\'s Day fair with booths and balloons' },
+  img: { src: 'img/p4/t06-banner.webp', alt: 'A Children\'s Day fair around a wooden sala, with game stalls, candyfloss, balloons and children painting plaster figures' },
   art: t06art,
   explore: {
     setup: 'At the Children\'s Day fair at the community centre in their housing estate (moo baan), Boonmee runs a "Maths Magic" booth. He asks Ami to choose <b>three different digit cards</b>.',
-    img: { src: 'img/p4/t06-explore.webp', alt: 'Boonmee showing cards at his Maths Magic booth while Ami watches, amazed' },
+    img: { src: 'img/p4/t06-explore.webp', alt: 'Boonmee in a bow tie showing blank cards at his Maths Magic table at the fair while Ami watches, amazed' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eafaf0"/>
       <rect x="70" y="14" width="200" height="40" rx="10" fill="#7b61ff" ${S}/><text x="170" y="41" text-anchor="middle" ${HEAD} font-size="20" fill="#fff">MATHS MAGIC ✨</text>
       <rect x="78" y="76" width="184" height="36" rx="18" fill="#fff" ${S}/>

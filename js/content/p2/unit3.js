@@ -33,7 +33,7 @@ const t04 = {
   img: { src: 'img/p2/t04-banner.webp', alt: 'An auntie in her kitchen uses tongs to pack curry puffs from a big basket into paper boxes.' },
   explore: {
     setup: 'Ami\'s aunt in Chiang Rai packs curry puffs into boxes for the village Christmas party with the neighbours. There are <b>4</b> boxes and each box holds <b>3</b> curry puffs. How many curry puffs are there? Then the <b>12</b> puffs are shared equally by <b>4</b> children. How many does each child get?',
-    img: { src: 'img/p2/t04-explore.webp', alt: 'In a home decorated for Christmas, an auntie shares curry puffs onto plates while four excited children from the neighbourhood wait round the dining table.' },
+    img: { src: 'img/p2/t04-explore.webp', alt: 'In a bamboo house in the misty hills, decorated for Christmas, Ami\'s aunt in Akha dress shares curry puffs onto plates for four excited children.' },
     art: () => dots(4, 3, { label: '4 rows of 3 dots standing for 4 boxes of 3 curry puffs' }),
     steps: [
       { who: 'chloe', text: 'I can count them: 3, 6, 9, 12. That\'s 3 + 3 + 3 + 3.' },

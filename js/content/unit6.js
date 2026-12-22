@@ -200,11 +200,11 @@ const t16 = {
   title: 'Average',
   intro: 'Some stacks are tall and some are short. What if we shared everything out so that they were all the <b>same</b>? That fair-share level is called the <b>average</b>.',
   skills: ['Levelling out', 'Total = average × number', 'Rectangle models'],
-  img: { src: 'img/p4/t16-banner.webp', alt: 'Children sorting drink cans into blue recycling bins' },
+  img: { src: 'img/p4/t16-banner.webp', alt: 'Four children sorting drink cans into baskets and blue tubs on the ground floor of a building, with motorcycles and a food cart outside' },
   art: t16art,
   explore: {
     setup: 'After a recycling drive on the ground floor of their block of flats, four friends count the drink cans each of them collected: Fatimah <b>12</b>, Boonmee <b>7</b>, Ami <b>9</b> and Pim <b>8</b>.',
-    img: { src: 'img/p4/t16-explore.webp', alt: 'Fatimah, Boonmee, Ami and Pim holding bags of cans beside a recycling bin on the ground floor of a block of flats' },
+    img: { src: 'img/p4/t16-explore.webp', alt: 'Fatimah, Boonmee, Ami and Pim each holding a bag of cans beside a blue recycling bin' },
     svgArt: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#eef3f8"/>
       <path d="M20 0 h300 q20 0 20 20 v24 h-340 v-24 q0 -20 20 -20z" fill="#cdd6e3"/>
       <rect x="70" y="10" width="200" height="28" rx="8" fill="${LEAF}" ${S} stroke-width="2.5"/><text x="170" y="30" text-anchor="middle" ${HEAD} font-size="16" fill="#fff">RECYCLING DRIVE</text>

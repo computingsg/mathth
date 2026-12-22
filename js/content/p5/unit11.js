@@ -105,7 +105,7 @@ const l3 = {
   skills: ['Counting pairs', 'Overlapping trips', 'Real-life systems'],
   img: { src: 'img/p5/l3-banner.webp', alt: 'A train running along the coast past a city skyline' },
   explore: {
-    img: { src: 'img/p5/l3-explore.webp', alt: 'A family buying tickets from a friendly staff member at a station counter, with a train-line map behind' },
+    img: { src: 'img/p5/l3-explore.webp', alt: 'A family buying tickets from a friendly officer at a wooden railway station by the sea, with a train waiting outside' },
     setup: 'The (make-believe) <b>Coastal Scenic Train</b> runs one way from <b>A</b> Harbour to <b>D</b> Forest, stopping at <b>B</b> Bay and <b>C</b> Garden. A ticket shows where you get on and where you get off. How many kinds of ticket are there?',
     art: () => line(STNS),
     steps: [

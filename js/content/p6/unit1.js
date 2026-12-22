@@ -27,7 +27,7 @@ const t01 = {
   title: 'Numbers Below Zero',
   intro: 'A freezer at −18 °C, an MRT platform deep under Bangkok, a diver below the sea. Some numbers live <b>below zero</b>. Learn where they sit on the number line and how to compare them.',
   skills: ['Negative numbers', 'Number line', 'Opposites and distance'],
-  img: { src: 'img/p6/t01-banner.webp', alt: 'A cut-away view: two pupils walk along a tree-lined street, and deep below the soil an MRT train waits at an underground platform' },
+  img: { src: 'img/p6/t01-banner.webp', alt: 'A cut-away view: a tuk-tuk, food carts and two pupils pass a row of shophouses, and deep below the soil an MRT train waits at an underground platform' },
   explore: {
     setup: 'Fatimah and Ami are helping Ami\'s mum at the neighbourhood supermarket. The chiller for milk and tofu shows <b>4 °C</b>. The ice-cream freezer shows <b>−18 °C</b> (we say "negative eighteen" or "minus eighteen").',
     img: { src: 'img/p6/t01-explore.webp', alt: 'Ami points at a frosty ice-cream freezer while Fatimah and Ami\'s mum, pushing a trolley, stand beside the milk chiller in a supermarket aisle' },

@@ -105,10 +105,10 @@ const t18 = {
   title: 'Climbing Stairs',
   intro: 'From level 1 to level 3, you climb <b>2</b> flights of stairs, not 3! The number of flights = top level − bottom level. Like the gaps between trees, the <b>flights</b> are what take time and steps.',
   skills: ['Flights = top − bottom', 'Time per flight', 'Work it out for any level'],
-  img: { src: 'img/p2/t18-banner.webp', alt: 'A cut-away block of flats: the lift in the ground-floor lobby is closed off with a barrier and cones, so residents climb the stairs carrying shopping and a pot of orchids.' },
+  img: { src: 'img/p2/t18-banner.webp', alt: 'A Bangkok condo building: the lift on the ground floor is closed off with a barrier and cones, so residents use the stairs. A tuk-tuk and a food cart wait outside and an elevated train passes.' },
   explore: {
     setup: 'The lift in Tawan\'s condo building in Bangkok is being repaired. He walks up from level <b>1</b> to level <b>4</b> in <b>6</b> minutes. He is bringing Grandma, who lives on level 7, her box of khao man kai (chicken rice) for lunch. At the same speed, how long will it take him to walk from level 1 to level <b>7</b>?',
-    img: { src: 'img/p2/t18-explore.webp', alt: 'Tawan, hot and tired in his school uniform, checks his watch on the stair landing of his condo building while sparrows sit on the ledge.' },
+    img: { src: 'img/p2/t18-explore.webp', alt: 'Tawan, tired in his school uniform, sits on a stair landing and checks his watch beside a metal food carrier, with the Bangkok skyline and an elevated train behind.' },
     art: () => floors(7, { mark: [1, 4, 7], label: 'A staircase from level 1 to level 7: 3 flights to level 4 and 6 flights to level 7' }),
     steps: [
       { who: 'weiming', mood: 'think', text: 'Level 4 in 6 minutes… so each level takes 6 ÷ 4 minutes?' },

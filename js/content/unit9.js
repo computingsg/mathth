@@ -129,11 +129,11 @@ const t23 = {
   title: 'Page Number Problems',
   intro: 'How many digits does it take to number every page of a book? Instead of counting one by one, split the pages into groups, count each group, and <b>add</b>. That is the <b>addition principle</b>!',
   skills: ['Splitting into cases', 'Place value', 'Working backwards'],
-  img: { src: 'img/p4/t23-banner.webp', alt: 'Rows of letterboxes on the ground floor of a block of flats' },
+  img: { src: 'img/p4/t23-banner.webp', alt: 'Rows of grey letterboxes in a tiled lobby with orchids, a shoe rack and a motorcycle, opening onto a street of old shophouses' },
   art: t23art,
   explore: {
     setup: 'At a block of flats in Hat Yai, the ground-floor lobby has <b>128</b> new letterboxes, numbered 1 to 128. Lung Ismail from the residents\' committee will number them with digit stickers, one sticker for each digit. So letterbox 7 needs 1 sticker, and letterbox 25 needs 2 stickers.',
-    img: { src: 'img/p4/t23-explore.webp', alt: 'Lung Ismail sticking labels on the letterboxes while Boonmee and Fatimah watch' },
+    img: { src: 'img/p4/t23-explore.webp', alt: 'Lung Ismail in a white cap and checked sarong sticking labels on the letterboxes while Boonmee and Fatimah watch' },
     art: exploreArt,
     steps: [
       { who: 'arjun', mood: 'think', text: 'How many stickers must Lung Ismail buy? Do we have to write 1, 2, 3, … all the way to 128 and count every digit?' },

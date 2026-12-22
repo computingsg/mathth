@@ -179,7 +179,7 @@ const t24 = {
     ${kid('chloe', { x: 296, y: 128, s: .55, pose: 'wave', flip: true })}`, 'Four friends lining up for a photo by the river in Bangkok, in front of tall towers and a big wheel, with Fatimah and Boonmee glued together in one block'),
   explore: {
     setup: 'After a morning at Lumphini Park in Bangkok, Tawan, Fatimah, Boonmee and Ami stop at a <b>food court</b> nearby. One halal stall sells a <b>฿50 lunch set</b>: choose 1 main (chicken rice, pad thai or fried rice) and 1 drink (iced Thai tea or lime juice).',
-    img: { src: 'img/p4/t24-explore.webp', alt: 'Tawan, Fatimah, Boonmee and Ami enjoying their lunch sets at a food court' },
+    img: { src: 'img/p4/t24-explore.webp', alt: 'Tawan, Fatimah, Boonmee and Ami enjoying chicken rice, pad thai, fried rice and iced drinks at a food court' },
     art: () => svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff6e4"/>
       <path d="M0 20 q0 -20 20 -20 h300 q20 0 20 20 v34 h-340z" fill="${TEAL}"/><path d="M0 54 h340" stroke="${INK}" stroke-width="3"/>
       ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path d="M${i * 44 + 4} 54 q22 18 44 0" fill="#fff" ${S} stroke-width="2.5"/>`).join('')}
