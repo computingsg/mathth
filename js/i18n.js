@@ -121,7 +121,7 @@ export const TH = {
   'Maths in Thai life': 'คณิตศาสตร์ในชีวิตไทย',
   'Find the maths in Thai life': 'ค้นหาคณิตศาสตร์ในชีวิตไทย',
   'Choose your grade': 'เลือกชั้นของหนู',
-  'Every grade has its own mudmee silk, the tie-dyed cloth woven in Isan.': 'แต่ละชั้นมีผ้าไหมมัดหมี่ลายของตัวเอง ผ้ามัดหมี่ทอกันมากในภาคอีสาน',
+  'Every grade has its own mudmee silk, woven in Isan from tie-dyed threads.': 'แต่ละชั้นมีผ้าไหมมัดหมี่ลายของตัวเอง ทอในภาคอีสานจากเส้นไหมที่มัดย้อมก่อนทอ',
   'Pages where the maths comes from something Thai families use, see or do.': 'บทเรียนที่คณิตศาสตร์มาจากสิ่งที่ครอบครัวไทยใช้ เห็น หรือทำ',
   'Fatimah, Tawan, Boonmee and Ami ride a long wooden boat down a river, with baskets of mangoes, coconuts and lotus buds, past stilt houses and sugar palms': 'ฟาตีมะห์ ตะวัน บุญมี และอามี่นั่งเรือไม้ลำยาวล่องแม่น้ำ มีตะกร้ามะม่วง มะพร้าว และดอกบัวตูม ผ่านบ้านใต้ถุนสูงและต้นตาล',
   'Maths-thinking practice from <b>Prathom 1</b> to <b>Prathom 6</b>, set around Thailand and built on the Thai core curriculum. Pick any grade, then jump straight to any topic: you do not have to begin at Topic 1.':

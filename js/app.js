@@ -120,7 +120,7 @@ function renderIndex() {
   const ready = Object.values(LEVELS).map(L => ({ L, topics: allTopics.filter(t => t.level === L.key && TOPICS[t.id]) }));
   const opts = L => ready.find(r => r.L === L).topics.map(t => `<option value="${t.id}">${unitKicker(t.unit) + ' · ' + topicLabel(t)}</option>`).join('');
   main.innerHTML = `
-  <div class="bleed river"><img src="img/home.webp" width="1600" height="800" alt="${tr('Fatimah, Tawan, Boonmee and Ami ride a long wooden boat down a river, with baskets of mangoes, coconuts and lotus buds, past stilt houses and sugar palms')}"></div>
+  <div class="bleed river"><img src="img/home.webp" width="1600" height="900" alt="${tr('Fatimah, Tawan, Boonmee and Ami ride a long wooden boat down a river, with baskets of mangoes, coconuts and lotus buds, past stilt houses and sugar palms')}"></div>
   <section class="bleed start">
     <div>
       <h1>${tr('Find the maths in Thai life')}</h1>
@@ -132,7 +132,7 @@ function renderIndex() {
       <div class="picker-act"><button class="btn" type="submit">${tr('Start here →')}</button>${btnAdults()}</div>
     </form>
   </section>
-  <div class="home-head"><h2>${tr('Choose your grade')}</h2><p>${tr('Every grade has its own mudmee silk, the tie-dyed cloth woven in Isan.')}</p></div>
+  <div class="home-head"><h2>${tr('Choose your grade')}</h2><p>${tr('Every grade has its own mudmee silk, woven in Isan from tie-dyed threads.')}</p></div>
   <nav class="silks" aria-label="${tr('Choose a grade')}">${ready.map(({ L, topics }) => {
     const stars = topics.reduce((s, t) => s + topicScore(TOPICS[t.id]).stars, 0);
     return `<a class="silk g-${L.key}" href="${L.home}"><span class="silk-cloth"><span class="silk-name">${L.label}</span></span><span class="silk-fringe"></span>
@@ -172,7 +172,7 @@ function renderHome() {
       <h1>${tr(H.h[0])}<span>${tr(H.h[1])}</span></h1>
       <p>${tr(H.p)} ${tr('Check your answers straight away, get hints, and see worked solutions.')}</p>
       <div class="hero-act">${first ? `<a class="btn" href="#/t/${first.id}">${tr('Start with Topic {0} →', first.feature ? 1 : first.n)}</a>` : ''}
-      ${btnAdults()}</div>
+</div>
     </div>
     ${art}
   </section>`;
