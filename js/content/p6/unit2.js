@@ -18,7 +18,7 @@ const t02 = {
   img: { src: 'img/p6/t02-banner.webp', alt: 'Three excited pupils watch a long curving line of colourful dominoes topple across a classroom floor' },
   explore: {
     setup: 'It is Maths Week. Khru Priya pins a speed challenge on the class noticeboard: work out ' + F(1, '1 × 2') + ' + ' + F(1, '2 × 3') + ' + ' + F(1, '3 × 4') + ' + … + ' + F(1, '9 × 10') + ' without a calculator.',
-    img: { src: 'img/p6/t02-explore.webp', alt: 'Tawan, Fatimah, Boonmee and Ami look up at a challenge sheet pinned on the class noticeboard while Khru Priya, in an orange sari, smiles beside it' },
+    img: { src: 'img/p6/t02-explore.webp', alt: 'Tawan, Fatimah, Boonmee and Ami stand by the class noticeboard, where a challenge sheet is pinned, with Khru Priya, in an orange sari, smiling beside them' },
     steps: [
       { who: 'weiming', mood: 'think', text: 'Nine fractions with different denominators? Finding a common denominator will take forever!' },
       { who: 'leo', mood: 'think', text: 'Look closely at one piece. ' + F(1, '2 × 3') + ' = ' + F(1, 6) + '. Now try ' + F(1, 2) + ' − ' + F(1, 3) + ' = ' + F(3, 6) + ' − ' + F(2, 6) + ' = ' + F(1, 6) + '. The same! When the two numbers below differ by 1, ' + F(1, 'n × (n + 1)') + ' = ' + F(1, 'n') + ' − ' + F(1, 'n + 1') + '.' },
@@ -394,7 +394,7 @@ const S2 = {
   img: { src: 'img/p6/s2-banner.webp', alt: 'Neighbours of all ages tend chillies, lemongrass and climbing gourds in raised beds, with a big water jar, banana plants and a sleeping cat' },
   explore: {
     setup: 'Lung Chai is building a new rectangular planter bed at the community garden of their housing estate (moo baan) in Bangkok. Its corners must be perfect right angles, but no set square is big enough. Chang Noi hands Fatimah and Tawan a rope with knots tied at <b>12 equal gaps</b>.',
-    img: { src: 'img/p6/s2-explore.webp', alt: 'Lung Chai, Fatimah and Tawan stretch a knotted rope into a triangle on the grass beside an unfinished planter frame' },
+    img: { src: 'img/p6/s2-explore.webp', alt: 'Lung Chai, Fatimah and Tawan kneel around a knotted rope laid out as a triangle on the grass beside an unfinished planter frame' },
     steps: [
       { who: 'aisyah', mood: 'think', text: 'How can a rope make a right angle?' },
       { who: 'leo', mood: 'teach', text: 'Stretch it tight into a triangle with sides of <b>3 gaps, 4 gaps and 5 gaps</b> (3 + 4 + 5 = 12). The corner between the 3-side and the 4-side is exactly a right angle!',

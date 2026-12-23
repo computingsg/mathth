@@ -191,7 +191,7 @@ const L2 = {
   img: { src: 'img/p6/l2-banner.webp', alt: 'A family of eight shares a reunion dinner at a round table with a steamboat in the middle, under red lanterns.' },
   explore: {
     setup: '<b>6</b> members of Tawan\'s family sit at a round table for the reunion dinner. Two plans are the <b>same</b> if one is just the other turned round. How many different seating plans are there?',
-    img: { src: 'img/p6/l2-explore.webp', alt: 'Two boys help their grandmother to her seat at an empty round dining table with six chairs and a bowl of mandarin oranges, in a flat decorated with red lanterns.' },
+    img: { src: 'img/p6/l2-explore.webp', alt: 'Two boys help their grandmother to her seat at an empty round dining table with six chairs and a bowl of mandarin oranges, in a home decorated with red lanterns.' },
     art: () => roundTable(6, ['A', 'B', 'C', 'D', 'E', 'F']),
     steps: [
       { who: 'weiming', mood: 'think', text: 'In a row, 6 people can sit in 6 × 5 × 4 × 3 × 2 × 1 = 720 ways. Is it the same round a table?' },

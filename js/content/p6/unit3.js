@@ -223,7 +223,7 @@ const t07 = {
   img: { src: 'img/p6/t07-banner.webp', alt: 'Runners in colour-team T-shirts crouch at staggered starting lines on a curved school running track while classmates cheer' },
   explore: {
     setup: 'Colour sports day (กีฬาสี) is coming! Tawan\'s school track has two straights of <b>85 m</b> and two semicircular ends with diameter <b>50 m</b> (π = 3.14). Why do runners in the outer lane start further ahead?',
-    img: { src: 'img/p6/t07-explore.webp', alt: 'Tawan, Fatimah, Boonmee and Ami in sports attire stand on the curved end of a track and point at the staggered lane lines' },
+    img: { src: 'img/p6/t07-explore.webp', alt: 'Tawan, Fatimah, Boonmee and Ami in sports attire stand on the curved end of a track and look down at the staggered lane lines' },
     art: () => track(85, 50),
     steps: [
       { who: 'weiming', mood: 'think', text: 'One lap: two straights is 2 × 85 = 170 m. And the curved ends?' },

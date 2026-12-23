@@ -279,7 +279,7 @@ const t18 = {
   img: { src: 'img/p6/t18-banner.webp', alt: 'A Hari Raya table set with pineapple tarts, green layered sweets, jars of cookies, a teapot and gift boxes, with woven ketupat decorations and oil lamps around the room.' },
   explore: {
     setup: 'In Pattani, Fatimah and her older brother Hakim pack boxes of pineapple tarts for Hari Raya orders. Hakim packs at a rate of <b>3 boxes</b> for every <b>2</b> that Fatimah packs. Fatimah packs alone for <b>2 hours</b>, then Hakim joins, and after <b>4 more hours</b> together, <b>half</b> the order is packed. How long would Hakim take to pack the whole order alone?',
-    img: { src: 'img/p6/t18-explore.webp', alt: 'Fatimah, in a white hijab, and her older brother Hakim pack pineapple tarts from a big tray into small green boxes, with a stack of finished boxes beside them.' },
+    img: { src: 'img/p6/t18-explore.webp', alt: 'Fatimah, in a pink hijab, and her older brother Hakim pack pineapple tarts from a big tray into small green boxes, with a stack of finished boxes beside them.' },
     steps: [
       { who: 'aisyah', mood: 'think', text: 'We don\'t know how many boxes there are. Can we still do it?' },
       { who: 'leo', mood: 'teach', text: 'Yes! Use the ratio. Say Fatimah packs <b>2 units</b> an hour and Hakim <b>3 units</b> an hour. Together: 2 + 3 = 5 units an hour.' },
