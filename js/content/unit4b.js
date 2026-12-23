@@ -417,7 +417,7 @@ const S1 = {
   title: 'The Sports Day Relay Plan',
   intro: 'Can a team with <i>slightly slower</i> runners still win the relay trophy? On Sports Day, Tawan finds a way, just by changing the running order!',
   skills: ['Strategy', 'Listing all cases', 'Comparing decimals'],
-  img: { src: 'img/p4/s1-banner.webp', alt: 'A boy in red and a girl in blue racing side by side in a Sports Day relay while teammates cheer with pompoms and a drum' },
+  img: { src: 'img/p4/s1-banner.webp', alt: 'A boy in pink and a girl in blue racing side by side in a Sports Day relay while teammates cheer with pompoms and a drum' },
   art: () => svg('0 0 360 220', `<rect width="360" height="220" rx="20" fill="#e6f5ff"/>
     ${A.cloud(150, 50, .7)}${A.cloud(250, 62, .55)}
     ${A.hdb(14, 58, 60, 70, '#ffe3b3', 5)}${A.hdb(286, 48, 60, 80, '#d9e8ff', 6)}

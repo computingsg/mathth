@@ -215,7 +215,7 @@ const t07 = {
   art: t07banner,
   explore: {
     setup: 'At the community centre craft corner, Pa Rosnani gives Tawan, Fatimah, Boonmee and Ami <b>one</b> piece of card made of small squares. They must cut it along the lines into <b>4 identical pieces</b>, one each, to decorate for the centre\'s Children\'s Day party.',
-    img: { src: 'img/p4/t07-explore.webp', alt: 'Tawan, Fatimah, Boonmee and Ami around a craft table with a sheet of grid paper, Pa Rosnani watching' },
+    img: { src: 'img/p4/t07-explore.webp', alt: 'Tawan, Fatimah, Boonmee and Ami around a craft table with a card of coloured squares, Pa Rosnani watching' },
     art: () => {
       const g = grid(STAIR, { u: 26, pad: 0, ox: 118, oy: 46 });
       return svg('0 0 340 300', `<rect width="340" height="300" rx="20" fill="#fff6e4"/>
