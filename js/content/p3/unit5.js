@@ -83,7 +83,7 @@ const t10 = {
   title: 'Magic Number Shapes',
   intro: 'In a <b>number shape</b>, you place numbers in circles so that every line adds up to the same total. The secret is the circle where lines <b>meet</b>: it is counted in more than one line, so find it first.',
   skills: ['Find the shared circle', 'Total of all lines', 'Pair up what is left'],
-  img: { src: 'img/p3/t10-banner.webp', alt: 'Pupils in a classroom games corner placing round cards into circles on a large mat shaped like a star and a triangle, while their teacher smiles' },
+  img: { src: 'img/p3/t10-banner.webp', alt: 'Pupils in a classroom games corner placing round cards into circles on a large mat with a triangle drawn on it, while their teacher smiles' },
   explore: {
     setup: 'For the class games corner, Boonmee puts the number cards <b>1 to 7</b> into the circles of this Y shape. Each line of 3 circles must add up to <b>12</b>. Which card goes in the middle?',
     art: () => numShape(Y.nodes, Y.lines, ['?', '', '', '', '', '', ''], { label: 'A Y shape of 7 circles: a middle circle with three arms of 2 circles each. The middle circle is marked with a question mark' }),
@@ -286,7 +286,7 @@ const t13 = {
   title: 'Number Tables and Calendars',
   intro: 'A calendar is a <b>number table</b>. Moving one box <b>right</b> adds 1; moving one box <b>down</b> adds 7, because a week has 7 days. Know one date and its day, and you can work out the whole month.',
   skills: ['Right is +1, down is +7', 'Count in weeks', 'Patterns in a box of dates'],
-  img: { src: 'img/p3/t13-banner.webp', alt: 'A mother lifting her son on a step stool to circle a date on a blank wall calendar in the kitchen, as his little sister watches' },
+  img: { src: 'img/p3/t13-banner.webp', alt: 'A mother steadying her son on a step stool as he circles a date on a blank wall calendar in the kitchen, as his little sister watches' },
   explore: {
     setup: 'Tawan says, "Tell me one date and its day, and I can make the whole month\'s calendar!" Ami is counting down to Children\'s Day, so she tests him with January: "The <b>5th</b> is a <b>Monday</b>, and the month has <b>31</b> days."',
     img: { src: 'img/p3/t13-explore.webp', alt: 'Tawan proudly holding up a hand-drawn calendar grid in a classroom while Ami looks on, amazed' },

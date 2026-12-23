@@ -238,7 +238,7 @@ const t20 = {
   title: 'Repeating Patterns',
   intro: 'In a pattern that <b>repeats</b>, find one <b>group</b> (one full repeat). Then divide by the size of the group: the <b>remainder</b> tells you where you are inside the next group.',
   skills: ['Find one repeat', 'Divide and look at the remainder', 'Remainder 0 means the end of a group'],
-  img: { src: 'img/p3/t20-banner.webp', alt: 'Pupils in the traditional dress of different ASEAN countries make crafts for ASEAN Day: bead strings, paper flowers and paper chains on a table under bunting and lanterns' },
+  img: { src: 'img/p3/t20-banner.webp', alt: 'Pupils in the traditional dress of different ASEAN countries make crafts for ASEAN Day: bead strings, paper flowers and paper chains on a table under paper lanterns' },
   explore: {
     setup: 'For ASEAN Day at school, Fatimah strings beads in the pattern <b>red, yellow, blue, red, yellow, blue, …</b> What colour is the <b>50th</b> bead?',
     art: () => beads(RYB, 12, { mark: true, label: 'A string of beads repeating red, yellow, blue, with dashed lines after every group of 3' }),
@@ -295,7 +295,7 @@ const t21 = {
   title: 'Gaps and Intervals',
   intro: 'Trees along a path, posts in a fence, floors in a block: count the <b>gaps</b>, not just the things. In a line with things at <b>both ends</b>, there is <b>one more thing than gaps</b>. In a <b>ring</b>, things and gaps are equal.',
   skills: ['Things = gaps + 1 (both ends)', 'Things = gaps (a ring)', 'Floors and clock chimes'],
-  img: { src: 'img/p3/t21-banner.webp', alt: 'Park workers in green shirts plant young trees beside a lotus lake while pupils with school bags watch and point' },
+  img: { src: 'img/p3/t21-banner.webp', alt: 'Park workers in green shirts plant a row of young trees beside a lotus lake while pupils with school bags watch and point' },
   explore: {
     setup: 'The Khon Kaen city council plants trees along one side of a <b>60 m</b> path in a park. There is a tree at <b>both ends</b>, and the trees are <b>10 m</b> apart. How many trees are planted?',
     art: () => trees(7, { gap: '10 m', label: '7 trees along a path with a 10 m gap between each pair' }),

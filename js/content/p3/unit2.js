@@ -45,7 +45,7 @@ const t03 = {
   title: 'Units of Area',
   intro: '<b>Area</b> is how much flat space a shape covers. We measure it by counting <b>unit squares</b>: a square 1 cm by 1 cm has an area of <b>1 square centimetre (1 cm²)</b>. A square 1 m by 1 m is <b>1 m²</b>.',
   skills: ['Counting unit squares', 'cm² and m²', 'Choosing the right unit'],
-  img: { src: 'img/p3/t03-banner.webp', alt: 'Pupils covering a classroom floor with coloured foam mat squares and pinning square paper notes on a notice board' },
+  img: { src: 'img/p3/t03-banner.webp', alt: 'Pupils covering a classroom floor with coloured foam mat squares' },
   explore: {
     setup: 'Fatimah covers a notice board in her classroom with square stickers. Each sticker is <b>1 cm by 1 cm</b>. One row holds <b>8</b> stickers, and there are <b>5</b> rows. What is the area of the part she covered?',
     img: { src: 'img/p3/t03-explore.webp', alt: 'Fatimah sticking small yellow square stickers in rows on a notice board to fill a rectangle' },
@@ -112,7 +112,7 @@ const t04 = {
   title: 'Units of Volume and Capacity',
   intro: '<b>Volume</b> is how much space a solid takes up. <b>Capacity</b> is how much a container can hold. We measure liquids in <b>litres (L)</b> and <b>millilitres (mL)</b>: <b>1 L = 1000 mL</b>. A 1 cm cube has a volume of <b>1 cm³</b>, and 1 cm³ of water is exactly 1 mL.',
   skills: ['Litres and millilitres', 'Unit cubes', 'Changing units'],
-  img: { src: 'img/p3/t04-banner.webp', alt: 'A smiling drinks-stall uncle at a food court handing a cup of pink milk (nom yen) to a girl, with packet drinks and bottles of water on the counter' },
+  img: { src: 'img/p3/t04-banner.webp', alt: 'A smiling uncle at a drinks cart handing a cup of pink milk (nom yen) to a girl, with jars of syrup and bottles of water on the counter' },
   explore: {
     setup: 'Tawan is making nom yen (pink milk made with red sala syrup) for his family. The recipe needs <b>1 L</b> of water. His measuring jug shows <b>650 mL</b>. How much more water does he need?',
     img: { src: 'img/p3/t04-explore.webp', alt: 'Tawan pouring water from a jug into a measuring jug beside a glass of pink milk and a bottle of red syrup' },

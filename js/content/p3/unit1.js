@@ -119,7 +119,7 @@ const t02 = {
   img: { src: 'img/p3/t02-banner.webp', alt: 'Ami and her mum in their kitchen with a green pandan chiffon cake and a tray of layered khanom chan cut into squares' },
   explore: {
     setup: 'Ami\'s mum bakes two same-sized pandan cakes for their neighbour Pa Noi\'s housewarming party. One is cut into <b>6</b> equal slices and the other into <b>8</b> equal slices. Ami can take <b>one slice</b> from either cake. Which slice is bigger: ' + F(1, 6) + ' or ' + F(1, 8) + '?',
-    img: { src: 'img/p3/t02-explore.webp', alt: 'Ami watching her mum cut two same-sized pandan cakes on cake stands, one into fewer, bigger slices and one into more, smaller slices' },
+    img: { src: 'img/p3/t02-explore.webp', alt: 'Ami and her mum looking at two same-sized pandan cakes on cake stands, one cut into fewer, bigger slices and one cut into more, smaller slices' },
     steps: [
       { who: 'chloe', mood: 'think', text: '8 is bigger than 6, so ' + F(1, 8) + ' must be bigger?' },
       { who: 'leo', mood: 'teach', text: 'Let\'s draw it! Two bars the same length. One cut into 6 equal parts, one into 8.',
