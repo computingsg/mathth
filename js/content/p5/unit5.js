@@ -111,7 +111,7 @@ const t16 = {
   title: 'Catching Up',
   intro: 'Someone has a head start, but you are faster. When will you catch up? On a running track, how often will a fast runner lap a slower one? One simple idea solves them all.',
   skills: ['Head start', 'Difference in speed', 'Laps on a track'],
-  img: { src: 'img/p5/t16-banner.webp', alt: 'A boy on a bicycle passing a girl walking to school on a country lane, beside rice fields and a resting buffalo' },
+  img: { src: 'img/p5/t16-banner.webp', alt: 'A boy on a bicycle coming up behind a girl walking to school on a country lane, beside rice fields and a resting buffalo' },
   explore: {
     img: { src: 'img/p5/t16-explore.webp', alt: 'A father running ahead of his son on a red running track, with rain trees, sugar palms and a drinks cart beside it' },
     setup: 'Boonmee and his dad run on the <b>400 m</b> track at the neighbourhood stadium. They start together at the same spot, running the same way. Dad runs at <b>250 m/min</b> and Boonmee at <b>200 m/min</b>. When does Dad first lap Boonmee (catch him from behind)?',
