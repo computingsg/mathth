@@ -134,5 +134,12 @@ for (const [tid, t] of Object.entries(TOPICS)) t.practice.forEach((q, k) => {
   noteSolved('T', 'c'); is('old reveal, then solved', getQ('T', 'c').status, 'later');
   resetAll();
 }
+// ----- every import of a shared module carries the same ?v=, or browsers load two copies or an old one -----
+{
+  const vs = new Set(), dir = new URL('./js/', import.meta.url);
+  for (const f of fs.readdirSync(dir, { recursive: true }).filter(f => f.endsWith('.js')))
+    for (const m of fs.readFileSync(new URL(f, dir), 'utf8').matchAll(/from '[./]+(?:i18n|engine|store|units|marking)\.js([^']*)'/g)) vs.add(m[1]);
+  if (vs.size !== 1 || vs.has('')) { bad++; console.log('FAIL imports use different versions:', [...vs].join(' ') || 'none'); }
+}
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);

@@ -2,7 +2,7 @@
 // Topic: changing between Buddhist Era (พ.ศ.) and Common Era (ค.ศ.) years: B.E. = C.E. + 543.
 // Every year used is C.E. 1941 or later: before that the Thai year did not start on 1 January.
 import { svg, T, INK } from './draw.js';
-import { isTh } from '../../i18n.js';
+import { isTh } from '../../i18n.js?v=20261224b';
 
 const BE = isTh ? 'พ.ศ.' : 'B.E.', CE = isTh ? 'ค.ศ.' : 'C.E.';
 // two year cards joined by + 543 and − 543 arrows; pass '?' for an unknown

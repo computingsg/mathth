@@ -183,7 +183,7 @@ Gi asked that Sec 1–3 build in MOE's 21st Century Competencies framework (http
 - **Labels:** a screen reader hears the question number, the blank's `label` (or the words before the box) and the unit. Give a blank a `label` when the words before it do not name the quantity.
 - **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
 - **Stars:** the key in `store.js` is `thctmath:v1`. Do not change it, or children lose their stars.
-- **After changing `engine.js` or `store.js`:** change the `?v=` date in the imports at the top of `app.js` and `engine.js`, and `app.js?v=` in `index.html`, or returning visitors may get a mix of old and new files.
+- **After changing `engine.js`, `store.js`, `marking.js`, `units.js` or `i18n.js`:** change the `?v=` in **every** import of these five files (`grep -rn "?v=2" js`) to the same new value, and `app.js?v=` in `index.html`. Otherwise returning visitors get a mix of old and new files, or two copies of one module. After a push, wait a minute before opening the new addresses: an address opened too early is cached as missing for hours.
 
 ## The look of the site
 

@@ -1,4 +1,4 @@
-import { t } from './i18n.js';
+import { t } from './i18n.js?v=20261224b';
 // Progress kept on this device (localStorage, falls back to memory).
 // Each country site has its own key: they all sit on one origin (computing.sg), so a shared key mixes their stars.
 const KEY = 'thctmath:v1';
