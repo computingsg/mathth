@@ -262,6 +262,7 @@ main{max-width:1120px;margin:0 auto;padding:24px clamp(14px,4vw,32px) 64px;outli
 .hl{background:var(--sun-l);border-radius:6px;padding:0 4px}
 .tbl{border-collapse:collapse;margin:8px 0;font-size:17px}
 .tbl td,.tbl th{border:2px solid var(--line);padding:6px 12px;text-align:center}
+@media (max-width:480px){.tbl td,.tbl th{padding:6px 5px}}
 .tbl th{background:var(--bg)}
 
 /* progress widgets */

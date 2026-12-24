@@ -1,8 +1,10 @@
 // P4 · Adding and Subtracting Fractions: one denominator a multiple of the other, and mixed numbers
 // (ค 1.1 ป.4/4, ป.4/13–14). Original content.
-import { L, fbars, GREEN, GOLD } from './fracs.js';
+import { L, fbars, GREEN, GOLD, BLUE } from './fracs.js';
 
-const milk = rows => fbars(rows, { label: L('Bars for one litre of coconut milk', 'แถบแทนกะทิหนึ่งลิตร') });
+// The top bar shows the whole that every fraction below it is a part of.
+const milk = rows => fbars([{ den: 1, parts: [[1, '#fff4d1']], name: L('1 litre', '1 ลิตร') }, ...rows], { label: L('Bars for one litre of coconut milk', 'แถบแทนกะทิหนึ่งลิตร') });
+const tank = rows => fbars([{ den: 1, parts: [[1, BLUE]], name: L('Full tank', 'น้ำเต็มถัง') }, ...rows], { label: L('Bars comparing the water in the tank with a full tank', 'แถบเปรียบเทียบน้ำในถังกับน้ำเต็มถัง') });
 const walk = rows => fbars(rows, { label: L('Bars for kilometres walked', 'แถบแทนระยะทางเป็นกิโลเมตร') });
 const two = rows => fbars(rows, { label: L('Bars of the same length cut into equal parts', 'แถบยาวเท่ากันที่แบ่งเป็นส่วนเท่า ๆ กัน') });
 
@@ -21,7 +23,7 @@ const L5 = {
       { who: 'aisyah', mood: 'think', text: 'Halves and eighths are different sizes. I can\'t just say 1 + 3 = 4 pieces.', art: () => milk([{ den: 2, parts: [[1, GREEN]] }, { den: 8, parts: [[3, GOLD]] }]) },
       { who: 'leo', mood: 'teach', text: 'Cut the half into smaller pieces. 2 × 4 = 8, so multiply the top and the bottom by 4: [[f:1/2]] = [[f:4/8]].', art: () => milk([{ den: 2, parts: [[1, GREEN]] }, { den: 8, parts: [[4, GREEN]] }]) },
       { who: 'aisyah', text: 'Now they are all eighths! [[f:4/8]] + [[f:3/8]] = [[f:7/8]] litre.', art: () => milk([{ den: 8, parts: [[4, GREEN], [3, GOLD]] }]) },
-      { who: 'aisyah', mood: 'happy', text: '[[f:7/8]] is less than 1, so one jug is enough. There will be [[f:8/8]] − [[f:7/8]] = [[f:1/8]] litre left.' },
+      { who: 'aisyah', mood: 'happy', text: '[[f:7/8]] is less than 1, so one jug is enough. There will be [[f:8/8]] − [[f:7/8]] = [[f:1/8]] litre left.', art: () => milk([{ den: 8, parts: [[4, GREEN], [3, GOLD]] }]) },
       { who: 'leo', mood: 'happy', text: 'The same trick lets you compare: [[f:4/8]] is more than [[f:3/8]], so the first pour was bigger.' },
     ],
   },
@@ -46,10 +48,10 @@ const L5 = {
       hint: 'Change the half to sixths. Then simplify.', solution: ['[[f:1/2]] = [[f:3/6]], so [[f:5/6]] − [[f:3/6]] = [[f:2/6]].', 'Divide the top and the bottom by 2: <b>[[f:1/3]]</b>.'] },
     { id: 'g', level: 3, type: 'blanks', prompt: 'What number goes in the box?<br>[[f:▢/12]] + [[f:1/4]] = [[f:5/6]]', template: '{0}', blanks: [{ answer: 7 }],
       hint: 'Change every fraction to twelfths.', solution: ['[[f:1/4]] = [[f:3/12]] and [[f:5/6]] = [[f:10/12]].', '10 − 3 = <b>7</b>.'] },
-    { id: 'h', level: 3, type: 'blanks', prompt: 'A school water tank is [[f:11/12]] full. The pupils use [[f:1/3]] of a tank in the morning and [[f:1/4]] of a tank in the afternoon. How full is it now? Give your answer in its <b>simplest form</b>.', template: '{f:0,1} full', blanks: [{ answer: 1, label: 'numerator' }, { answer: 3, label: 'denominator' }],
-      hint: 'Use twelfths for everything.', solution: ['[[f:1/3]] = [[f:4/12]] and [[f:1/4]] = [[f:3/12]].', '11 − 4 − 3 = 4, so [[f:4/12]] is left.', 'Simplify: <b>[[f:1/3]]</b> full.'] },
+    { id: 'h', level: 3, type: 'blanks', prompt: 'A school water tank is [[f:11/12]] full. The pupils use [[f:1/3]] of a <b>full</b> tank in the morning and [[f:1/4]] of a <b>full</b> tank in the afternoon. How full is it now? Give your answer in its <b>simplest form</b>.', art: () => tank([{ den: 12, parts: [[11, BLUE]], name: L('At first', 'ตอนแรก') }]), template: '{f:0,1} full', blanks: [{ answer: 1, label: 'numerator' }, { answer: 3, label: 'denominator' }],
+      hint: 'Every fraction here is a part of the <b>full</b> tank, not of the water that is left. Use twelfths for everything.', solution: ['[[f:1/3]] = [[f:4/12]] and [[f:1/4]] = [[f:3/12]].', '11 − 4 − 3 = 4, so [[f:4/12]] is left.', 'Simplify: <b>[[f:1/3]]</b> full.'] },
   ],
-  adult: '<b>Thai curriculum:</b> Core <b>Prathom 4</b> (ค 1.1 ป.4/4, comparing and ordering fractions; ป.4/13, adding and subtracting fractions where one denominator is a multiple of the other).<br><b>Watch for:</b> changing the denominator but not the numerator, as in [[f:2/3]] = [[f:2/12]].<br><b>Try together:</b> fold a strip of paper in half, then in half twice more. Open it and count how many eighths make [[f:1/2]] and [[f:3/4]].',
+  adult: '<b>Thai curriculum:</b> Core <b>Prathom 4</b> (ค 1.1 ป.4/4, comparing and ordering fractions; ป.4/13, adding and subtracting fractions where one denominator is a multiple of the other).<br><b>Watch for:</b> changing the denominator but not the numerator, as in [[f:2/3]] = [[f:2/12]].<br><b>Try together:</b> fold a strip of paper in half, then in half twice more. Open it and count how many eighths make [[f:1/2]] and [[f:3/4]].<br><b>Ask before the water-tank question:</b> is the afternoon amount a quarter of the full tank, or a quarter of the water that is left? (Of the full tank.)',
 };
 
 const L6 = {

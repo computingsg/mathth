@@ -2,7 +2,9 @@
 // Topic: the whole part [x] and the decimal part {x} of a number (Gauss's brackets / the floor function).
 import * as A from '../../art.js';
 import { frac } from '../../format.js';
+import { isTh } from '../../i18n.js';
 const { svg } = A;
+const tr = (en, th) => (isTh ? th : en);
 
 // [x] and {x} with bold, coloured brackets so they stand out from ordinary brackets.
 const W = s => `<span class="gx gw">[</span>${s}<span class="gx gw">]</span>`;
@@ -19,12 +21,12 @@ function wholeDecLine(x, a, b, label = '') {
   return svg('0 0 360 150', `
     <path d="M${L - 12} 70 H${R + 14}" stroke="${A.ink}" stroke-width="3" stroke-linecap="round"/>${ticks}
     <path d="M${pn} 48 H${px}" stroke="#ff6b5b" stroke-width="7" stroke-linecap="round"/>
-    <text x="${(pn + px) / 2}" y="40" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#d6453a">decimal part ${label ? '{' + label + '}' : ''}</text>
+    <text x="${(pn + px) / 2}" y="40" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#d6453a">${tr('decimal part', 'ส่วนทศนิยม')} ${label ? '{' + label + '}' : ''}</text>
     <circle cx="${pn}" cy="70" r="9" fill="#0f9d94" stroke="${A.ink}" stroke-width="3"/>
-    <text x="${pn}" y="128" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#0b7a73">whole part [${label}]</text>
+    <text x="${pn}" y="128" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#0b7a73">${tr('whole part', 'ส่วนจำนวนเต็ม')} [${label}]</text>
     <path d="M${px} 56 v26" stroke="#ff6b5b" stroke-width="3"/><circle cx="${px}" cy="70" r="7" fill="#ff6b5b" stroke="${A.ink}" stroke-width="2.5"/>
     <text x="${px}" y="22" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="18" fill="${A.ink}">${label} = ${x}</text>`,
-  `Number line: ${x} lies between ${n} and ${n + 1}`, 'style="max-width:420px"');
+  tr(`Number line: ${x} lies between ${n} and ${n + 1}`, `เส้นจำนวน: ${x} อยู่ระหว่าง ${n} กับ ${n + 1}`), 'style="max-width:420px"');
 }
 
 // Six-hole khanom boxes: `full` complete boxes and `left` loose pieces.
@@ -34,14 +36,14 @@ function kuehBoxes(full, left) {
   for (let i = 0; i < full; i++) g += box(10 + (i % 4) * 80, 10 + Math.floor(i / 4) * 58);
   const rows = Math.ceil(full / 4);
   for (let j = 0; j < left; j++) g += `<circle cx="${30 + j * 22}" cy="${30 + rows * 58}" r="8" fill="#3dbb6b" stroke="${A.ink}" stroke-width="2"/>`;
-  return svg(`0 0 340 ${48 + rows * 58}`, g + `<text x="${40 + left * 22}" y="${36 + rows * 58}" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#d6453a">${left} left over</text>`,
-    `${full} full boxes of 6 khanom and ${left} left over`, 'style="max-width:380px"');
+  return svg(`0 0 340 ${48 + rows * 58}`, g + `<text x="${40 + left * 22}" y="${36 + rows * 58}" font-family="Nunito, sans-serif" font-weight="800" font-size="15" fill="#d6453a">${tr(`${left} left over`, `เหลือ ${left} ลูก`)}</text>`,
+    tr(`${full} full boxes of 6 khanom and ${left} left over`, `ขนมเต็ม ${full} กล่อง กล่องละ 6 ลูก และเหลือ ${left} ลูก`), 'style="max-width:380px"');
 }
 
 const t01 = {
   id: 'p5t01',
   title: 'Whole Parts and Decimal Parts',
-  intro: 'How many <b>full</b> boxes? How many <b>whole</b> metres? Some questions only care about the whole-number part of an answer. Meet two special brackets that split any number into its whole part and its decimal part.',
+  intro: 'How many <b>full</b> boxes? How many <b>whole</b> metres? Some questions only care about the whole-number part of an answer. Meet two special brackets that split a number into its whole part and its decimal part. In this lesson we use numbers from <b>zero upwards</b>.',
   skills: ['Decimals', 'Whole part [x]', 'Decimal part {x}'],
   img: { src: 'img/p5/t01-banner.webp', alt: 'Pupils queuing under coconut palms to board brightly painted buses while a teacher counts them' },
   explore: {
@@ -52,16 +54,16 @@ const t01 = {
       { who: 'leo', text: 'Only the <b>whole-number part</b> of 8.333… counts: <b>8 full boxes</b>. Mathematicians have a bracket for this. We write ' + W('8.333…') + ' = 8 and say "the whole part of 8.333… is 8".', art: () => kuehBoxes(8, 2) },
       { who: 'weiming', mood: 'think', text: 'Isn\'t that just rounding? 8.333… rounds to 8 too.' },
       { who: 'leo', mood: 'think', text: 'Try 9.86. Rounding gives <b>10</b>, but ' + W('9.86') + ' = <b>9</b>. The whole-part bracket <b>never goes up</b>. It simply drops everything after the decimal point.',
-        art: () => `<table class="tbl"><thead><tr><th>Number</th><th>Rounded to a whole number</th><th>Whole part [x]</th><th>Decimal part {x}</th></tr></thead><tbody>
+        art: () => `<table class="tbl" style="font-size:14px"><thead><tr><th>x</th><th>${tr('Rounded', 'ปัดเศษ')}</th><th>${tr('Whole', 'จำนวนเต็ม')} [x]</th><th>${tr('Decimal', 'ทศนิยม')} {x}</th></tr></thead><tbody>
           <tr><td>3.3</td><td>3</td><td class="hl">3</td><td>0.3</td></tr><tr><td>9.86</td><td>10</td><td class="hl">9</td><td>0.86</td></tr>
           <tr><td>0.76</td><td>1</td><td class="hl">0</td><td>0.76</td></tr><tr><td>7</td><td>7</td><td class="hl">7</td><td>0</td></tr></tbody></table>` },
-      { who: 'chloe', text: 'And the curly bracket keeps only the bit <b>after</b> the decimal point: ' + D('9.86') + ' = 0.86. So any number = whole part + decimal part: 9.86 = 9 + 0.86.', art: () => wholeDecLine(9.86, 8, 11, 'x') },
+      { who: 'chloe', text: 'And the curly bracket keeps only the bit <b>after</b> the decimal point: ' + D('9.86') + ' = 0.86. So the number = whole part + decimal part: 9.86 = 9 + 0.86.', art: () => wholeDecLine(9.86, 8, 11, 'x') },
       { who: 'arjun', text: 'For the khanom tom, ' + D('8.333…') + ' = 0.333… of a box. 0.333… × 6 = <b>2 khanom tom</b> left over, the same as the remainder of 50 ÷ 6!' },
       { who: 'aisyah', mood: 'think', text: 'But if Grandma wants <b>every</b> khanom tom in a box, we need 8 full boxes <b>plus 1 more</b> for the 2 extras: <b>9 boxes</b>. "How many full?" and "how many needed?" are different questions!' },
     ],
   },
   keys: [
-    { title: 'Whole part ' + W('x'), text: 'The biggest whole number that is <b>not more than</b> x. Just drop the decimal part: ' + W('6.95') + ' = 6, ' + W('0.4') + ' = 0, ' + W('12') + ' = 12.' },
+    { title: 'Whole part ' + W('x'), text: 'The biggest whole number that is <b>not more than</b> x. For numbers from zero upwards, just drop the decimal part: ' + W('6.95') + ' = 6, ' + W('0.4') + ' = 0, ' + W('12') + ' = 12.' },
     { title: 'Decimal part ' + D('x'), text: D('x') + ' = x − ' + W('x') + '. It is always at least 0 and less than 1: ' + D('6.95') + ' = 0.95, ' + D('12') + ' = 0.' },
     { title: 'Not the same as rounding', text: 'Rounding can go up (6.95 → 7). The whole part never goes up. "How many <b>full</b>?" uses ' + W('x') + '. "How many <b>needed</b>?" is ' + W('x') + ' + 1 when there is something left over.' },
     { title: 'Work inside first', text: 'Calculate inside the brackets before taking the part: ' + W('2.5 + 3.7') + ' = ' + W('6.2') + ' = 6, but ' + W('2.5') + ' + ' + W('3.7') + ' = 2 + 3 = 5.' },
@@ -113,7 +115,7 @@ const t01 = {
       hint: 'Call the whole part n. Then 2 × ' + D('x') + ' = 7.4 − n. Since ' + D('x') + ' is between 0 and 1, 2 × ' + D('x') + ' must be at least 0 and less than 2. Which whole numbers n make that true?',
       solution: ['Let n = ' + W('x') + '. Then 2 × ' + D('x') + ' = 7.4 − n.', '0 ≤ ' + D('x') + ' &lt; 1, so 0 ≤ 7.4 − n &lt; 2. Only n = 6 or n = 7 work.', 'n = 6: 2 × ' + D('x') + ' = 1.4, so ' + D('x') + ' = 0.7 and x = <b>6.7</b>.', 'n = 7: 2 × ' + D('x') + ' = 0.4, so ' + D('x') + ' = 0.2 and x = <b>7.2</b>.', 'Check: 6 + 2 × 0.7 = 7.4 ✓ and 7 + 2 × 0.2 = 7.4 ✓'] },
   ],
-  adult: '<b>Thai curriculum:</b> builds on Prathom 4 decimals (ค 1.1 ป.4/5–6), division with a remainder (ค 1.1 ป.2/6, ป.3) and Prathom 5 decimal division (ค 1.1 ป.5/7). The brackets themselves are <b>Enrichment (higher-order thinking)</b>, beyond the Prathom 5 indicators: [x] is the <i>floor function</i>, usually written ⌊x⌋ and met properly in secondary school (Mathayom) and beyond. Here we only use positive numbers.<br><b>Why it matters:</b> real-life "or part thereof" rules (car-park charges, taxi and ride-hailing fares, postage) and "how many full boxes / how many buses" problems are exactly this idea.<br><b>Common mistakes:</b> treating [x] as rounding ([6.8] is 6, not 7); taking the whole part of each term instead of working inside first ([2.6 × 3] ≠ 3 × [2.6]); forgetting the "+1" when asked how many are <i>needed</i>.<br><b>Tip:</b> link {x} back to the remainder: for 50 ÷ 6, {8.333…} × 6 = 2, the remainder.',
+  adult: '<b>Thai curriculum:</b> builds on Prathom 4 decimals (ค 1.1 ป.4/5–6), division with a remainder (ค 1.1 ป.2/6, ป.3) and Prathom 5 decimal division (ค 1.1 ป.5/7). The brackets themselves are <b>Enrichment (higher-order thinking)</b>, beyond the Prathom 5 indicators: [x] is the <i>floor function</i>, usually written ⌊x⌋ and met properly in secondary school (Mathayom) and beyond. This lesson only uses numbers from zero upwards, where dropping the decimal part always works.<br><b>Negative numbers:</b> the shortcut fails below zero. Dropping the decimal part of −2.3 gives −2 (<i>truncation</i>), but the greatest integer not more than −2.3 is −3. So [−2.3] = −3 and {−2.3} = 0.7. Pupils do not need this in Prathom 5.<br><b>Why it matters:</b> real-life "or part thereof" rules (car-park charges, taxi and ride-hailing fares, postage) and "how many full boxes / how many buses" problems are exactly this idea.<br><b>Common mistakes:</b> treating [x] as rounding ([6.8] is 6, not 7); taking the whole part of each term instead of working inside first ([2.6 × 3] ≠ 3 × [2.6]); forgetting the "+1" when asked how many are <i>needed</i>.<br><b>Tip:</b> link {x} back to the remainder: for 50 ÷ 6, {8.333…} × 6 = 2, the remainder.',
 };
 
 export default { p5t01: t01 };
