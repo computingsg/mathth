@@ -54,7 +54,7 @@ const t01 = {
       { who: 'leo', text: 'Only the <b>whole-number part</b> of 8.333… counts: <b>8 full boxes</b>. Mathematicians have a bracket for this. We write ' + W('8.333…') + ' = 8 and say "the whole part of 8.333… is 8".', art: () => kuehBoxes(8, 2) },
       { who: 'weiming', mood: 'think', text: 'Isn\'t that just rounding? 8.333… rounds to 8 too.' },
       { who: 'leo', mood: 'think', text: 'Try 9.86. Rounding gives <b>10</b>, but ' + W('9.86') + ' = <b>9</b>. The whole-part bracket <b>never goes up</b>. It simply drops everything after the decimal point.',
-        art: () => `<table class="tbl" style="font-size:14px"><thead><tr><th>x</th><th>${tr('Rounded', 'ปัดเศษ')}</th><th>${tr('Whole', 'จำนวนเต็ม')} [x]</th><th>${tr('Decimal', 'ทศนิยม')} {x}</th></tr></thead><tbody>
+        art: () => `<table class="tbl" style="font-size:13px"><thead><tr><th>x</th><th>${tr('Rounded', 'ปัดเศษ')}</th><th>${tr('Whole', 'จำนวนเต็ม')} [x]</th><th>${tr('Decimal', 'ทศนิยม')} {x}</th></tr></thead><tbody>
           <tr><td>3.3</td><td>3</td><td class="hl">3</td><td>0.3</td></tr><tr><td>9.86</td><td>10</td><td class="hl">9</td><td>0.86</td></tr>
           <tr><td>0.76</td><td>1</td><td class="hl">0</td><td>0.76</td></tr><tr><td>7</td><td>7</td><td class="hl">7</td><td>0</td></tr></tbody></table>` },
       { who: 'chloe', text: 'And the curly bracket keeps only the bit <b>after</b> the decimal point: ' + D('9.86') + ' = 0.86. So the number = whole part + decimal part: 9.86 = 9 + 0.86.', art: () => wholeDecLine(9.86, 8, 11, 'x') },
