@@ -3,8 +3,8 @@
 // Data: monthly normals for Bangkok (WMO station 48455) published by the Japan Meteorological Agency, rounded to whole mm.
 // https://www.data.jma.go.jp/cpd/monitor/nrmlist/NrmMonth.php?stn=48455 (read December 2026)
 import { svg, T, INK } from './draw.js';
-import { dataTable } from '../../datatable.js?v=20261224c';
-import { isTh } from '../../i18n.js?v=20261224c';
+import { dataTable } from '../../datatable.js?v=20261224d';
+import { isTh } from '../../i18n.js?v=20261224d';
 
 export const RAIN = [24, 19, 54, 93, 215, 210, 183, 212, 344, 304, 47, 14];
 const MON = isTh ? ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']

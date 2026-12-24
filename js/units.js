@@ -3,7 +3,7 @@
 // the unit is read from the text printed next to the box, or from `unit` on the blank.
 // Thai abbreviations are listed without their dots (ตร.ซม. is ตรซม): tidy() takes the dots out first.
 // tests.mjs checks that the English and the Thai template of every question ask for the same unit.
-import { isTh } from './i18n.js?v=20261224c';
+import { isTh } from './i18n.js?v=20261224d';
 
 export const UNITS = {
   baht: ['฿', 'baht', 'thb', 'บาท'], satang: ['satang', 'สตางค์'], $: ['$', 'dollar', 'dollars', 'ดอลลาร์'],

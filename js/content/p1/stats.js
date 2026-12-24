@@ -1,6 +1,6 @@
 // P1 · Data and Charts: pictographs where one picture stands for one (ค 3.1 ป.1/1). Original content; made-up class data.
 import { L, picto } from '../charts.js';
-import { noTable } from '../../datatable.js?v=20261224c';
+import { noTable } from '../../datatable.js?v=20261224d';
 
 export const DATA = { fruit: [8, 5, 6, 3], days: [9, 7, 4], snack: [7, 6, 5] };
 const FR = L(['Mango', 'Rambutan', 'Mangosteen', 'Banana'], ['มะม่วง', 'เงาะ', 'มังคุด', 'กล้วย']);

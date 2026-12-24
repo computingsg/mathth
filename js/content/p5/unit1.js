@@ -2,7 +2,7 @@
 // Topic: the whole part [x] and the decimal part {x} of a number (Gauss's brackets / the floor function).
 import * as A from '../../art.js';
 import { frac } from '../../format.js';
-import { isTh } from '../../i18n.js?v=20261224c';
+import { isTh } from '../../i18n.js?v=20261224d';
 const { svg } = A;
 const tr = (en, th) => (isTh ? th : en);
 

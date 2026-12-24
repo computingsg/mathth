@@ -433,11 +433,12 @@ input.blank.wide{width:12em}
 .lesson-nav button:hover{background:var(--violet-l)}
 .lesson-nav button[aria-current]{background:var(--violet-l);color:var(--violet-d);border-color:var(--violet)}
 .lesson-nav .now{position:sticky;right:0;margin-left:auto;background:var(--violet);color:#fff;box-shadow:12px 0 0 #fff,-6px 0 0 #fff}
+.lesson-nav .now[aria-current]{background:var(--violet-d);color:#fff;border-color:var(--marigold)}
 .lesson-nav .now:hover{background:var(--violet-d)}
 .in-lesson .q,.in-lesson .section{scroll-margin-top:80px}
 .q:focus,.section-title h2:focus{outline:3px solid var(--river);outline-offset:4px;border-radius:12px}
 .data-table{margin-top:8px;font-size:16px;overflow-x:auto}
-.data-table summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--violet-d)}
+.data-table summary{cursor:pointer;font-weight:700;padding:10px 0;color:var(--violet-d)}
 .data-table p{margin:4px 0 8px}
 
 /* Very narrow screens: one answer option per row, and wide tables scroll inside their own box */

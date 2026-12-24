@@ -1,6 +1,6 @@
 // P4 · Data and Charts: bar charts and two-way tables (ค 3.1 ป.4/1). Original content; made-up data.
 import { L, table, bars } from './charts.js';
-import { noTable } from '../datatable.js?v=20261224c';
+import { noTable } from '../datatable.js?v=20261224d';
 
 export const DATA = { lunch: [[18, 14], [12, 17], [15, 12]], travel: { a: [9, 14, 35], b: [11, 16, 7] }, museum: [150, 225, 400, 350], shops: [100, 95] };
 const F = L(['Noodle soup', 'Fried rice', 'Chicken rice'], ['ก๋วยเตี๋ยว', 'ข้าวผัด', 'ข้าวมันไก่']);
