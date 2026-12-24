@@ -177,6 +177,10 @@ export const TH = {
   "Let's Explore": 'มาสำรวจกัน',
   'Remember': 'จำไว้นะ',
   'Practise': 'ฝึกทำ',
+  // lesson.js: the links that stay in view
+  'On this page': 'ในหน้านี้',
+  'Example': 'ตัวอย่าง',
+  'Key ideas': 'ใจความสำคัญ',
   'Next step ▶': 'ขั้นต่อไป ▶',
   'Show all': 'แสดงทั้งหมด',
   'Step {0} of {1}': 'ขั้นที่ {0} จาก {1}',

@@ -6,9 +6,10 @@ import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
-import { renderQuestion } from './engine.js?v=20261224b';
-import { topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224b';
-import { t as tr, isTh, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224b';
+import { renderQuestion } from './engine.js?v=20261224c';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261224c';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224c';
+import { t as tr, isTh, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224c';
 import * as A from './art.js';
 
 const main = document.getElementById('main');
@@ -69,6 +70,7 @@ const starStr = n => `${'★'.repeat(n)}<span class="off">${'★'.repeat(3 - n)}
 
 let routeNo = 0;
 async function route() {
+  clearSectionNav();
   const no = ++routeNo;
   const hash = location.hash || '#/';
   const [, page, arg] = hash.split('/');
@@ -270,6 +272,11 @@ function renderTopic(id) {
   };
   t.practice.forEach((q, k) => ql.append(renderQuestion(q, k + 1, t.id, update)));
   update();
+  // links that stay in view; the last one goes to the question the pupil is working on
+  sectionNav(main, [
+    { label: tr('Example'), el: main.querySelector('#explore') },
+    { label: tr('Key ideas'), el: main.querySelector('#keys') },
+  ], el => !['first', 'later', 'proof'].includes(getQ(t.id, el.id.slice(2))?.status));
 }
 
 // AI illustration: { src, alt, w, h }

@@ -1,7 +1,8 @@
 // Shared drawings for the "Data and Charts" pages: pictographs, tallies, tables, bar charts and pie charts.
 // Every chart is drawn from the same numbers that tools/verify/stats.py reads, so a picture cannot disagree with its answer.
+import { dataTable } from '../datatable.js?v=20261224c';
 import { svg, T, INK } from './p5/draw.js';
-import { isTh } from '../i18n.js?v=20261224b';
+import { isTh } from '../i18n.js?v=20261224c';
 
 export const L = (en, th) => (isTh ? th : en);
 export const COL = ['#3dbb6b', '#ffc94a', '#ff6b5b', '#4aa8ff', '#b79bff', '#0f9d94'];
@@ -25,7 +26,8 @@ export const ICON = {
 };
 
 // rows: [name, how many pictures (halves allowed) or null for a hidden row]
-export function picto(rows, { icon, key = '', label, left = 112 } = {}) {
+// data: false leaves out the table under the drawing (a half-finished graph, for example)
+export function picto(rows, { icon, key = '', label, left = 112, data = true } = {}) {
   const most = Math.max(...rows.map(r => Math.ceil(r[1] || 0)), 5), W = left + most * 27 + 12, H = rows.length * 38 + (key ? 46 : 10);
   let g = '';
   rows.forEach(([name, n], i) => {
@@ -37,7 +39,8 @@ export function picto(rows, { icon, key = '', label, left = 112 } = {}) {
   });
   g += `<path d="M${left - 4} 6 V${rows.length * 38 + 2}" stroke="${INK}" stroke-width="2.5"/>`;
   if (key) g += `<g transform="translate(24 ${H - 20})">${ICON[Array.isArray(icon) ? icon[0] : icon]}</g>` + T(42, H - 14, '= ' + key, { size: 17, anchor: 'start', fill: '#0b7a73' });
-  return svg(`0 0 ${W} ${H}`, g, label, `style="max-width:${Math.min(500, Math.round(W * 1.3))}px"`);
+  return svg(`0 0 ${W} ${H}`, g, label, `style="max-width:${Math.min(500, Math.round(W * 1.3))}px"`)
+    + (data ? dataTable(['', L('Pictures', 'จำนวนรูป')], rows, key && L(`1 picture = ${key}.`, `1 รูป = ${key}`)) : '');
 }
 
 // rows: [name, count]; bundles of five
@@ -56,7 +59,7 @@ export function tally(rows, { label } = {}) {
 export const table = (head, rows) => `<table class="tbl"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map((c, i) => (i ? `<td>${c}</td>` : `<th>${c}</th>`)).join('')}</tr>`).join('')}</table>`;
 
 // rows: [name, value] or [name, [value, value]]; null = no bar yet. from/to/step describe the scale.
-export function bars(rows, { from = 0, to, step, axis = '', label, series = null, values = false, minor = 0, fills = COL } = {}) {
+export function bars(rows, { from = 0, to, step, axis = '', label, series = null, values = false, minor = 0, fills = COL, data = true } = {}) {
   const X0 = 48, W = 380, top = 34, base = 234, Y = v => base - (v - from) / (to - from) * (base - top), slot = (W - X0 - 8) / rows.length;
   let g = T(6, 18, axis, { size: 15, anchor: 'start', fill: '#0b7a73' });
   if (minor) for (let v = from; v <= to; v += minor) g += `<path d="M${X0} ${Y(v)} H${W - 8}" stroke="#e8edf4" stroke-width="1"/>`;
@@ -72,7 +75,8 @@ export function bars(rows, { from = 0, to, step, axis = '', label, series = null
   });
   g += `<path d="M${X0} ${top - 6} V${base} H${W - 8}" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
   if (series) series.forEach((s, k) => { g += `<rect x="${X0 + 20 + k * 150}" y="${base + 34}" width="18" height="18" rx="4" fill="${COL[k]}" ${S}/>` + T(X0 + 44 + k * 150, base + 49, s, { size: 15, anchor: 'start' }); });
-  return svg(`0 0 ${W} ${series ? 292 : 262}`, g, label, 'style="max-width:480px"');
+  return svg(`0 0 ${W} ${series ? 292 : 262}`, g, label, 'style="max-width:480px"')
+    + (data ? dataTable(series ? [axis, ...series] : ['', axis], rows.map(([n, v]) => [n, ...[v].flat()]), from ? L(`The scale starts at ${from}.`, `แกนเริ่มที่ ${from}`) : '') : '');
 }
 
 // parts: [name, percent]; hide: index whose value shows as "?"
@@ -81,5 +85,6 @@ export function pie(parts, { hide = -1, label } = {}) {
   const at = v => { const t = v / 50 * Math.PI; return `${(cx + r * Math.sin(t)).toFixed(1)} ${(cy - r * Math.cos(t)).toFixed(1)}`; };
   parts.forEach(([, v], i) => { g += `<path d="M${cx} ${cy} L${at(a)} A${r} ${r} 0 ${v > 50 ? 1 : 0} 1 ${at(a + v)} Z" fill="${COL[i]}" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>`; a += v; });
   parts.forEach(([n, v], i) => { const y = 244 + i * 27; g += `<rect x="48" y="${y - 14}" width="19" height="19" rx="5" fill="${COL[i]}" ${S}/>` + T(76, y + 2, `${n}: ${i === hide ? '?' : v}%`, { size: 17, anchor: 'start' }); });
-  return svg(`0 0 300 ${236 + parts.length * 27}`, g, label, 'style="max-width:340px"');
+  return svg(`0 0 300 ${236 + parts.length * 27}`, g, label, 'style="max-width:340px"')
+    + dataTable(['', L('Percent', 'ร้อยละ')], parts.map(([n, v], i) => [n, i === hide ? null : v + '%']));
 }

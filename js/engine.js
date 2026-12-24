@@ -1,9 +1,9 @@
 import { fmt } from './format.js';
-import { getQ, setQ, noteMiss, noteShown, noteSolved } from './store.js?v=20261224b';
-import { checkBlank, checkQuestion, diagnose, feedback, answerText, answerShow, notSimplest } from './marking.js?v=20261224b';
-import { boxContext, showUnit, splitUnit } from './units.js?v=20261224b';
+import { getQ, setQ, noteMiss, noteShown, noteSolved } from './store.js?v=20261224c';
+import { checkBlank, checkQuestion, diagnose, feedback, answerText, answerShow, notSimplest } from './marking.js?v=20261224c';
+import { boxContext, showUnit, splitUnit } from './units.js?v=20261224c';
 import { leoFace } from './art.js';
-import { t, artLabel, PRAISE, TRY } from './i18n.js?v=20261224b';
+import { t, artLabel, PRAISE, TRY } from './i18n.js?v=20261224c';
 
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const LETTERS = 'ABCDEF';
@@ -37,7 +37,7 @@ function boxNames(tpl, blanks, n) {
     const c = ctx[i] || { before: '', after: '', unit: '' };
     let near = c.before.replace(/[฿\s]+$/, '').split(/\n|\s{3,}|[;.]\s/).pop().replace(/[\s:=]+$/, '').trim();
     if (splitUnit('1 ' + near).unit) near = ''; // "{0} rai {1} ngan": rai belongs to the box before
-    const noun = c.unit ? '' : (c.after.match(/^\s*(\p{L}[\p{L}\p{M}'-]*(?: \p{L}[\p{L}\p{M}'-]*){0,3})(?![\p{L}\p{M}'-]| *[\p{L}\p{M}]*[^.;,\n]*:)/u) || [])[1];
+    const noun = c.unit ? '' : (c.after.split('\n')[0].match(/^\s*(\p{L}[\p{L}\p{M}'-]*(?: \p{L}[\p{L}\p{M}'-]*){0,3})(?![\p{L}\p{M}'-]| *[\p{L}\p{M}]*[^.;,\n]*:)/u) || [])[1];
     return [n ? t('Question {0}', n) : '', b.label || near, part[i] || '', blanks.length > 1 ? t('answer {0} of {1}', i + 1, blanks.length) : t('answer'), c.unit ? t('in {0}', showUnit(c.unit)) : noun || '']
       .filter((x, k, all) => x && all.indexOf(x) === k).join(', ').replace(/"/g, '&quot;');
   });
@@ -58,7 +58,7 @@ export const THINK = {
 };
 
 export function renderQuestion(q, n, topicId, onChange) {
-  const el = h('article', { class: 'q', id: 'q-' + q.id, 'aria-label': t('Question {0}', n) });
+  const el = h('article', { class: 'q', id: 'q-' + q.id, 'data-n': n, 'aria-label': t('Question {0}', n) });
   const lv = q.level || 1;
   el.innerHTML = `<div class="q-head"><div class="q-num">${n}</div>
     <div class="q-level l${lv}">${t(LEVEL[lv])}</div>

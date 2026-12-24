@@ -3,7 +3,8 @@
 // Data: monthly normals for Bangkok (WMO station 48455) published by the Japan Meteorological Agency, rounded to whole mm.
 // https://www.data.jma.go.jp/cpd/monitor/nrmlist/NrmMonth.php?stn=48455 (read December 2026)
 import { svg, T, INK } from './draw.js';
-import { isTh } from '../../i18n.js?v=20261224b';
+import { dataTable } from '../../datatable.js?v=20261224c';
+import { isTh } from '../../i18n.js?v=20261224c';
 
 export const RAIN = [24, 19, 54, 93, 215, 210, 183, 212, 344, 304, 47, 14];
 const MON = isTh ? ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.']
@@ -22,7 +23,8 @@ function rainGraph({ hot = [] } = {}) {
       + `<line x1="${X(i).toFixed(1)}" y1="262" x2="${X(i).toFixed(1)}" y2="${i % 2 ? 286 : 268}" stroke="${INK}" stroke-width="1.5"/>`
       + T(X(i) + (DX[i] || 0), Y(v) - 11, v, { size: 16, fill: on ? '#c5392a' : INK }) + T(X(i), i % 2 ? 302 : 284, MON[i], { size: 16 });
   });
-  return svg(`0 0 ${W} 310`, g, isTh ? 'กราฟเส้นปริมาณฝนเฉลี่ยรายเดือนของกรุงเทพฯ' : 'Line graph of average monthly rainfall in Bangkok', 'style="max-width:560px"');
+  return svg(`0 0 ${W} 310`, g, isTh ? 'กราฟเส้นปริมาณฝนเฉลี่ยรายเดือนของกรุงเทพฯ' : 'Line graph of average monthly rainfall in Bangkok', 'style="max-width:560px"')
+    + dataTable(['', isTh ? 'ปริมาณฝน (มม.)' : 'Rain (mm)'], RAIN.map((v, i) => [MON[i], v]));
 }
 
 const L4 = {

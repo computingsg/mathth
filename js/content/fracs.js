@@ -1,7 +1,7 @@
 // Shared drawings for the "Adding and Subtracting Fractions" pages: bars cut into equal parts.
 // Every bar is the same length, because every bar stands for the same whole.
 import { svg, T, INK } from './p5/draw.js';
-import { isTh } from '../i18n.js?v=20261224b';
+import { isTh } from '../i18n.js?v=20261224c';
 
 export const L = (en, th) => (isTh ? th : en);
 export const GREEN = '#3dbb6b', GOLD = '#ffc94a', RED = '#ff6b5b', BLUE = '#4aa8ff';

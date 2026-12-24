@@ -4,7 +4,7 @@
 // 25 November 2026: 404,907 in all; natural 337,637 (83.38%), bread 50,984 (12.59%), foam 16,286 (4.02%); foam in 2025: 28,298.
 // https://www.nationthailand.com/news/general/40073894
 import { svg, T, INK } from './draw.js';
-import { isTh } from '../../i18n.js?v=20261224b';
+import { isTh } from '../../i18n.js?v=20261224c';
 
 const NAME = isTh ? ['วัสดุธรรมชาติ', 'ขนมปัง', 'โฟม'] : ['Natural materials', 'Bread', 'Foam'];
 const COL = ['#3dbb6b', '#ffc94a', '#ff6b5b'];

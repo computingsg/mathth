@@ -183,7 +183,14 @@ Gi asked that Sec 1–3 build in MOE's 21st Century Competencies framework (http
 - **Labels:** a screen reader hears the question number, the blank's `label` (or the words before the box) and the unit. Give a blank a `label` when the words before it do not name the quantity.
 - **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
 - **Stars:** the key in `store.js` is `thctmath:v1`. Do not change it, or children lose their stars.
-- **After changing `engine.js`, `store.js`, `marking.js`, `units.js` or `i18n.js`:** change the `?v=` in **every** import of these five files (`grep -rn "?v=2" js`) to the same new value, and `app.js?v=` in `index.html`. Otherwise returning visitors get a mix of old and new files, or two copies of one module. After a push, wait a minute before opening the new addresses: an address opened too early is cached as missing for hours.
+- **After changing `engine.js`, `store.js`, `marking.js`, `units.js`, `lesson.js`, `datatable.js` or `i18n.js`:** change the `?v=` in **every** import of these files (`grep -rn "?v=2" js`) to the same new value, and `app.js?v=` in `index.html`. Otherwise returning visitors get a mix of old and new files, or two copies of one module. After a push, wait a minute before opening the new addresses: an address opened too early is cached as missing for hours.
+
+## Lesson pages: section links and data tables (December 2026, shared with mathsg)
+
+- **Section links:** `js/lesson.js` draws the strip that stays in view (example, key ideas, current question). They are buttons, not `#` links, because the router uses the part after `#`.
+- **Graphs:** the helpers in `charts.js` add "Read this graph as a table". It holds only what the graph shows. When the answer is one value read straight off the graph, wrap the drawing in `noTable(…)`; for a half-finished graph pass `data: false`.
+- **New exports:** do not add an export to an existing content file and import it elsewhere in the same change. An old cached copy without it stops the whole site from loading. Put it in a new file.
+- **Narrow phones:** check 320 and 360 px in both languages. Nothing should be wider than the screen.
 
 ## The look of the site
 

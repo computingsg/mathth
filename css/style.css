@@ -210,7 +210,7 @@ main{max-width:1120px;margin:0 auto;padding:24px clamp(14px,4vw,32px) 64px;outli
 .q-prompt{font-size:19px}
 .q-art{margin:10px 0}
 .q-art svg{max-width:100%;height:auto;display:block;margin:0 auto}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin-top:12px}
 .opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;text-align:left;font-weight:700;display:flex;align-items:center;gap:10px;color:var(--ink);min-height:56px;transition:background .15s,border-color .15s}
 .opt .mark{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-family:var(--font-h);font-size:15px;color:var(--ink-soft);background:#fff}
 .opt.multi .mark{border-radius:8px}
@@ -296,7 +296,7 @@ main:focus,main:focus-visible{outline:none}
   body{font-size:17px}
   .topbar{padding:8px 10px 18px}.brand-text{font-size:18px}.brand-logo{width:38px;height:38px}
   .topnav a{padding:6px 8px;font-size:13px}
-  .q{padding:14px}.opts{grid-template-columns:1fr 1fr}
+  .q{padding:14px}.opts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cmp-row{font-size:18px;gap:6px}.cmp-btn{width:40px;height:40px;font-size:20px}
   .blank{width:4.4em}
 }
@@ -425,3 +425,26 @@ input.blank.wide{width:12em}
 /* Thai: stacked vowels and tone marks need taller lines; Thai has no capitals, so no letter-spacing tricks */
 :lang(th) body,body:lang(th){line-height:1.7}
 :lang(th) h1,:lang(th) h2,:lang(th) h3,:lang(th) h4{line-height:1.4}
+
+/* Lesson pages: a strip of section links stays in view, and the site header scrolls away to leave room */
+.in-lesson .topbar{position:relative}
+.lesson-nav{position:sticky;top:0;z-index:15;display:flex;gap:6px;overflow-x:auto;margin:12px 0 14px;padding:8px;background:#fff;border:2px solid var(--line);border-top:0;border-radius:0 0 12px 12px}
+.lesson-nav button{flex:none;min-height:44px;padding:6px 12px;border:2px solid transparent;border-radius:8px;background:none;color:var(--ink);font:700 15px var(--font);cursor:pointer}
+.lesson-nav button:hover{background:var(--violet-l)}
+.lesson-nav button[aria-current]{background:var(--violet-l);color:var(--violet-d);border-color:var(--violet)}
+.lesson-nav .now{position:sticky;right:0;margin-left:auto;background:var(--violet);color:#fff;box-shadow:12px 0 0 #fff,-6px 0 0 #fff}
+.lesson-nav .now:hover{background:var(--violet-d)}
+.in-lesson .q,.in-lesson .section{scroll-margin-top:80px}
+.q:focus,.section-title h2:focus{outline:3px solid var(--river);outline-offset:4px;border-radius:12px}
+.data-table{margin-top:8px;font-size:16px;overflow-x:auto}
+.data-table summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--violet-d)}
+.data-table p{margin:4px 0 8px}
+
+/* Very narrow screens: one answer option per row, and wide tables scroll inside their own box */
+.opt>span:last-child{min-width:0;overflow-wrap:break-word}
+@media (max-width:350px){
+  .opts{grid-template-columns:minmax(0,1fr)}
+  .topbar{gap:6px;padding-left:8px;padding-right:8px}.topnav{gap:0}.topnav a{padding:6px 4px;font-size:12px}
+  .lesson-nav{gap:2px}.lesson-nav button{padding:6px 8px;font-size:14px}
+}
+@media (max-width:560px){.q-art:has(>table),.q-prompt:has(>table){overflow-x:auto}}

@@ -115,6 +115,12 @@ for (const [tid, t] of Object.entries(TOPICS)) t.practice.forEach((q, k) => {
     }
   });
 });
+// words on the next line, the next box's label and a plural s are not the unit of a box
+for (const [tpl, want] of [['{0} cm<br>{1} kg', ['cm', 'kg']], ['Length = {0}<br>m = {1}', ['', '']], ['Cost:<br>฿{0}', ['baht']], ['{0} ซม.<br>{1} กก.', ['cm', 'kg']], ['ก: {0} &nbsp;&nbsp; ข: {1}', ['', '']],
+  ['f = {0} &nbsp;&nbsp; g = {1}', ['', '']], ['five {0}s', ['']], ['{0} s', ['s']], ['{0} m³ = {1} L', ['m³', 'l']]]) {
+  const got = boxContext({ template: tpl, blanks: [{}, {}] }).map(c => c.unit);
+  if (got.join() !== want.join()) { bad++; console.log(`FAIL unit beside the box: ${tpl} gave ${got}`); }
+}
 // ----- saved progress: opening a solution is not solving, and a reload changes nothing -----
 {
   const topic = { id: 'T', practice: 'abcdefghi'.split('').map(id => ({ id, type: 'blanks' })) };
@@ -138,7 +144,7 @@ for (const [tid, t] of Object.entries(TOPICS)) t.practice.forEach((q, k) => {
 {
   const vs = new Set(), dir = new URL('./js/', import.meta.url);
   for (const f of fs.readdirSync(dir, { recursive: true }).filter(f => f.endsWith('.js')))
-    for (const m of fs.readFileSync(new URL(f, dir), 'utf8').matchAll(/from '[./]+(?:i18n|engine|store|units|marking)\.js([^']*)'/g)) vs.add(m[1]);
+    for (const m of fs.readFileSync(new URL(f, dir), 'utf8').matchAll(/from '[./]+(?:i18n|engine|store|units|marking|lesson|datatable)\.js([^']*)'/g)) vs.add(m[1]);
   if (vs.size !== 1 || vs.has('')) { bad++; console.log('FAIL imports use different versions:', [...vs].join(' ') || 'none'); }
 }
 console.log(`${n} questions checked, ${bad} problems`);

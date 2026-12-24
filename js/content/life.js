@@ -1,7 +1,7 @@
 // P4 · Maths in Thai life — original content.
 // Topic: Thai land units (ค 2.1 ป.4/3 area of rectangles): 1 rai = 4 ngan, 1 ngan = 100 square wah, 1 square wah = 4 m².
 import { svg, T, INK } from './p5/draw.js';
-import { isTh } from '../i18n.js?v=20261224b';
+import { isTh } from '../i18n.js?v=20261224c';
 
 const M = isTh ? 'ม.' : 'm';
 const lab = (n, en, th) => `${n} ${isTh ? th : en}`;

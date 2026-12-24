@@ -4,7 +4,7 @@ import { L, bars, table } from '../charts.js';
 export const DATA = { scarves: [120, 90, 150, 60], cloth: { said: [80, 65, 95, 70], drawn: [80, 65, 85, 70] }, trees: [[40, 55], [60, 50], [45, 70]], mangoes: [8, 5, 4, 3] };
 const M = L(['Jan', 'Feb', 'Mar', 'Apr'], ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.']);
 const scarfTable = table([L('Month', 'เดือน'), L('Scarves', 'จำนวนผ้าพันคอ (ผืน)')], M.map((n, i) => [n, DATA.scarves[i]]));
-const scarves = (upto = 4) => bars(M.map((n, i) => [n, i < upto ? DATA.scarves[i] : null]), { to: 160, step: 20, minor: 10, axis: L('Scarves', 'จำนวนผ้าพันคอ (ผืน)'), label: L('Bar chart of scarves woven each month', 'แผนภูมิแท่งจำนวนผ้าพันคอที่ทอในแต่ละเดือน') });
+const scarves = (upto = 4) => bars(M.map((n, i) => [n, i < upto ? DATA.scarves[i] : null]), { data: upto === 4, to: 160, step: 20, minor: 10, axis: L('Scarves', 'จำนวนผ้าพันคอ (ผืน)'), label: L('Bar chart of scarves woven each month', 'แผนภูมิแท่งจำนวนผ้าพันคอที่ทอในแต่ละเดือน') });
 const C = L(['Red', 'Blue', 'Green', 'Yellow'], ['แดง', 'น้ำเงิน', 'เขียว', 'เหลือง']);
 const clothTable = table([L('Colour', 'สี'), L('Pieces', 'จำนวน (ผืน)')], C.map((n, i) => [n, DATA.cloth.said[i]]));
 const cloth = bars(C.map((n, i) => [n, DATA.cloth.drawn[i]]), { to: 100, step: 10, minor: 5, fills: ['#ff6b5b', '#4aa8ff', '#3dbb6b', '#ffc94a'], axis: L('Pieces', 'จำนวน (ผืน)'), label: L('Bar chart with one bar drawn wrongly', 'แผนภูมิแท่งที่มีหนึ่งแท่งวาดผิด') });

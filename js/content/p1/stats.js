@@ -1,10 +1,11 @@
 // P1 · Data and Charts: pictographs where one picture stands for one (ค 3.1 ป.1/1). Original content; made-up class data.
 import { L, picto } from '../charts.js';
+import { noTable } from '../../datatable.js?v=20261224c';
 
 export const DATA = { fruit: [8, 5, 6, 3], days: [9, 7, 4], snack: [7, 6, 5] };
 const FR = L(['Mango', 'Rambutan', 'Mangosteen', 'Banana'], ['มะม่วง', 'เงาะ', 'มังคุด', 'กล้วย']);
 const FI = ['mango', 'rambutan', 'mangosteen', 'banana'];
-const fruit = (upto = 4) => picto(FR.map((n, i) => [n, i < upto ? DATA.fruit[i] : 0]), { icon: FI, label: L('Pictograph of favourite fruit', 'แผนภูมิรูปภาพผลไม้ที่ชอบ') });
+const fruit = (upto = 4) => picto(FR.map((n, i) => [n, i < upto ? DATA.fruit[i] : 0]), { icon: FI, data: upto === 4, label: L('Pictograph of favourite fruit', 'แผนภูมิรูปภาพผลไม้ที่ชอบ') });
 const days = picto(L(['Sunny', 'Rainy', 'Cloudy'], ['แดดออก', 'ฝนตก', 'เมฆมาก']).map((n, i) => [n, DATA.days[i]]), { icon: ['sun', 'rain', 'cloud'], label: L('Pictograph of the weather on school days', 'แผนภูมิรูปภาพสภาพอากาศในวันเรียน') });
 const snack = picto(L(['Khanom krok', 'Roti', 'Sticky rice'], ['ขนมครก', 'โรตี', 'ข้าวเหนียว']).map((n, i) => [n, i === 2 ? null : DATA.snack[i]]), { icon: 'face', left: 126, label: L('Pictograph of favourite snacks with one row missing', 'แผนภูมิรูปภาพของว่างที่ชอบ ขาดไปหนึ่งแถว') });
 
@@ -34,7 +35,7 @@ const L6 = {
     { title: 'How many more?', text: 'Take the smaller number away from the bigger number.' },
   ],
   practice: [
-    { id: 'a', level: 1, type: 'blanks', prompt: 'How many children chose <b>mangosteen</b>?', art: fruit(), template: '{0} children', blanks: [{ answer: 6 }],
+    { id: 'a', level: 1, type: 'blanks', prompt: 'How many children chose <b>mangosteen</b>?', art: noTable(fruit()), template: '{0} children', blanks: [{ answer: 6 }],
       hint: 'Find the mangosteen row and count its pictures.', solution: ['The mangosteen row has <b>6</b> pictures, so 6 children chose it.'] },
     { id: 'b', level: 1, type: 'mcq', prompt: 'Which fruit did the <b>fewest</b> children choose?', art: fruit(), options: ['Mango', 'Rambutan', 'Mangosteen', 'Banana'], answer: 3,
       hint: 'Look for the shortest row.', solution: ['The banana row is the shortest. It has only 3 pictures.', 'The answer is <b>banana</b>.'] },

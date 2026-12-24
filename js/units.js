@@ -3,7 +3,7 @@
 // the unit is read from the text printed next to the box, or from `unit` on the blank.
 // Thai abbreviations are listed without their dots (ตร.ซม. is ตรซม): tidy() takes the dots out first.
 // tests.mjs checks that the English and the Thai template of every question ask for the same unit.
-import { isTh } from './i18n.js?v=20261224b';
+import { isTh } from './i18n.js?v=20261224c';
 
 export const UNITS = {
   baht: ['฿', 'baht', 'thb', 'บาท'], satang: ['satang', 'สตางค์'], $: ['$', 'dollar', 'dollars', 'ดอลลาร์'],
@@ -50,12 +50,14 @@ export function splitUnit(raw) {
   return { num: m[1], unit: known || '', word: known ? '' : word };
 }
 
-const plain = s => s.replace(/<sup>([23])<\/sup>/g, (_, p) => (p === '2' ? '²' : '³')).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ');
-// The unit printed straight after a box. "G: {1}" starts the next label, so a word before a colon is not a unit.
+const plain = s => s.replace(/\s+/g, ' ').replace(/ ?<br *\/?> ?/g, '\n').replace(/<sup>([23])<\/sup>/g, (_, p) => (p === '2' ? '²' : '³')).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, ' ');
+// The unit printed right beside a box. After a wide gap or a line break comes the next label ("g = {1}"), a word before
+// a colon is a label too ("G: {1}"), and "five {0}s" is a plural.
 function unitAfter(after) {
-  const s = tidy(after), sq = s.match(/^\s*square wah?(?![a-z])/);
+  if (/^s(?![\w/])/.test(after)) return '';
+  const s = tidy(after.split('\n')[0]), sq = s.match(/^\s?square wah?(?![a-z])/);
   if (sq) return 'square wa';
-  const w = s.match(/^\s*([a-z°¢²³/%$฿]+|[ก-๎][ก-๎²³/]*)(?![a-zก-๎]|\s*[:=])/);
+  const w = s.match(/^\s?([a-z°¢²³/%$฿]+|[ก-๎][ก-๎²³/]*)(?![a-zก-๎²³/]|\s*:)/);
   return (w && ALIAS.get(w[1])) || '';
 }
 // What is printed around each answer box: { before, after, unit } by blank number.

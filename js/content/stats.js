@@ -1,5 +1,6 @@
 // P4 · Data and Charts: bar charts and two-way tables (ค 3.1 ป.4/1). Original content; made-up data.
 import { L, table, bars } from './charts.js';
+import { noTable } from '../datatable.js?v=20261224c';
 
 export const DATA = { lunch: [[18, 14], [12, 17], [15, 12]], travel: { a: [9, 14, 35], b: [11, 16, 7] }, museum: [150, 225, 400, 350], shops: [100, 95] };
 const F = L(['Noodle soup', 'Fried rice', 'Chicken rice'], ['ก๋วยเตี๋ยว', 'ข้าวผัด', 'ข้าวมันไก่']);
@@ -40,7 +41,7 @@ const L4 = {
   practice: [
     { id: 'a', level: 1, type: 'blanks', prompt: 'How many <b>boys</b> chose <b>chicken rice</b>?', art: lunch(), template: '{0} boys', blanks: [{ answer: 15 }],
       hint: 'Find the chicken rice row and the boys column.', solution: ['The row and the column meet at <b>15</b>.'] },
-    { id: 'b', level: 1, type: 'blanks', prompt: 'How many visitors came to the town museum on <b>Friday</b>?', art: museum, template: '{0} visitors', blanks: [{ answer: 225 }],
+    { id: 'b', level: 1, type: 'blanks', prompt: 'How many visitors came to the town museum on <b>Friday</b>?', art: noTable(museum), template: '{0} visitors', blanks: [{ answer: 225 }],
       hint: 'The bar stops between two lines.', solution: ['One step is 50. The bar stops halfway between 200 and 250.', 'That is <b>225</b> visitors.'] },
     { id: 'c', level: 1, type: 'blanks', prompt: 'How many <b>more</b> visitors came on Saturday than on Thursday?', art: museum, template: '{0} more', blanks: [{ answer: 250 }],
       hint: 'Read both bars and subtract.', solution: ['Saturday has 400 and Thursday has 150.', '400 − 150 = <b>250</b>.'] },

@@ -2,7 +2,7 @@
 import { L, picto } from '../charts.js';
 
 export const DATA = { lotus: { key: 10, n: [4, 7, 9] }, books: { key: 5, n: [3, 5, 6, 4] }, lunch: { boxes: 30, n: [6, 4] } };
-const lotus = (upto = 3) => picto(L(['Friday', 'Saturday', 'Sunday'], ['วันศุกร์', 'วันเสาร์', 'วันอาทิตย์']).map((n, i) => [n, i < upto ? DATA.lotus.n[i] : 0]), { icon: 'lotus', key: L('10 lotus flowers', 'ดอกบัว 10 ดอก'), label: L('Pictograph of lotus flowers sold', 'แผนภูมิรูปภาพจำนวนดอกบัวที่ขายได้') });
+const lotus = (upto = 3) => picto(L(['Friday', 'Saturday', 'Sunday'], ['วันศุกร์', 'วันเสาร์', 'วันอาทิตย์']).map((n, i) => [n, i < upto ? DATA.lotus.n[i] : 0]), { icon: 'lotus', data: upto === 3, key: L('10 lotus flowers', 'ดอกบัว 10 ดอก'), label: L('Pictograph of lotus flowers sold', 'แผนภูมิรูปภาพจำนวนดอกบัวที่ขายได้') });
 const books = picto(L(['Ami', 'Boonmee', 'Fatimah', 'Tawan'], ['อามี่', 'บุญมี', 'ฟาตีมะห์', 'ตะวัน']).map((n, i) => [n, DATA.books.n[i]]), { icon: 'book', key: L('5 books', 'หนังสือ 5 เล่ม'), label: L('Pictograph of books read', 'แผนภูมิรูปภาพจำนวนหนังสือที่อ่าน') });
 const lunch = picto(L(['Sticky rice', 'Chicken'], ['ข้าวเหนียว', 'ไก่ย่าง']).map((n, i) => [n, DATA.lunch.n[i]]), { icon: 'box', key: L('? boxes', '? กล่อง'), label: L('Pictograph of food boxes, key hidden', 'แผนภูมิรูปภาพจำนวนกล่องอาหาร ไม่บอกค่าของรูป') });
 
