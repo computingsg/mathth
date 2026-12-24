@@ -56,7 +56,7 @@ if (fs.existsSync(dir)) for (const f of fs.readdirSync(dir).filter(f => f.endsWi
 
 // 4. UI strings
 const used = new Set();
-for (const f of ['js/app.js', 'js/engine.js', 'js/explorer.js']) {
+for (const f of ['js/app.js', 'js/engine.js', 'js/store.js', 'js/explorer.js']) {
   const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
   // every quoted string inside t( … ) or tr( … ), including both sides of a ternary
   for (const m of src.matchAll(/\b(?:tr|t)\(/g)) {
@@ -70,6 +70,9 @@ for (const f of ['js/app.js', 'js/engine.js', 'js/explorer.js']) {
 }
 const { THINK } = await import(ROOT + '/js/engine.js');
 for (const [, label] of Object.values(THINK)) used.add(label);
+const { SAY } = await import(ROOT + '/js/marking.js');
+for (const s of Object.values(SAY).flat()) if (s) used.add(s);
+for (const s of ['Warm-up', 'Practice', 'Challenge', '✓ First try!', '✓ Solved with help', '✓ Self-checked', 'Solution opened', 'Not solved yet']) used.add(s);
 for (const s of used) if (!(s in TH)) fail(`js/i18n.js has no Thai for t('${s}')`);
 
 console.log(`i18n: ${want.size} catalog strings, ${used.size} UI strings, ${files} content files (${keys} keys, ${stale} stale), ${bad} problems`);

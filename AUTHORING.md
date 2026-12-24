@@ -176,6 +176,15 @@ Gi asked that Sec 1–3 build in MOE's 21st Century Competencies framework (http
 - **Teachers' notes.** End `adult` with `<b>21st Century Competencies.</b>` and one sentence naming the strands the page's tasks build.
 - **Sec 1** retrofits them from `js/content/s1/think.js` (merged in `s1/index.js`; checks in `tools/verify/s1/think21.py`). **Sec 2 and Sec 3** write them inline in each topic's `practice` and `adult`, together with the §14 features (opening puzzle, try-first, explorers), which already practise the same competencies.
 
+## Marking and saved progress (December 2026, shared with mathsg)
+
+- **Where:** `js/marking.js` decides what is wrong with an answer and holds every feedback sentence (`SAY`, with the Thai in `js/i18n.js`). `js/units.js` holds the units. `js/store.js` holds what counts as solved alone, solved with help, or solution opened. `js/engine.js` only draws the question.
+- **Units:** the engine reads the unit from the text beside the box: `{0} cm`, `{0} ซม.`, `฿{0}`. A bare number or that unit, in English or Thai, is accepted; any other unit is not. The English and the Thai template must ask for the same unit, and `tests.mjs` checks this. If the unit cannot be read from the text (`{0} years ago`, `{0} ปีก่อน`), set `unit: 'years'` on the blank; `unit: ''` means no unit. The names are the keys of `UNITS`.
+- **Labels:** a screen reader hears the question number, the blank's `label` (or the words before the box) and the unit. Give a blank a `label` when the words before it do not name the quantity.
+- **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
+- **Stars:** the key in `store.js` is `thctmath:v1`. Do not change it, or children lose their stars.
+- **After changing `engine.js` or `store.js`:** change the `?v=` date in the imports at the top of `app.js` and `engine.js`, and `app.js?v=` in `index.html`, or returning visitors may get a mix of old and new files.
+
 ## The look of the site
 
 - **Colours:** flat marigold, violet and river blue, on white. The values are at the top of `css/style.css`. White text goes on the darker unit colours only; marigold always carries dark text.

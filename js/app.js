@@ -6,8 +6,8 @@ import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
-import { renderQuestion } from './engine.js';
-import { topicScore, resetTopic, resetAll } from './store.js';
+import { renderQuestion } from './engine.js?v=20261224';
+import { topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224';
 import { t as tr, isTh, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js';
 import * as A from './art.js';
 
@@ -263,8 +263,8 @@ function renderTopic(id) {
   const update = () => {
     const sc = topicScore(t);
     main.querySelector('#score').innerHTML = `<div class="bigstars" aria-label="${tr('{0} of 3 stars', sc.stars)}">${starStr(sc.stars)}</div>
-      <div style="flex:1;min-width:200px"><b>${tr('{0} of {1} questions done', sc.done, sc.total)}</b><div class="meter" style="margin-top:6px"><i style="width:${sc.total ? Math.round(100 * sc.done / sc.total) : 0}%"></i></div>
-      <small style="color:var(--ink-soft)">${tr('Get it right on your first try to earn the most stars. ★★★ = 90% or more.')}</small></div>
+      <div style="flex:1;min-width:200px"><b>${tr('{0} of {1} questions solved', sc.done, sc.total)}</b><div>${scoreLine(sc)}</div><div class="meter" style="margin-top:6px"><i style="width:${sc.total ? Math.round(100 * sc.done / sc.total) : 0}%"></i></div>
+      <small style="color:var(--ink-soft)">${tr('Solve questions to earn stars. Your own first tries count most, and opening a solution earns none. ★★★ = 90% or more.')}</small></div>
       <button class="btn alt small" id="resetT">${tr('Start again')}</button>`;
     main.querySelector('#resetT').onclick = () => { if (confirm(tr('Clear your answers for this topic?'))) { resetTopic(t.id); renderTopic(id); } };
   };
@@ -282,7 +282,7 @@ function renderProgress() {
     if (!ts.length) return '';
     return `<tr class="lvl-row"><th colspan="3" style="text-align:left">${L.label}</th></tr>` + ts.map(t => {
       const sc = topicScore(TOPICS[t.id]);
-      return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : tr('Topic {0}: {1}', t.n, t.title)}</a></td><td>${sc.done}/${sc.total}</td><td style="color:var(--star);font-size:22px">${starStr(sc.stars)}</td></tr>`;
+      return `<tr><td style="text-align:left"><a href="#/t/${t.id}">${t.feature ? t.title : tr('Topic {0}: {1}', t.n, t.title)}</a></td><td>${sc.done}/${sc.total}${sc.independent ? `<br><small>${tr('{0} on your own', sc.independent)}</small>` : ''}</td><td style="color:var(--star);font-size:22px;white-space:nowrap" aria-label="${tr('{0} of 3 stars', sc.stars)}">${starStr(sc.stars)}</td></tr>`;
     }).join('');
   }).join('');
   const total = allTopics.filter(t => TOPICS[t.id]).reduce((a, t) => a + topicScore(TOPICS[t.id]).stars, 0);
@@ -290,7 +290,8 @@ function renderProgress() {
   main.innerHTML = `<div class="card" style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
     <div style="width:120px">${A.svg('-80 -70 160 200', A.leo({ pose: 'wave', mood: 'happy' }), tr('Chang Noi the baby elephant'))}</div>
     <div><h1 style="margin:0">${tr('My Stars')}</h1><p style="margin:0">${tr(total === 1 ? 'You have collected {0} star so far. Keep going!' : 'You have collected {0} stars so far. Keep going!', big)}</p></div></div>
-    <div class="card" style="margin-top:18px;overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th style="text-align:left">${tr('Topic')}</th><th>${tr('Done')}</th><th>${tr('Stars')}</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="card" style="margin-top:18px;overflow-x:auto"><table class="tbl" style="width:100%"><thead><tr><th style="text-align:left">${tr('Topic')}</th><th>${tr('Solved')}</th><th>${tr('Stars')}</th></tr></thead><tbody>${rows}</tbody></table>
+    <p><small>${tr("This is the work saved in this browser. If several children share this device, their work is mixed together here, so please don't use the stars as a report of what one child can do.")}</small></p>
     <p><button class="btn alt small" id="resetAll">${tr('Clear all my progress')}</button></p></div>`;
   main.querySelector('#resetAll').onclick = () => { if (confirm(tr('Clear ALL progress on this device?'))) { resetAll(); renderProgress(); } };
 }
@@ -310,14 +311,14 @@ const ABOUT_EN = `
   <ul>
     <li><b>Let's Explore</b>: a short worked example, revealed one step at a time, so children think before they see the next step.</li>
     <li><b>Remember</b>: the key ideas in a few sentences.</li>
-    <li><b>Practise</b>: questions rated ★ to ★★★. A wrong first try gives a <i>hint</i>; a second wrong try shows the <i>worked solution</i>, and the child can try again. Children can also press "Show me how" at any time.</li>
-    <li><b>Stars</b>: earned per topic (★★★ for 90% or more, with first-try answers counting most). Progress is stored only in this browser, so nothing is sent anywhere.</li>
+    <li><b>Practise</b>: questions marked Warm-up, Practice or Challenge. A wrong first try gives a <i>hint</i>; a second, different wrong try shows the <i>worked solution</i>, and the child can try again. Children can also press "Show me how" at any time.</li>
+    <li><b>Stars</b>: earned per topic for solved questions (★★★ for 90% or more, with first tries counting most). Opening a solution earns no star, and a question solved after a hint or a solution is counted separately as "with help". Stars are encouragement, not an assessment: to check understanding, ask your child to explain an answer or solve a similar question with new numbers. Progress is stored only in this browser, so nothing is sent anywhere, and children who share a device share one record.</li>
   </ul>
   <h3>Curriculum alignment</h3>
   <p>The topics are mapped to the mathematics learning area of Thailand's <b>Basic Education Core Curriculum B.E. 2551 (revised B.E. 2560)</b>, with the IPST grade-level indicators for Prathom 1 to 6: number and algebra; measurement and geometry; and statistics.</p>
   <p>Many pages are <b>enrichment</b>: they use the grade's content in non-routine problems. Some go <b>beyond the primary curriculum</b> on purpose for curious pupils, for example negative numbers and powers (Mathayom 1), recurring decimals, the volume of cylinders and cones, arrangements, the pigeonhole principle and clock-hand problems. Some content also sits in a different grade in Thailand (for example, money is first taught in Prathom 3). Each topic has a "Notes for parents &amp; teachers" box saying where it fits, common mistakes and a tip. The full topic-by-topic map is in <a href="${CURR_DOC}" rel="noopener">docs/CURRICULUM-ALIGNMENT.md</a>.</p>
   <h3>Typing answers</h3>
-  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. Units such as <code>cm</code>, <code>baht</code>, <code>บาท</code> or <code>นาที</code> are ignored, so answers work the same in English and in Thai. Type numbers with ordinary digits (0 to 9).</p>
+  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. You can leave the unit out. If your child types one, in English or in Thai, it must be the unit the question asks for, so <code>80 kg</code> is not accepted for a length in centimetres. Ordinary digits (0 to 9) are easiest, and Thai digits work too.</p>
   <h3>Credits and licence</h3>
   <p>TH Maths Thinkers is adapted from <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a> by ComputingSG, a Singapore site for Primary 1 to Secondary 1, by way of its Malaysian edition. Its Primary 1 to 6 pages were localised for Thailand and translated into Thai. Each level's topic sequence follows the contents list of a maths-thinking workbook; no text or images from those books are reproduced. The <b>scene illustrations are AI-generated</b>; Chang Noi and all maths diagrams are hand-coded SVG, and every diagram is drawn to match the numbers in its question. Content and illustrations are shared under <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a>; the code is MIT.</p>
   <p class="note">Spotted a mistake or have an idea? Let us know via the <a href="${ISSUES}" rel="noopener">GitHub project page</a>.</p>`;
@@ -330,14 +331,14 @@ const ABOUT_TH = `
   <ul>
     <li><b>มาสำรวจกัน</b>: ตัวอย่างสั้น ๆ ที่เปิดดูได้ทีละขั้น เพื่อให้เด็กได้คิดก่อนเห็นขั้นต่อไป</li>
     <li><b>จำไว้นะ</b>: ใจความสำคัญในไม่กี่ประโยค</li>
-    <li><b>ฝึกทำ</b>: โจทย์ระดับ ★ ถึง ★★★ ถ้าตอบผิดครั้งแรกจะได้<i>คำใบ้</i> ถ้าตอบผิดครั้งที่สองจะเห็น<i>วิธีทำ</i> แล้วลองทำใหม่ได้ เด็ก ๆ กด "สอนวิธีทำหน่อย" ได้ทุกเมื่อ</li>
-    <li><b>ดาว</b>: ได้รับในแต่ละเรื่อง (★★★ เมื่อได้ร้อยละ 90 ขึ้นไป โดยคำตอบที่ถูกตั้งแต่ครั้งแรกมีน้ำหนักมากที่สุด) ความก้าวหน้าบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น ไม่มีการส่งข้อมูลไปที่ใด</li>
+    <li><b>ฝึกทำ</b>: โจทย์แบ่งเป็นระดับอุ่นเครื่อง ฝึกฝน และท้าทาย ถ้าตอบผิดครั้งแรกจะได้<i>คำใบ้</i> ถ้าตอบผิดครั้งที่สองด้วยคำตอบที่ต่างจากเดิมจะเห็น<i>วิธีทำ</i> แล้วลองทำใหม่ได้ เด็ก ๆ กด "สอนวิธีทำหน่อย" ได้ทุกเมื่อ</li>
+    <li><b>ดาว</b>: ได้รับในแต่ละเรื่องจากข้อที่ทำได้ (★★★ เมื่อได้ร้อยละ 90 ขึ้นไป โดยข้อที่ถูกตั้งแต่ครั้งแรกมีน้ำหนักมากที่สุด) การเปิดดูวิธีทำไม่ได้ดาว ส่วนข้อที่ทำได้หลังดูคำใบ้หรือวิธีทำจะนับแยกเป็น "มีตัวช่วย" ดาวมีไว้ให้กำลังใจ ไม่ใช่การประเมินผล ถ้าอยากรู้ว่าเด็กเข้าใจหรือไม่ ให้เด็กอธิบายคำตอบ หรือลองทำโจทย์คล้ายกันที่เปลี่ยนตัวเลข ความก้าวหน้าบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น ไม่มีการส่งข้อมูลไปที่ใด และเด็กที่ใช้อุปกรณ์เดียวกันจะใช้บันทึกร่วมกัน</li>
   </ul>
   <h3>ความสอดคล้องกับหลักสูตร</h3>
   <p>เนื้อหาแต่ละเรื่องเทียบกับกลุ่มสาระการเรียนรู้คณิตศาสตร์ใน<b>หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พุทธศักราช 2551 (ฉบับปรับปรุง พ.ศ. 2560)</b> และตัวชี้วัดชั้นปีของ สสวท. ระดับ ป.1 ถึง ป.6 ได้แก่ สาระจำนวนและพีชคณิต สาระการวัดและเรขาคณิต และสาระสถิติ</p>
   <p>หลายหน้าเป็น<b>เนื้อหาเสริม</b> ที่นำความรู้ของชั้นนั้นมาใช้กับโจทย์ที่ไม่ใช่แบบฝึกทั่วไป บางเรื่องตั้งใจให้<b>เกินหลักสูตรประถม</b>สำหรับนักเรียนที่สนใจ เช่น จำนวนลบและเลขยกกำลัง (ม.1) ทศนิยมซ้ำ ปริมาตรทรงกระบอกและกรวย การจัดเรียง หลักรังนกพิราบ และโจทย์เข็มนาฬิกา บางเนื้อหาอยู่คนละชั้นกับหลักสูตรไทย (เช่น เรื่องเงินเริ่มเรียนใน ป.3) ทุกเรื่องมีกล่อง "บันทึกสำหรับผู้ปกครองและครู" ที่บอกว่าเนื้อหาอยู่ตรงไหนของหลักสูตร ข้อผิดพลาดที่พบบ่อย และเคล็ดลับ ตารางเทียบรายเรื่องทั้งหมดอยู่ใน <a href="${CURR_DOC}" rel="noopener">docs/CURRICULUM-ALIGNMENT.md</a></p>
   <h3>การพิมพ์คำตอบ</h3>
-  <p>ช่องคำตอบรับจำนวนนับ ทศนิยม (<code>0.625</code>) เศษส่วน (<code>7/4</code>) จำนวนคละ (<code>1 3/4</code>) และจำนวนลบ (<code>-5</code>) เศษส่วนต้องเป็น<b>เศษส่วนอย่างต่ำ</b> ถ้าพิมพ์เศษส่วนที่มีค่าเท่ากันแต่ยังไม่ทอนเป็นอย่างต่ำ เช่น <code>10/24</code> ระบบจะเตือนเบา ๆ ให้ทอนก่อน หน่วย เช่น <code>cm</code> <code>บาท</code> หรือ <code>นาที</code> จะถูกละไว้ คำตอบจึงตรวจได้เหมือนกันทั้งภาษาอังกฤษและภาษาไทย ให้พิมพ์ตัวเลขด้วยเลขอารบิก (0 ถึง 9)</p>
+  <p>ช่องคำตอบรับจำนวนนับ ทศนิยม (<code>0.625</code>) เศษส่วน (<code>7/4</code>) จำนวนคละ (<code>1 3/4</code>) และจำนวนลบ (<code>-5</code>) เศษส่วนต้องเป็น<b>เศษส่วนอย่างต่ำ</b> ถ้าพิมพ์เศษส่วนที่มีค่าเท่ากันแต่ยังไม่ทอนเป็นอย่างต่ำ เช่น <code>10/24</code> ระบบจะเตือนเบา ๆ ให้ทอนก่อน ไม่ต้องพิมพ์หน่วยก็ได้ แต่ถ้าพิมพ์หน่วย จะเป็นภาษาไทยหรือภาษาอังกฤษก็ได้ ต้องเป็นหน่วยที่โจทย์ถาม เช่น <code>80 กก.</code> ใช้ตอบความยาวเป็นเซนติเมตรไม่ได้ พิมพ์ด้วยเลขอารบิก (0 ถึง 9) จะสะดวกที่สุด แต่ใช้เลขไทยก็ได้</p>
   <h3>ที่มาและสัญญาอนุญาต</h3>
   <p>TH Maths Thinkers ดัดแปลงจาก <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a> ของ ComputingSG ซึ่งเป็นเว็บไซต์ของสิงคโปร์สำหรับชั้นประถม 1 ถึงมัธยม 1 ผ่านฉบับมาเลเซีย หน้าประถม 1 ถึง 6 ได้รับการปรับให้เข้ากับบริบทไทยและแปลเป็นภาษาไทย ลำดับเรื่องในแต่ละชั้นอิงตามสารบัญของหนังสือฝึกการคิดทางคณิตศาสตร์เล่มหนึ่ง โดยไม่ได้คัดลอกข้อความหรือภาพจากหนังสือเหล่านั้น <b>ภาพประกอบฉากสร้างด้วย AI</b> ส่วนช้างน้อยและแผนภาพคณิตศาสตร์ทั้งหมดเขียนด้วยโค้ด SVG และวาดให้ตรงกับตัวเลขในโจทย์ทุกข้อ เนื้อหาและภาพประกอบเผยแพร่ภายใต้สัญญาอนุญาต <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a> ส่วนโค้ดใช้สัญญาอนุญาต MIT</p>
   <p class="note">พบข้อผิดพลาดหรือมีข้อเสนอแนะ? บอกเราได้ที่<a href="${ISSUES}" rel="noopener">หน้าโครงการบน GitHub</a></p>`;

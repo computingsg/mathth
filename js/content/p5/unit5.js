@@ -94,7 +94,7 @@ const t15 = {
       solution: ['Going: 800 m is halfway, so halfway through 0–20 min: <b>10 minutes</b>.', 'Returning (30 to 40 min): he is halfway home at <b>35 minutes</b>.'] },
     { id: 'h', level: 3, type: 'blanks', prompt: 'Bank cycles from home to the National Science Museum, <b>4500 m</b> away, at 150 m/min. <b>10 minutes</b> later his dad drives the same route at 450 m/min. When and where does Dad catch up?',
       art: graph([{ pts: RAVI, color: '#0f9d94', label: 'Bank', lp: 1, dx: -50, dy: -10 }, { pts: DAD, color: '#ff6b5b', label: 'Dad', lp: 1, dx: 6, dy: 12 }], { xmax: 30, ymax: 4500, xstep: 5, ystep: 500, label: 'Graph of Bank and his dad' }),
-      template: '{0} minutes after Bank leaves, {1} m from home', blanks: [{ answer: 15, label: 'time' }, { answer: 2250, label: 'distance' }],
+      template: '{0} minutes after Bank leaves, {1} m from home', blanks: [{ answer: 15, unit: 'min', label: 'time' }, { answer: 2250, label: 'distance' }],
       hint: 'When Dad starts, Bank is 10 × 150 m ahead. Dad gains 450 − 150 m per minute.',
       solution: ['Head start: 10 × 150 = 1500 m.', 'Dad gains 300 m/min: 1500 ÷ 300 = 5 min.', 'Catch-up at 10 + 5 = <b>15 minutes</b>, at 15 × 150 = <b>2250 m</b> from home.'] },
     { id: 'i', level: 3, type: 'blanks', prompt: 'Fatimah and Ami walk back and forth along a <b>60 m</b> covered walkway at school, starting at <b>opposite ends</b> at the same time. Fatimah walks at <b>1.5 m/s</b> and Ami at <b>1 m/s</b>, and they turn around instantly at each end. How many times do they meet <b>face to face</b> (walking towards each other) in the first <b>100 seconds</b>?',
