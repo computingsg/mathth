@@ -71,7 +71,7 @@ possible, and checks that each puzzle has exactly one solution. A few money ques
 believable baht prices; their verify scripts were updated with them.
 
 ## English and Thai
-The **EN | ไทย** switch in the top bar saves the choice in `localStorage` (`mmt-lang`) and reloads the page; a link with
+The **EN | ไทย** switch in the top bar saves the choice in `localStorage` (`thmt-lang`) and reloads the page; a link with
 `?lang=th` (or `?lang=en`) sets it once. `<html lang>` is `en` or `th`. Thai text uses Mitr (headings) and Noto Sans
 Thai Looped (body) from Google Fonts. Answer checking is the same in both languages: numbers never change, Thai digits
 (๐–๙) are read as 0–9, and the answer parser ignores units such as `฿`, `baht`, `บาท`, `ซม.`, `กก.` and `นาที`.

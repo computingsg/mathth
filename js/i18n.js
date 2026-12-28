@@ -1,14 +1,15 @@
 // Language: English (default) or Thai (ภาษาไทย).
-//  - The choice is kept in localStorage ('mmt-lang'); ?lang=th or ?lang=en in the URL sets it once.
+//  - The choice is kept in localStorage ('thmt-lang'); ?lang=th or ?lang=en in the URL sets it once.
 //  - t(english, ...args) returns the Thai version of a UI string in Thai mode ({0}, {1} are filled from args).
 //  - Catalog titles and blurbs: i18n/th/catalog.json (English → Thai), applied once at startup.
-//  - Topic content: js/i18n/th/<level>.json (built by tools/i18n/build.mjs), applied to a topic just before it is shown.
+//  - Topic content: js/i18n/th/topics/<topic id>.json (built by tools/i18n/build.mjs), applied to a topic just before it is shown.
 //    Each entry is "<topicId>|<path>": [hash of the English, BM]; a stale or missing entry leaves the English in place.
 //  - Words inside drawings: js/i18n/th/labels.json (English label → Thai), applied at the same time by js/labels.js.
-import { labelTopic } from './labels.js?v=20261228b';
+import { labelTopic } from './labels.js?v=20261228c';
 import { walk, hash } from './walk.js';
 
-const KEY = 'mmt-lang';
+const KEY = 'thmt-lang';
+const OLD_KEY = 'mmt-lang'; // shared with the Malaysian site until December 2026
 const browser = typeof window !== 'undefined' && typeof document !== 'undefined';
 function detect() {
   if (!browser) return 'en';
@@ -22,7 +23,12 @@ function detect() {
       history.replaceState(null, '', u.pathname + u.search + u.hash);
     }
   } catch { /* old browser */ }
-  if (!lang) { try { lang = localStorage.getItem(KEY); } catch { /* private mode */ } }
+  if (!lang) {
+    try {
+      lang = localStorage.getItem(KEY);
+      if (!lang && localStorage.getItem(OLD_KEY) === 'th') localStorage.setItem(KEY, lang = 'th'); // a reader who chose Thai before then
+    } catch { /* private mode */ }
+  }
   return lang === 'th' ? 'th' : 'en';
 }
 export const LANG = detect();
@@ -109,6 +115,7 @@ export const TH = {
   'Choose a grade': 'เลือกชั้น',
   'All grades': 'ทุกชั้น',
   'Loading…': 'กำลังโหลด…',
+  'Other countries: {0}': 'ประเทศอื่น ๆ: {0}',
   'This page did not load. Check the internet connection, then try again.': 'โหลดหน้านี้ไม่ได้ ตรวจดูอินเทอร์เน็ต แล้วลองใหม่อีกครั้ง',
   'Try again': 'ลองใหม่',
   // lists
