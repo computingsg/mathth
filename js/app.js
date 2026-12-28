@@ -12,8 +12,10 @@ import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=
 import { t as tr, isTh, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261229a';
 import * as A from './art.js';
 import { mountNumberNote } from './numbers.js?v=20261229a';
+import { mountWide } from './wide.js?v=20261229c';
 
 const main = document.getElementById('main');
+mountWide(main, tr);
 const SITE = 'TH Maths Thinkers';
 
 // Levels: #/ is the all-levels index; each level has its own home (#/p1 … #/p6). Topic links (#/t/id) work from anywhere.

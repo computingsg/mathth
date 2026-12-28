@@ -282,6 +282,7 @@ export const TH = {
   'I cannot read {box}. Type just the number, like <b>12</b>, <b>0.5</b> or <b>3/4</b>.': 'อ่าน{box}ไม่ออก ให้พิมพ์เฉพาะตัวเลข เช่น <b>12</b>, <b>0.5</b> หรือ <b>3/4</b>',
   'I cannot read that answer. Look at the example under the box.': 'อ่านคำตอบนี้ไม่ออก ดูตัวอย่างใต้ช่องคำตอบ',
   'I cannot read {box}. Look at the example under the boxes.': 'อ่าน{box}ไม่ออก ดูตัวอย่างใต้ช่องคำตอบ',
+  'Slide sideways to see the rest': 'เลื่อนไปด้านข้างเพื่อดูส่วนที่เหลือ',
   'How to type numbers': 'วิธีพิมพ์ตัวเลข',
   'Type a whole number with digits only. Leave out any comma, point or space you see inside a big number.': 'พิมพ์จำนวนนับด้วยตัวเลขเท่านั้น ไม่ต้องใส่จุลภาค จุด หรือเว้นวรรคที่เห็นในจำนวนที่มีหลายหลัก',
   'Accepted': 'พิมพ์แบบนี้ได้',
