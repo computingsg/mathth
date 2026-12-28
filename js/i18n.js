@@ -5,7 +5,7 @@
 //  - Topic content: js/i18n/th/topics/<topic id>.json (built by tools/i18n/build.mjs), applied to a topic just before it is shown.
 //    Each entry is "<topicId>|<path>": [hash of the English, BM]; a stale or missing entry leaves the English in place.
 //  - Words inside drawings: js/i18n/th/labels.json (English label → Thai), applied at the same time by js/labels.js.
-import { labelTopic } from './labels.js?v=20261228c';
+import { labelTopic } from './labels.js?v=20261229a';
 import { walk, hash } from './walk.js';
 
 const KEY = 'thmt-lang';
@@ -282,6 +282,17 @@ export const TH = {
   'I cannot read {box}. Type just the number, like <b>12</b>, <b>0.5</b> or <b>3/4</b>.': 'อ่าน{box}ไม่ออก ให้พิมพ์เฉพาะตัวเลข เช่น <b>12</b>, <b>0.5</b> หรือ <b>3/4</b>',
   'I cannot read that answer. Look at the example under the box.': 'อ่านคำตอบนี้ไม่ออก ดูตัวอย่างใต้ช่องคำตอบ',
   'I cannot read {box}. Look at the example under the boxes.': 'อ่าน{box}ไม่ออก ดูตัวอย่างใต้ช่องคำตอบ',
+  'How to type numbers': 'วิธีพิมพ์ตัวเลข',
+  'Type a whole number with digits only. Leave out any comma, point or space you see inside a big number.': 'พิมพ์จำนวนนับด้วยตัวเลขเท่านั้น ไม่ต้องใส่จุลภาค จุด หรือเว้นวรรคที่เห็นในจำนวนที่มีหลายหลัก',
+  'Accepted': 'พิมพ์แบบนี้ได้',
+  'Not accepted': 'พิมพ์แบบนี้ไม่ได้',
+  'Whole number': 'จำนวนนับ',
+  'Decimal': 'ทศนิยม',
+  'Fraction': 'เศษส่วน',
+  'In a decimal, a point and a comma both work: <b>0.5</b> and <b>0,5</b> are the same.': 'ทศนิยมใช้จุดหรือจุลภาคก็ได้ <b>0.5</b> กับ <b>0,5</b> คือจำนวนเดียวกัน',
+  'A fraction must be in its simplest form.': 'เศษส่วนต้องเป็นเศษส่วนอย่างต่ำ',
+  'Check how you typed the number. Type <b>20000</b>, not <b>20,000</b>, <b>20.000</b> or <b>20 000</b>.': 'ตรวจดูวิธีพิมพ์ตัวเลข ให้พิมพ์ <b>20000</b> ไม่ใช่ <b>20,000</b>, <b>20.000</b> หรือ <b>20 000</b>',
+  'Check how you typed {box}. Type <b>20000</b>, not <b>20,000</b>, <b>20.000</b> or <b>20 000</b>.': 'ตรวจดูวิธีพิมพ์{box} ให้พิมพ์ <b>20000</b> ไม่ใช่ <b>20,000</b>, <b>20.000</b> หรือ <b>20 000</b>',
   '{box} is right.': '{box} ถูกแล้ว',
   'Answer {n}': 'คำตอบที่ {n}',
   '<b>Hint:</b> {0}': '<b>คำใบ้:</b> {0}',

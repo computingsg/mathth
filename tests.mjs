@@ -57,7 +57,7 @@ pc.push([{ kind: 'set', answer: [3, 5] }, '5 or 3', true], [{ kind: 'set', answe
   [{ kind: 'pair', answer: [2, -1] }, '(2, −1)', true], [{ kind: 'pair', answer: [2, -1] }, '(-1, 2)', false],
   [{ kind: 'ineq', answer: 'm<2' }, '2>m', true], [{ kind: 'ineq', answer: 'm<2' }, 'm<=2', false], [{ kind: 'ineq', answer: '-1<=x<3' }, '-1 ≤ x < 3', true],
   [{ kind: 'expr', answer: '3x-4' }, '-(4-3x)', true], [{ kind: 'expr', answer: '3x-4', simplified: true }, '-(4-3x)', false], [{ kind: 'expr', answer: '3x-4' }, '3x+4', false]);
-pc.push([{ answer: 25 }, '2,5', false], [{ answer: 1200 }, '1,200', true], [{ answer: 1200 }, '12,00', false], [{ answer: 1234567.5 }, '฿1,234,567.5', true], [{ answer: 1200 }, '๑,๒๐๐ บาท', true],
+pc.push([{ answer: 25 }, '2,5', false], [{ answer: 1200 }, '1,200', false], [{ answer: 1200 }, '12,00', false], [{ answer: 1234567.5 }, '฿1,234,567.5', false], [{ answer: 1200 }, '๑,๒๐๐ บาท', false],
   [{ answer: 1200 }, '1,2000', false], [{ kind: 'pair', answer: [2, 5] }, '2,5', true], [{ kind: 'set', answer: [2, 5] }, '2,5', true]);
 for (const [b, v, exp] of pc) if (checkBlank(b, v) !== exp) { bad++; console.log('PARSER FAIL', b, v); }
 // ----- marking: what is said about a wrong answer -----
@@ -90,7 +90,7 @@ const marks = [
   ['{0} ตร.ซม.', one(12), ['12 ตารางเซนติเมตร'], '', '', '', ''], ['{0} cm²', one(12), ['12 ตร. ซม.'], '', '', '', ''], ['{0} cm²', one(12), ['12 ซม.'], 'nearly', 'unit', 'cm²', ''], ['{0} ซม.', one(12), ['12 cm²'], 'nearly', 'unit', 'cm', ''],
   ['{0} กม./ชม.', one(60), ['60 km/h'], '', '', '', ''], ['{0} km/h', one(60), ['60 กม. / ชม.'], '', '', '', ''], ['{0} ชั่วโมง', one(3), ['3 ชม.'], '', '', '', ''], ['{0} ชั่วโมง', one(3), ['3 นาที'], 'nearly', 'unit', 'hours', ''],
   ['{0} ขีด', one(5), ['5 กก.'], 'nearly', 'unit', 'khit', ''], ['{0} square wa', one(5), ['5 ตารางวา'], '', '', '', ''], ['{0} ไร่', one(5), ['5 งาน'], 'nearly', 'unit', 'rai', ''],
-  ['{0} คนที่มาโรงเรียน', one(20), ['๒๐ คน'], '', '', '', ''], ['{0} คน', one(20), ['20 ตัว'], 'entry', 'syntax', 'just the number', ''], ['{0}', one(0.5), ['๒/๔'], 'nearly', 'form', 'simplest form', ''], ['{0}', one(25), ['2,5'], 'entry', 'syntax', 'cannot read', ''],
+  ['{0} คนที่มาโรงเรียน', one(20), ['๒๐ คน'], '', '', '', ''], ['{0} คน', one(20), ['20 ตัว'], 'entry', 'syntax', 'just the number', ''], ['{0}', one(0.5), ['๒/๔'], 'nearly', 'form', 'simplest form', ''], ['{0}', one(25), ['2,5'], 'value', 'value', '', ''],
   ['{0} G: {1}', [{ answer: 1 }, { answer: 2 }], ['1 g', '2'], 'nearly', 'unit,', 'does not use', ''],
   ['{0}', [{ kind: 'expr', answer: '3x-4', simplified: true }], ['-(4-3x)'], 'nearly', 'brackets', 'brackets', ''],
 ];
@@ -151,6 +151,16 @@ for (const [tpl, want] of [['{0} cm<br>{1} kg', ['cm', 'kg']], ['Length = {0}<br
 {
   const { execFileSync } = await import('child_process');
   try { execFileSync(process.execPath, [new URL('./tools/summary.mjs', import.meta.url).pathname, '--check']); } catch (e) { bad++; console.log('FAIL', String(e.stdout || e).trim()); }
+}
+// ----- typing numbers (js/numbers.js): digits only in a big number, a point or a comma in a decimal -----
+{
+  const { diagnoseBlank } = await import('./js/marking.js');
+  const no = [[20000, '20,000'], [20000, '20.000'], [20000, '20 000'], [20000, '20\u00a0000'], [20, '20.000'], [1250000, '1.250.000'], [1250000, '1,250,000'], [1125, '1,125'], [1125, '1.125'], [1250.5, '1,250.5'], [1250.5, '1.250,5'], [400, '1,200/3'], [-20000, '-20,000']];
+  const yes = [[20000, '20000'], [0.5, '0,5'], [0.5, '0.5'], [-0.5, '-0,5'], [0.625, '0,625'], [1.125, '1,125'], [1.125, '1.125'], [1250.5, '1250,5'], [1250.5, '1250.5'], [0.75, '3/4'], [1.75, '1 3/4']];
+  for (const [answer, v] of no) if (diagnoseBlank({ answer }, v) !== 'sep') { bad++; console.log('TYPING FAIL', answer, v, 'should ask for digits only'); }
+  for (const [answer, v] of yes) if (diagnoseBlank({ answer }, v) !== '') { bad++; console.log('TYPING FAIL', answer, v, 'should be accepted'); }
+  for (const [answer, v] of [[25, '2,5'], [625, '0,625'], [125, '12,5'], [7, '20,5']]) if (checkBlank({ answer }, v)) { bad++; console.log('TYPING FAIL', answer, v, 'should be wrong'); }
+  for (const [answer, v, ok] of [[[2, 5], '2,5', true], [[2, 500], '2,500', true], [[2026, 2027], '2026 or 2027', true], [[2026, 2027], '2,026 or 2,027', false], [[2026, 2027], '2.026 or 2.027', false]]) if (checkBlank({ kind: 'set', answer }, v) !== ok) { bad++; console.log('TYPING FAIL set', answer, v); }
 }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);

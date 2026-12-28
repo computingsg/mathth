@@ -6,11 +6,12 @@ import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS, loadTopic, isLoaded } from './content/load.js';
 import { fmt } from './format.js';
-import { renderQuestion } from './engine.js?v=20261228c';
-import { sectionNav, clearSectionNav } from './lesson.js?v=20261228c';
-import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261228c';
-import { t as tr, isTh, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261228c';
+import { renderQuestion } from './engine.js?v=20261229a';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261229a';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261229a';
+import { t as tr, isTh, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261229a';
 import * as A from './art.js';
+import { mountNumberNote } from './numbers.js?v=20261229a';
 
 const main = document.getElementById('main');
 const SITE = 'TH Maths Thinkers';
@@ -279,6 +280,7 @@ function renderTopic(id) {
     main.querySelector('#resetT').onclick = () => { if (confirm(tr('Clear your answers for this topic?'))) { resetTopic(t.id); renderTopic(id); } };
   };
   t.practice.forEach((q, k) => ql.append(renderQuestion(q, k + 1, t.id, update)));
+  mountNumberNote(main, tr);
   update();
   // links that stay in view; the last one goes to the question the pupil is working on
   sectionNav(main, [
@@ -334,7 +336,7 @@ const ABOUT_EN = `
   <p>The topics are mapped to the mathematics learning area of Thailand's <b>Basic Education Core Curriculum B.E. 2551 (revised B.E. 2560)</b>, with the IPST grade-level indicators for Prathom 1 to 6: number and algebra; measurement and geometry; and statistics.</p>
   <p>Many pages are <b>enrichment</b>: they use the grade's content in non-routine problems. Some go <b>beyond the primary curriculum</b> on purpose for curious pupils, for example negative numbers and powers (Mathayom 1), recurring decimals, the volume of cylinders and cones, arrangements, the pigeonhole principle and clock-hand problems. Some content also sits in a different grade in Thailand (for example, money is first taught in Prathom 3). Each topic has a "Notes for parents &amp; teachers" box saying where it fits, common mistakes and a tip. The full topic-by-topic map is in <a href="${CURR_DOC}" rel="noopener">docs/CURRICULUM-ALIGNMENT.md</a>.</p>
   <h3>Typing answers</h3>
-  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. You can leave the unit out. If your child types one, in English or in Thai, it must be the unit the question asks for, so <code>80 kg</code> is not accepted for a length in centimetres. Ordinary digits (0 to 9) are easiest, and Thai digits work too.</p>
+  <p>Answer boxes accept whole numbers, decimals (<code>0.625</code>), fractions (<code>7/4</code>), mixed numbers (<code>1 3/4</code>) and negative numbers (<code>-5</code>). Whole numbers are typed with digits only: <code>20000</code>, not <code>20,000</code>, <code>20.000</code> or <code>20 000</code>. A decimal can have a point or a comma (<code>0.5</code> or <code>0,5</code>). Fractions must be in their <b>simplest form</b>: an equal but unsimplified fraction such as <code>10/24</code> gets a gentle "simplify it" nudge. You can leave the unit out. If your child types one, in English or in Thai, it must be the unit the question asks for, so <code>80 kg</code> is not accepted for a length in centimetres. Ordinary digits (0 to 9) are easiest, and Thai digits work too.</p>
   <h3>Credits and licence</h3>
   <p>TH Maths Thinkers is adapted from <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a> by ComputingSG, a Singapore site for Primary 1 to Secondary 1, by way of its Malaysian edition. Its Primary 1 to 6 pages were localised for Thailand and translated into Thai. Each level's topic sequence follows the contents list of a maths-thinking workbook; no text or images from those books are reproduced. The <b>scene illustrations are AI-generated</b>; Chang Noi and all maths diagrams are hand-coded SVG, and every diagram is drawn to match the numbers in its question. Content and illustrations are shared under <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a>; the code is MIT.</p>
   <p class="note">Spotted a mistake or have an idea? Let us know via the <a href="${ISSUES}" rel="noopener">GitHub project page</a>.</p>`;
@@ -354,7 +356,7 @@ const ABOUT_TH = `
   <p>เนื้อหาแต่ละเรื่องเทียบกับกลุ่มสาระการเรียนรู้คณิตศาสตร์ใน<b>หลักสูตรแกนกลางการศึกษาขั้นพื้นฐาน พุทธศักราช 2551 (ฉบับปรับปรุง พ.ศ. 2560)</b> และตัวชี้วัดชั้นปีของ สสวท. ระดับ ป.1 ถึง ป.6 ได้แก่ สาระจำนวนและพีชคณิต สาระการวัดและเรขาคณิต และสาระสถิติ</p>
   <p>หลายหน้าเป็น<b>เนื้อหาเสริม</b> ที่นำความรู้ของชั้นนั้นมาใช้กับโจทย์ที่ไม่ใช่แบบฝึกทั่วไป บางเรื่องตั้งใจให้<b>เกินหลักสูตรประถม</b>สำหรับนักเรียนที่สนใจ เช่น จำนวนลบและเลขยกกำลัง (ม.1) ทศนิยมซ้ำ ปริมาตรทรงกระบอกและกรวย การจัดเรียง หลักรังนกพิราบ และโจทย์เข็มนาฬิกา บางเนื้อหาอยู่คนละชั้นกับหลักสูตรไทย (เช่น เรื่องเงินเริ่มเรียนใน ป.3) ทุกเรื่องมีกล่อง "บันทึกสำหรับผู้ปกครองและครู" ที่บอกว่าเนื้อหาอยู่ตรงไหนของหลักสูตร ข้อผิดพลาดที่พบบ่อย และเคล็ดลับ ตารางเทียบรายเรื่องทั้งหมดอยู่ใน <a href="${CURR_DOC}" rel="noopener">docs/CURRICULUM-ALIGNMENT.md</a></p>
   <h3>การพิมพ์คำตอบ</h3>
-  <p>ช่องคำตอบรับจำนวนนับ ทศนิยม (<code>0.625</code>) เศษส่วน (<code>7/4</code>) จำนวนคละ (<code>1 3/4</code>) และจำนวนลบ (<code>-5</code>) เศษส่วนต้องเป็น<b>เศษส่วนอย่างต่ำ</b> ถ้าพิมพ์เศษส่วนที่มีค่าเท่ากันแต่ยังไม่ทอนเป็นอย่างต่ำ เช่น <code>10/24</code> ระบบจะเตือนเบา ๆ ให้ทอนก่อน ไม่ต้องพิมพ์หน่วยก็ได้ แต่ถ้าพิมพ์หน่วย จะเป็นภาษาไทยหรือภาษาอังกฤษก็ได้ ต้องเป็นหน่วยที่โจทย์ถาม เช่น <code>80 กก.</code> ใช้ตอบความยาวเป็นเซนติเมตรไม่ได้ พิมพ์ด้วยเลขอารบิก (0 ถึง 9) จะสะดวกที่สุด แต่ใช้เลขไทยก็ได้</p>
+  <p>ช่องคำตอบรับจำนวนนับ ทศนิยม (<code>0.625</code>) เศษส่วน (<code>7/4</code>) จำนวนคละ (<code>1 3/4</code>) และจำนวนลบ (<code>-5</code>) จำนวนนับให้พิมพ์ด้วยตัวเลขเท่านั้น คือ <code>20000</code> ไม่ใช่ <code>20,000</code>, <code>20.000</code> หรือ <code>20 000</code> ส่วนทศนิยมใช้จุดหรือจุลภาคก็ได้ (<code>0.5</code> หรือ <code>0,5</code>) เศษส่วนต้องเป็น<b>เศษส่วนอย่างต่ำ</b> ถ้าพิมพ์เศษส่วนที่มีค่าเท่ากันแต่ยังไม่ทอนเป็นอย่างต่ำ เช่น <code>10/24</code> ระบบจะเตือนเบา ๆ ให้ทอนก่อน ไม่ต้องพิมพ์หน่วยก็ได้ แต่ถ้าพิมพ์หน่วย จะเป็นภาษาไทยหรือภาษาอังกฤษก็ได้ ต้องเป็นหน่วยที่โจทย์ถาม เช่น <code>80 กก.</code> ใช้ตอบความยาวเป็นเซนติเมตรไม่ได้ พิมพ์ด้วยเลขอารบิก (0 ถึง 9) จะสะดวกที่สุด แต่ใช้เลขไทยก็ได้</p>
   <h3>ที่มาและสัญญาอนุญาต</h3>
   <p>TH Maths Thinkers ดัดแปลงจาก <a href="${ORIGINAL}" rel="noopener">SG Maths Thinkers</a> ของ ComputingSG ซึ่งเป็นเว็บไซต์ของสิงคโปร์สำหรับชั้นประถม 1 ถึงมัธยม 1 ผ่านฉบับมาเลเซีย หน้าประถม 1 ถึง 6 ได้รับการปรับให้เข้ากับบริบทไทยและแปลเป็นภาษาไทย ลำดับเรื่องในแต่ละชั้นอิงตามสารบัญของหนังสือฝึกการคิดทางคณิตศาสตร์เล่มหนึ่ง โดยไม่ได้คัดลอกข้อความหรือภาพจากหนังสือเหล่านั้น <b>ภาพประกอบฉากสร้างด้วย AI</b> ส่วนช้างน้อยและแผนภาพคณิตศาสตร์ทั้งหมดเขียนด้วยโค้ด SVG และวาดให้ตรงกับตัวเลขในโจทย์ทุกข้อ เนื้อหาและภาพประกอบเผยแพร่ภายใต้สัญญาอนุญาต <a href="${LICENCE}" rel="noopener">CC BY-NC-SA 4.0</a> ส่วนโค้ดใช้สัญญาอนุญาต MIT</p>
   <p class="note">พบข้อผิดพลาดหรือมีข้อเสนอแนะ? บอกเราได้ที่<a href="${ISSUES}" rel="noopener">หน้าโครงการบน GitHub</a></p>`;
