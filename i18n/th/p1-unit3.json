@@ -47,7 +47,7 @@
  "p1t07|practice.5.options.1": "18 − 9 &lt; 10",
  "p1t07|practice.5.options.3": "12 − 4 &gt; 9",
  "p1t07|practice.5.hint": "หาค่าข้างซ้ายของแต่ละข้อ",
- "p1t07|practice.5.solution.0": "6 + 7 = 13 ไม่มากกว่า 14 5 + 5 = 10 ไม่ใช่ 11 12 − 4 = 8 ไม่มากกว่า 9",
+ "p1t07|practice.5.solution.0": "6 + 7 = 13 ไม่มากกว่า 14, 5 + 5 = 10 ไม่ใช่ 11, 12 − 4 = 8 ไม่มากกว่า 9",
  "p1t07|practice.5.solution.1": "18 − 9 = 9 และ <b>9 &lt; 10</b> ✓",
  "p1t07|practice.6.prompt": "เติม + หรือ −",
  "p1t07|practice.6.blanks.0.label": "เครื่องหมายแรก",

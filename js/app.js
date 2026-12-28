@@ -12,9 +12,11 @@ import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=
 import { t as tr, isTh, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261229a';
 import * as A from './art.js';
 import { mountNumberNote } from './numbers.js?v=20261229a';
+import { fitLabels } from './fit.js';
 import { mountWide } from './wide.js?v=20261229c';
 
 const main = document.getElementById('main');
+fitLabels(main);
 mountWide(main, tr);
 const SITE = 'TH Maths Thinkers';
 
@@ -58,7 +60,7 @@ function shell() {
   nav.append(box);
   const foot = document.querySelector('.foot');
   foot.innerHTML = `<p>${tr('Free maths-thinking practice for Thai pupils from Prathom 1 to Prathom 6, built on the Thai Basic Education Core Curriculum. Questions and stories are set in Thailand. Scene illustrations are AI-generated; Chang Noi and all maths diagrams are hand-drawn SVG.')}</p>
-  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://github.com/computingsg/mathsg" rel="noopener">SG Maths Thinkers</a>')}</p>
+  <p>${tr('Adapted from {0} by ComputingSG · Progress is saved on this device only.', '<a href="https://computing.sg/mathsg/" rel="noopener">SG Maths Thinkers</a>')}</p>
   <p>${tr('Other countries: {0}', '<a href="https://computing.sg/aseanmath/">Maths Thinkers around ASEAN</a>')}</p>`;
 }
 shell();
@@ -319,7 +321,7 @@ function renderProgress() {
 // ---------- For parents & teachers (English and Thai versions) ----------
 const PISA_LINK = 'https://www.khaosodenglish.com/news/2026/09/18/thai-students-improve-in-pisa-2025-but-remain-below-oecd-average/';
 const CURR_DOC = 'https://github.com/computingsg/mathth/blob/main/docs/CURRICULUM-ALIGNMENT.md';
-const ORIGINAL = 'https://github.com/computingsg/mathsg';
+const ORIGINAL = 'https://computing.sg/mathsg/';
 const LICENCE = 'https://creativecommons.org/licenses/by-nc-sa/4.0/';
 const ISSUES = 'https://github.com/computingsg/mathth/issues';
 const ABOUT_EN = `

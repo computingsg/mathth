@@ -3,7 +3,7 @@
 Free, interactive maths-thinking practice for Thai pupils from Prathom 1 to Prathom 6 (ป.1–ป.6), mapped to the
 mathematics indicators of Thailand's Basic Education Core Curriculum (B.E. 2551, revised B.E. 2560). In English, with a
 full **Thai (ภาษาไทย)** toggle on every page.
-**Live site:** https://computingsg.github.io/mathth/ (once GitHub Pages is switched on; the home page lists every grade)
+**Live site:** https://computing.sg/mathth/ (the home page lists every grade)
 
 - 🔍 **Let's Explore** (มาสำรวจกัน): worked examples revealed one step at a time
 - 💡 **Remember** (จำไว้นะ): the key ideas in a few sentences
