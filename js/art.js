@@ -5,8 +5,9 @@ const S = `stroke="${INK}" stroke-width="3" stroke-linejoin="round" stroke-linec
 let uid = 0;
 const limb = (d, c, w = 10) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 5}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
 const id = p => `${p}${++uid}`;
+// Without a label the drawing is decoration, and screen readers skip it.
 export const svg = (vb, inner, label = '', extra = '') =>
-  `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}" ${extra}>${label ? `<title>${label}</title>` : ''}${inner}</svg>`;
+  `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'} ${extra}>${label ? `<title>${label}</title>` : ''}${inner}</svg>`;
 
 /* ---------------- Chang Noi the baby Thai elephant (mascot) — grey, pink ears, pha khao ma scarf ---------------- */
 const LN = { skin: '#a3aec0', skinD: '#8592a8', ear: '#f4b9c6', belly: '#e9edf4', cheek: '#ff9b9b', scarf: '#2f6fd6', check: '#e0282e', toe: '#f4f6fb' };

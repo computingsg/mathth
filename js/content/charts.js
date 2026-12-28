@@ -35,7 +35,7 @@ export function picto(rows, { icon, key = '', label, left = 112, data = true } =
     g += `<rect x="4" y="${y}" width="${W - 8}" height="34" rx="8" fill="${i % 2 ? '#fff' : '#eef6fb'}"/>` + T(12, y + 23, name, { size: 16, anchor: 'start' });
     if (n === null) { g += T(left + 14, y + 24, '?', { size: 21, fill: '#c5392a' }); return; }
     for (let k = 0; k < Math.floor(n); k++) g += `<g transform="translate(${left + 13 + k * 27} ${y + 17})">${ic}</g>`;
-    if (n % 1) g += `<svg x="${left + Math.floor(n) * 27}" y="${y + 3}" width="13" height="28" viewBox="-13 -14 13 28">${ic}</svg>`;
+    if (n % 1) g += `<svg aria-hidden="true" x="${left + Math.floor(n) * 27}" y="${y + 3}" width="13" height="28" viewBox="-13 -14 13 28">${ic}</svg>`;
   });
   g += `<path d="M${left - 4} 6 V${rows.length * 38 + 2}" stroke="${INK}" stroke-width="2.5"/>`;
   if (key) g += `<g transform="translate(24 ${H - 20})">${ICON[Array.isArray(icon) ? icon[0] : icon]}</g>` + T(42, H - 14, '= ' + key, { size: 17, anchor: 'start', fill: '#0b7a73' });
