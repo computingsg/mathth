@@ -130,6 +130,12 @@ Rules:
   (not a symbol or letter), add the Thai word to the JS answer as an array, e.g. `answer: ['even', 'คู่', 'จำนวนคู่']`.
   Remove Malay alternatives such as 'genap'.
 
+## Words inside drawings
+The content files draw pictures with `art()` functions, so their labels are not part of `i18n/th/*.json`. They are in
+`js/i18n/th/labels.json` (edit it by hand, there is no build step): the English label with every number written as `#`,
+then the Thai with the same number of `#`, for example `"Tap A: # h": "ก๊อก A: # ชม."`. Keep labels short, because
+the drawing was laid out for the English. `node tools/i18n/test.mjs` lists any label that has no entry.
+
 ## 4. Check, then report
 - `node tests.mjs` must print `0 problems` for your files (another helper may be mid-edit in other files; ignore theirs).
 - Run your level's verify scripts (e.g. `for f in tools/verify/p1/*.py; do python3 $f | tail -1; done`; Prathom 4 files

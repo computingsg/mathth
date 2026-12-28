@@ -6,10 +6,10 @@ import { PARTS as P1_PARTS, UNITS as P1_UNITS } from './content/p1/catalog.js';
 import { PARTS as P2_PARTS, UNITS as P2_UNITS } from './content/p2/catalog.js';
 import { TOPICS } from './content/index.js';
 import { fmt } from './format.js';
-import { renderQuestion } from './engine.js?v=20261224d';
-import { sectionNav, clearSectionNav } from './lesson.js?v=20261224d';
-import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261224d';
-import { t as tr, isTh, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261224d';
+import { renderQuestion } from './engine.js?v=20261228a';
+import { sectionNav, clearSectionNav } from './lesson.js?v=20261228a';
+import { getQ, topicScore, scoreLine, resetTopic, resetAll } from './store.js?v=20261228a';
+import { t as tr, isTh, setLang, artLabel, translateCatalogs, translateTopic, isTranslated } from './i18n.js?v=20261228a';
 import * as A from './art.js';
 
 const main = document.getElementById('main');

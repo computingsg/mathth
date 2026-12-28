@@ -8,8 +8,8 @@ full **Thai (ภาษาไทย)** toggle on every page.
 - 🔍 **Let's Explore** (มาสำรวจกัน): worked examples revealed one step at a time
 - 💡 **Remember** (จำไว้นะ): the key ideas in a few sentences
 - ✏️ **Practise** (ฝึกทำ): questions rated ★ to ★★★ with instant checking, a hint after a wrong first try, and a worked solution after a second wrong try
-- ⭐ **Stars** per topic, saved only in the child's browser (localStorage key `thctmath:v1`; stars from the key this
-  site used to share with its sister editions are copied over once)
+- ⭐ **Stars** per topic, saved only in the child's browser (localStorage key `thctmath:v1`; each country site
+  has its own key, so stars never move between them)
 
 ## Why
 Thailand scored 407 in mathematics in PISA 2025, up 13 points on 2022, but only about 41% of 15-year-olds reached the
@@ -91,7 +91,7 @@ How the Thai text gets to the page:
    fetches that grade's file once, walks the topic with `js/walk.js` and swaps in each string whose English hash still
    matches. A missing, stale or unreachable translation simply stays in English.
 
-Text drawn inside SVG diagrams (labels such as "Snacks & drinks") is not yet translated and shows in English.
+Text drawn inside SVG diagrams (labels such as "Snacks & drinks") is translated from `js/i18n/th/labels.json`.
 See `LOCALISE.md` for the localisation and translation rules.
 
 ## Develop
