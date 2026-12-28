@@ -1,8 +1,8 @@
 // Shared drawings for the "Data and Charts" pages: pictographs, tallies, tables, bar charts and pie charts.
 // Every chart is drawn from the same numbers that tools/verify/stats.py reads, so a picture cannot disagree with its answer.
-import { dataTable } from '../datatable.js?v=20261228a';
+import { dataTable } from '../datatable.js?v=20261228b';
 import { svg, T, INK } from './p5/draw.js';
-import { isTh } from '../i18n.js?v=20261228a';
+import { isTh } from '../i18n.js?v=20261228b';
 
 export const L = (en, th) => (isTh ? th : en);
 export const COL = ['#3dbb6b', '#ffc94a', '#ff6b5b', '#4aa8ff', '#b79bff', '#0f9d94'];

@@ -100,7 +100,7 @@ for (const [template, blanks, typed, kind, whys, has, not] of marks) {
   if (miss) { bad++; console.log(`FAIL marking ${template} ${typed}: ${d.kind} [${d.whys}] ${text}`); }
 }
 // in every number box on the site, in both languages: the unit is the same, the printed one is accepted and a contradictory one is not
-const thai = Object.assign({}, ...[1, 2, 3, 4, 5, 6].map(g => JSON.parse(fs.readFileSync(new URL(`./js/i18n/th/p${g}.json`, import.meta.url)))));
+const thai = Object.assign({}, ...fs.readdirSync(new URL('./js/i18n/th/topics/', import.meta.url)).map(f => JSON.parse(fs.readFileSync(new URL('./js/i18n/th/topics/' + f, import.meta.url), 'utf8'))));
 for (const [tid, t] of Object.entries(TOPICS)) t.practice.forEach((q, k) => {
   if (q.type !== 'blanks') return;
   const en = boxContext(q), th = boxContext({ ...q, template: thai[`${tid}|practice.${k}.template`]?.[1] || q.template });
@@ -146,6 +146,11 @@ for (const [tpl, want] of [['{0} cm<br>{1} kg', ['cm', 'kg']], ['Length = {0}<br
   for (const f of fs.readdirSync(dir, { recursive: true }).filter(f => f.endsWith('.js')))
     for (const m of fs.readFileSync(new URL(f, dir), 'utf8').matchAll(/from '[./]+(?:i18n|engine|store|units|marking|lesson|datatable)\.js([^']*)'/g)) vs.add(m[1]);
   if (vs.size !== 1 || vs.has('')) { bad++; console.log('FAIL imports use different versions:', [...vs].join(' ') || 'none'); }
+}
+// ----- the browser loads one topic at a time: its list of topics is up to date, and each topic arrives whole -----
+{
+  const { execFileSync } = await import('child_process');
+  try { execFileSync(process.execPath, [new URL('./tools/summary.mjs', import.meta.url).pathname, '--check']); } catch (e) { bad++; console.log('FAIL', String(e.stdout || e).trim()); }
 }
 console.log(`${n} questions checked, ${bad} problems`);
 process.exit(bad ? 1 : 0);

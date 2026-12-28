@@ -184,6 +184,7 @@ Gi asked that Sec 1–3 build in MOE's 21st Century Competencies framework (http
 - **Tries:** only a wrong value uses up a try. An equal but unsimplified fraction, another unit, a zero denominator or an unreadable answer gets its own message.
 - **Stars:** the key in `store.js` is `thctmath:v1`. Do not change it, or children lose their stars.
 - **After changing `engine.js`, `store.js`, `marking.js`, `units.js`, `lesson.js`, `datatable.js` or `i18n.js`:** change the `?v=` in **every** import of these files (`grep -rn "?v=2" js`) to the same new value, and `app.js?v=` in `index.html`. Otherwise returning visitors get a mix of old and new files, or two copies of one module. After a push, wait a minute before opening the new addresses: an address opened too early is cached as missing for hours.
+- **After adding, moving or renaming a topic, a question id or a topic picture:** run `node tools/summary.mjs`. The site first loads only `js/content/summary.js` (topic ids, question ids, pictures) and fetches a topic's own unit file when a pupil opens it (`js/content/load.js`). `tests.mjs` fails while the summary is out of date. The local words are built the same way, one file per topic, in `js/i18n/th/topics/`.
 
 ## Lesson pages: section links and data tables (December 2026, shared with mathsg)
 
