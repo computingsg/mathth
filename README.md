@@ -85,7 +85,7 @@ How the Thai text gets to the page:
    then
    ```
    node tools/i18n/build.mjs --check i18n/th/p1-unit1.json   # check one file (markup, numbers, missing keys)
-   node tools/i18n/build.mjs                                  # build js/i18n/th/p1.json … p6.json
+   node tools/i18n/build.mjs                                  # build js/i18n/th/topics/<topic id>.json
    ```
    Each built entry is `"<topicId>|<path>": [hash of the English, Thai]`. Before a topic is shown in Thai mode, the browser
    fetches that grade's file once, walks the topic with `js/walk.js` and swaps in each string whose English hash still
